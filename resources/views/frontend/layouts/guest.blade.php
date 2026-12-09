@@ -62,7 +62,7 @@
     <link rel="stylesheet" href="{{ asset('frontendassets/assets/css/spacing.css') }}">
     <link rel="stylesheet" href="{{ asset('frontendassets/assets/css/atropos.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontendassets/assets/css/main.css') }}">
-    <link rel="stylesheet" href="{{ \App\Support\PublicMedia::versionedAssetHref('frontendassets/css/oriel.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontendassets/css/oriel.css') }}?v={{ is_file(public_path('frontendassets/css/oriel.css')) ? filemtime(public_path('frontendassets/css/oriel.css')) : 1 }}">
 
 
   @stack('styles')

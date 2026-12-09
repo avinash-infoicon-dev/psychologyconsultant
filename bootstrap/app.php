@@ -21,6 +21,39 @@ return Application::configure(basePath: dirname(__DIR__))
         channels: __DIR__.'/../routes/channels.php',
         health: '/up',
         then: function () {
+            // Apache only serves files it can see. New Oriel CSS and images are
+            // readable by PHP but missing from the demo web root, so serve them here.
+            Route::get('/frontendassets/{path}', function (string $path) {
+                $base = realpath(public_path('frontendassets'));
+                $full = realpath(public_path('frontendassets/'.$path));
+
+                if ($base === false || $full === false || ! is_file($full) || ! str_starts_with($full, $base.DIRECTORY_SEPARATOR)) {
+                    abort(404);
+                }
+
+                $types = [
+                    'css' => 'text/css',
+                    'js' => 'text/javascript',
+                    'jpg' => 'image/jpeg',
+                    'jpeg' => 'image/jpeg',
+                    'png' => 'image/png',
+                    'webp' => 'image/webp',
+                    'gif' => 'image/gif',
+                    'svg' => 'image/svg+xml',
+                    'woff' => 'font/woff',
+                    'woff2' => 'font/woff2',
+                ];
+                $ext = strtolower(pathinfo($full, PATHINFO_EXTENSION));
+                $response = response()->file($full, [
+                    'Cache-Control' => 'public, max-age=604800',
+                ]);
+                if (isset($types[$ext])) {
+                    $response->headers->set('Content-Type', $types[$ext]);
+                }
+
+                return $response;
+            })->where('path', '.*');
+
             Route::middleware('web')
                 ->group(base_path('routes/Backend/Backendwebroute.php'));
 

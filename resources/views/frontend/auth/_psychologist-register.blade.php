@@ -50,7 +50,7 @@
                 <li class="is-shield">{{ __('oriel.psych_reg.perk_2') }}</li>
                 <li class="is-bolt">{{ __('oriel.psych_reg.perk_3') }}</li>
             </ul>
-            <img src="{{ \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/psych-aside.jpg') }}" alt="">
+            <img src="{{ asset('frontendassets/assets/img/oriel/psych-aside.jpg') }}" alt="">
         </aside>
         <div class="oriel-psych__main">
 

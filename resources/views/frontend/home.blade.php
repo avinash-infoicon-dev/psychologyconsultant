@@ -8,9 +8,9 @@
     $ratesUrl = route('frontend.onboarding.plans');
     $psychologistsUrl = route('frontend.services');
     $joinUrl = route('frontend.auth.register', ['role' => 'psychologist']);
-    $heroImage = \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/hero.jpg');
-    $coffeeImage = \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/coffee.jpg');
-    $deskImage = \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/desk.jpg');
+    $heroImage = asset('frontendassets/assets/img/oriel/hero.jpg');
+    $coffeeImage = asset('frontendassets/assets/img/oriel/coffee.jpg');
+    $deskImage = asset('frontendassets/assets/img/oriel/desk.jpg');
 @endphp
 
 <main class="oriel-home">
