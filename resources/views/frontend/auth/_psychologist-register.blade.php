@@ -7,7 +7,7 @@
   $galleryRows = old('gallery', [[]]);
   $docRows = old('documents', [[]]);
   $awardRows = old('awards', [[]]);
-  $isPsych = old('role') === 'psychologist';
+  $isPsych = ($registerRole ?? old('role')) === 'psychologist';
 @endphp
 <style>
   .form-group.spec-picker input[type="checkbox"] {
@@ -40,34 +40,74 @@
         @endforeach
     </div>
 
-    <div class="reg-panel active" data-reg-panel="0">
+    <div class="oriel-psych__layout">
+        <aside class="oriel-psych__aside is-first">
+            <p class="oriel-psych__stepno">{{ __('oriel.psych_reg.step', ['current' => 1, 'total' => 7]) }}</p>
+            <h2 id="psychStepTitle">{{ $w('panel_1_title') }}</h2>
+            <p id="psychStepText">{{ __('oriel.psych_reg.intro') }}</p>
+            <ul class="oriel-psych__perks">
+                <li class="is-user">{{ __('oriel.psych_reg.perk_1') }}</li>
+                <li class="is-shield">{{ __('oriel.psych_reg.perk_2') }}</li>
+                <li class="is-bolt">{{ __('oriel.psych_reg.perk_3') }}</li>
+            </ul>
+            <img src="{{ asset('frontendassets/assets/img/oriel/psych-aside.jpg') }}" alt="">
+        </aside>
+        <div class="oriel-psych__main">
+
+    <div class="reg-panel active" data-reg-panel="0" data-step-title="{{ $w('panel_1_title') }}" data-step-text="{{ $w('panel_1_text') }}">
         <div class="panel-title">
             <h3>{{ $w('panel_1_title') }}</h3>
-            <p>{{ $w('panel_1_text') }}</p>
+            <p>{{ __('oriel.psych_reg.intro') }}</p>
         </div>
         <div class="form-grid">
-            <div class="form-group"><label>{{ $f('profile_image') }}</label><input type="file" name="profile_photo" accept="image/*" class="file-input"></div>
-            <div class="form-group"><label>{{ $f('cover_image') }}</label><input type="file" name="cover_image" accept="image/*" class="file-input"></div>
-            <div class="form-group"><label>{{ $f('name') }}</label><input name="name" value="{{ old('name') }}"></div>
-            <div class="form-group">
-                <label>{{ __('frontend.auth.email') }}</label>
-                <input type="email" name="email" id="psych_email" value="{{ old('email') }}">
+            <div class="form-group oriel-upload">
+                <label>{{ $f('profile_image') }} <i>*</i></label>
+                <label class="oriel-upload__box">
+                    <input type="file" name="profile_photo" accept="image/jpeg,image/png" class="file-input">
+                    <span class="oriel-upload__mark" aria-hidden="true"></span>
+                    <span class="oriel-upload__btn">{{ __('oriel.psych_reg.file_choose') }}</span>
+                    <span class="oriel-upload__name">{{ __('oriel.psych_reg.file_empty') }}</span>
+                    <small>{{ __('oriel.psych_reg.file_hint') }}</small>
+                </label>
+            </div>
+            <div class="form-group oriel-upload oriel-upload--cover">
+                <label>{{ $f('cover_image') }}</label>
+                <label class="oriel-upload__box">
+                    <input type="file" name="cover_image" accept="image/jpeg,image/png" class="file-input">
+                    <span class="oriel-upload__mark" aria-hidden="true"></span>
+                    <span class="oriel-upload__btn">{{ __('oriel.psych_reg.file_choose') }}</span>
+                    <span class="oriel-upload__name">{{ __('oriel.psych_reg.file_empty') }}</span>
+                    <small>{{ __('oriel.psych_reg.file_hint_cover') }}</small>
+                </label>
+            </div>
+            <div class="form-group" data-icon="user"><label>{{ $f('name') }} <i>*</i></label><input name="name" value="{{ old('name') }}" placeholder="{{ __('oriel.psych_reg.ph_name') }}"></div>
+            <div class="form-group" data-icon="mail">
+                <label>{{ __('frontend.auth.email') }} <i>*</i></label>
+                <input type="email" name="email" id="psych_email" value="{{ old('email') }}" placeholder="{{ __('oriel.psych_reg.ph_email') }}">
                 <p id="psychEmailHint" class="fe-field-hint" hidden></p>
             </div>
-            <div class="form-group"><label>{{ __('frontend.auth.phone') }}</label><input name="phone" value="{{ old('phone') }}"></div>
+            <div class="form-group" data-icon="phone"><label>{{ __('frontend.auth.phone') }} <i>*</i></label><input name="phone" value="{{ old('phone') }}" placeholder="{{ __('oriel.psych_reg.ph_phone') }}"></div>
             <div class="form-group">
-                <label>{{ $f('locale') }}</label>
+                <label>{{ $f('locale') }} <i>*</i></label>
                 <select name="locale">
                     @foreach (\App\Support\Locales::codes() as $code)
                       <option value="{{ $code }}" @selected(old('locale', app()->getLocale()) === $code)>{{ \App\Support\Locales::label($code) }}</option>
                     @endforeach
                 </select>
             </div>
-            <div class="form-group"><label>{{ __('frontend.auth.password') }}</label><input type="password" name="password"></div>
-            <div class="form-group"><label>{{ __('frontend.auth.password_confirmation') }}</label><input type="password" name="password_confirmation"></div>
-            <div class="form-group"><label>{{ $f('title_label') }}</label><input name="title" value="{{ old('title') }}"></div>
-            <div class="form-group"><label>{{ $f('first_name') }}</label><input name="first_name" value="{{ old('first_name') }}"></div>
-            <div class="form-group"><label>{{ $f('last_name') }}</label><input name="last_name" value="{{ old('last_name') }}"></div>
+            <div class="form-group oriel-pass" data-icon="lock">
+                <label>{{ __('frontend.auth.password') }} <i>*</i></label>
+                <input type="password" name="password" placeholder="{{ __('oriel.psych_reg.ph_password') }}">
+                <button type="button" class="oriel-eye" aria-label="{{ __('oriel.psych_reg.show_password') }}"></button>
+            </div>
+            <div class="form-group oriel-pass" data-icon="lock">
+                <label>{{ __('frontend.auth.password_confirmation') }} <i>*</i></label>
+                <input type="password" name="password_confirmation" placeholder="{{ __('oriel.psych_reg.ph_password_confirm') }}">
+                <button type="button" class="oriel-eye" aria-label="{{ __('oriel.psych_reg.show_password') }}"></button>
+            </div>
+            <div class="form-group" data-icon="badge"><label>{{ $f('title_label') }} <i>*</i></label><input name="title" value="{{ old('title') }}" placeholder="{{ __('oriel.psych_reg.ph_title') }}"></div>
+            <div class="form-group" data-icon="user"><label>{{ $f('first_name') }} <i>*</i></label><input name="first_name" value="{{ old('first_name') }}" placeholder="{{ __('oriel.psych_reg.ph_first') }}"></div>
+            <div class="form-group" data-icon="user"><label>{{ $f('last_name') }} <i>*</i></label><input name="last_name" value="{{ old('last_name') }}" placeholder="{{ __('oriel.psych_reg.ph_last') }}"></div>
             <div class="form-group">
                 <label>{{ $f('gender') }}</label>
                 <select name="gender">
@@ -77,10 +117,10 @@
                     <option value="other" @selected(in_array(old('gender'), ['other', 'Other'], true))>{{ __('frontend.auth.gender_other') }}</option>
                 </select>
             </div>
-            <div class="form-group"><label>{{ $f('date_of_birth') }}</label><input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}"></div>
-            <div class="form-group"><label>{{ $f('website') }}</label><input type="url" name="website" value="{{ old('website') }}"></div>
-            <div class="form-group"><label>{{ $f('organization') }}</label><input name="organization" value="{{ old('organization') }}"></div>
-            <div class="form-group"><label>{{ __('frontend.auth.license_number') }}</label><input name="license_number" value="{{ old('license_number') }}"></div>
+            <div class="form-group" data-icon="calendar"><label>{{ $f('date_of_birth') }} <i>*</i></label><input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}"></div>
+            <div class="form-group" data-icon="link"><label>{{ $f('website') }}</label><input type="url" name="website" value="{{ old('website') }}" placeholder="{{ __('oriel.psych_reg.ph_website') }}"></div>
+            <div class="form-group" data-icon="building"><label>{{ $f('organization') }}</label><input name="organization" value="{{ old('organization') }}" placeholder="{{ __('oriel.psych_reg.ph_org') }}"></div>
+            <div class="form-group" data-icon="id"><label>{{ __('frontend.auth.license_number') }}</label><input name="license_number" value="{{ old('license_number') }}" placeholder="{{ __('oriel.psych_reg.ph_license') }}"></div>
             {{-- Legacy free-text specialty:
             <div class="form-group"><label>{{ $f('specialization_text') }}</label><input name="specialization" value="{{ old('specialization') }}"></div>
             --}}
@@ -104,15 +144,21 @@
                   <p class="fe-muted" style="margin:8px 0 0;">{{ __('frontend.auth.no_specializations') }}</p>
                 @endif
             </div>
-            <div class="form-group"><label>{{ $f('experience_years') }}</label><input type="number" min="0" max="70" name="years_experience" value="{{ old('years_experience') }}"></div>
-            <div class="form-group"><label>{{ $f('consultation_fee') }}</label><input name="consultation_fee" value="{{ old('consultation_fee') }}"></div>
-            <div class="form-group"><label>{{ $f('languages') }}</label><input name="languages" value="{{ old('languages') }}" placeholder="{{ $f('languages_hint') }}"></div>
-            <div class="form-group"><label>{{ $f('address') }}</label><input name="address" value="{{ old('address') }}"></div>
-            <div class="form-group"><label>{{ $f('city') }}</label><input name="city" value="{{ old('city') }}"></div>
-            <div class="form-group"><label>{{ $f('state') }}</label><input name="state" value="{{ old('state') }}"></div>
-            <div class="form-group"><label>{{ $f('country') }}</label><input name="country" value="{{ old('country') }}"></div>
-            <div class="form-group"><label>{{ $f('postal_code') }}</label><input name="postal_code" value="{{ old('postal_code') }}"></div>
-            <div class="form-group full"><label>{{ $f('bio') }}</label><textarea name="bio">{{ old('bio') }}</textarea></div>
+            <div class="form-group" data-icon="calendar"><label>{{ $f('experience_years') }}</label><input type="number" min="0" max="70" name="years_experience" value="{{ old('years_experience') }}" placeholder="{{ __('oriel.psych_reg.ph_years') }}"></div>
+            <div class="form-group" data-icon="fee"><label>{{ $f('consultation_fee') }}</label><input name="consultation_fee" value="{{ old('consultation_fee') }}" placeholder="{{ __('oriel.psych_reg.ph_fee') }}"></div>
+            <div class="form-group full"><label>{{ $f('languages') }} <i>*</i></label><input name="languages" value="{{ old('languages') }}" placeholder="{{ __('oriel.psych_reg.ph_languages') }}"></div>
+            <div class="form-group full" data-icon="pin"><label>{{ $f('address') }} <i>*</i></label><input name="address" value="{{ old('address') }}" placeholder="{{ __('oriel.psych_reg.ph_address') }}"></div>
+            <div class="form-group full oriel-address">
+                <div class="form-group"><label>{{ $f('city') }}</label><input name="city" value="{{ old('city') }}" placeholder="{{ __('oriel.psych_reg.ph_city') }}"></div>
+                <div class="form-group"><label>{{ $f('state') }} <i>*</i></label><input name="state" value="{{ old('state') }}" placeholder="{{ __('oriel.psych_reg.ph_state') }}"></div>
+                <div class="form-group"><label>{{ $f('country') }} <i>*</i></label><input name="country" value="{{ old('country', 'Suisse') }}"></div>
+                <div class="form-group"><label>{{ $f('postal_code') }} <i>*</i></label><input name="postal_code" value="{{ old('postal_code') }}" placeholder="{{ __('oriel.psych_reg.ph_postal') }}"></div>
+            </div>
+            <div class="form-group full oriel-bio">
+                <label>{{ $f('bio') }} <i>*</i></label>
+                <textarea name="bio" id="psych_bio" maxlength="1000" placeholder="{{ __('oriel.psych_reg.ph_bio') }}">{{ old('bio') }}</textarea>
+                <small id="psychBioCount">0 / 1000</small>
+            </div>
             {{-- Legacy free-text specializations list:
             <div class="form-group full"><label>{{ $f('specializations') }}</label><textarea name="specializations_text">{{ old('specializations_text') }}</textarea></div>
             --}}
@@ -256,6 +302,8 @@
             <button type="button" class="reg-btn" id="psychNextBtn">{{ $w('btn_continue') }} <i class="fa-solid fa-arrow-right ms-2"></i></button>
             <button type="submit" class="reg-btn prev" id="psychDraftBtn" hidden>{{ $w('btn_save_draft') }}</button>
             <button type="submit" class="reg-btn" id="psychSubmitBtn" hidden>{{ $w('btn_submit_review') }}</button>
+        </div>
+    </div>
         </div>
     </div>
 </form>

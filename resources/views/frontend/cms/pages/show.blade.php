@@ -1,6 +1,6 @@
 @extends('frontend.layouts.guest')
 
-@section('title', $page->meta_title ?: $page->title)
+@section('title', $page->isAboutTemplate() ? __('oriel.nav.how') : ($page->isServicesTemplate() ? __('oriel.nav.psychologists') : ($page->isFaqTemplate() ? __('oriel.nav.faq') : ($page->meta_title ?: $page->title))))
 
 @section('content')
   @if ($page->isAboutTemplate())
@@ -13,36 +13,36 @@
     @include('frontend.cms.pages.services')
   @else
   @php
-    $heroBg = $page->layoutUrl('hero_background', \App\Support\PublicMedia::aboutDefault('hero-bg.webp'))
-      ?: asset('frontendassets/assets/img/hero/hero-bg.webp');
+    $legal = [
+        'terms-and-conditions' => __('oriel.footer.terms'),
+        'cookie-policy' => __('oriel.footer.cookies'),
+        'privacy-policy' => __('oriel.footer.privacy'),
+        'gdpr-policy' => __('oriel.footer.gdpr'),
+        'legal-notice' => __('oriel.footer.legal'),
+    ];
+    $isLegal = array_key_exists($page->slug, $legal);
   @endphp
-  <div class="tp-hero-2-wrapper">
-     <div class="tp-banner-area include-bg pt-180 pb-150" data-background="{{ $heroBg }}">
-         <div class="container">
-             <div class="row">
-                 <div class="col-xl-12">
-                     <div class="tp-hero-2-content text-center mb-25">
-                         @if ($page->layout('hero_subtitle') || $page->category)
-                           <span class="tp-hero-2-subtitle tp_fade_anim" data-delay=".3">{{ $page->layout('hero_subtitle') ?: $page->category?->name }}</span>
-                         @endif
-                         <h1 class="tp-hero-2-title text-scale-anim font-bold tp_fade_anim" data-delay=".5">{{ $page->title }}</h1>
-                         @if ($page->meta_description)
-                           <p class="cst-hero-text text-white mb-45 tp_fade_anim">{{ $page->meta_description }}</p>
-                         @endif
-                     </div>
-                 </div>
-             </div>
-         </div>
-     </div>
-  </div>
-
-  <main>
-    <section class="pt-110 pb-80">
-      <div class="container container-1230">
-        <article class="fe-cms-card">
-          <div class="fe-cms-content">
-            {!! nl2br(e($page->content)) !!}
-          </div>
+  <main class="oriel-home oriel-legal">
+    <section class="oriel-section">
+      <div class="oriel-wrap oriel-legal__grid @unless($isLegal) oriel-legal__grid--solo @endunless">
+        @if ($isLegal)
+          <nav class="oriel-legal__nav" aria-label="{{ __('oriel.footer.legal') }}">
+            @foreach ($legal as $slug => $label)
+              <a href="{{ route('frontend.cms.pages.show', $slug) }}" @class(['is-on' => $page->slug === $slug])>{{ $label }}</a>
+            @endforeach
+          </nav>
+        @endif
+        <article class="oriel-legal__article">
+          <p class="oriel-rates__crumb">
+            <a href="{{ route('frontend.home') }}">{{ __('oriel.nav.welcome') }}</a>
+            <span aria-hidden="true">/</span>
+            {{ $isLegal ? ($legal[$page->slug] ?? $page->title) : $page->title }}
+          </p>
+          <h1>{{ $page->title }}</h1>
+          @if ($page->meta_description)
+            <p class="oriel-legal__lead">{{ $page->meta_description }}</p>
+          @endif
+          <div class="oriel-legal__body">{!! nl2br(e($page->content)) !!}</div>
         </article>
       </div>
     </section>

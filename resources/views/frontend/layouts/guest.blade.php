@@ -62,12 +62,13 @@
     <link rel="stylesheet" href="{{ asset('frontendassets/assets/css/spacing.css') }}">
     <link rel="stylesheet" href="{{ asset('frontendassets/assets/css/atropos.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontendassets/assets/css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontendassets/css/oriel.css') }}?v={{ is_file(public_path('frontendassets/css/oriel.css')) ? filemtime(public_path('frontendassets/css/oriel.css')) : 1 }}">
 
 
   @stack('styles')
 </head>
 {{-- <body class="fe-body"> --}}
-<body class="tp-magic-cursor">
+<body class="tp-magic-cursor oriel-site">
   @unless($hideHeader ?? false)
     @include('frontend.partials.header')
   @endunless

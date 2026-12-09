@@ -1,107 +1,209 @@
 @extends('frontend.layouts.guest')
 
-@section('title', __('frontend.onboarding.page_title'))
-
-@push('styles')
-  <link rel="stylesheet" href="{{ asset('frontendassets/css/onboarding.css') }}">
-@endpush
+@section('title', __('oriel.nav.rates'))
 
 @section('content')
-  @php
-    $heroBg = \App\Support\PublicMedia::url(\App\Support\PublicMedia::aboutDefault('hero-bg.webp'))
-      ?: asset('frontendassets/assets/img/hero/hero-bg.webp');
-  @endphp
-  <div class="tp-hero-2-wrapper onboarding-hero">
-     <div class="tp-banner-area include-bg pt-180 pb-150" data-background="{{ $heroBg }}">
-         <div class="container">
-             <div class="row">
-                 <div class="col-xl-12">
-                     <div class="tp-hero-2-content text-center mb-25">
-                         <span class="tp-hero-2-subtitle">{{ __('frontend.onboarding.plans_subtitle') }}</span>
-                         <h1 class="tp-hero-2-title text-scale-anim font-bold">{{ __('frontend.onboarding.page_title') }}</h1>
-                     </div>
-                 </div>
-             </div>
-         </div>
-     </div>
-  </div>
+@php
+    $registerUrl = route('frontend.auth.register');
+    $plans = __('oriel.pricing.plans');
+@endphp
 
-  <main class="onboarding-page pb-120">
-    <div class="container container-1530">
-      <p class="onboarding-intro">{{ __('frontend.onboarding.intro') }}</p>
+<main class="oriel-home oriel-rates">
+    <section class="oriel-section oriel-rates__hero">
+        <div class="oriel-wrap">
+            <p class="oriel-rates__crumb">
+                <a href="{{ route('frontend.home') }}">{{ __('oriel.nav.welcome') }}</a>
+                <span aria-hidden="true">/</span>
+                {{ __('oriel.rates_page.crumb') }}
+            </p>
 
-      {{-- Journey steps stay in the language files. They describe the flow and are not shown on the page.
-      <ol class="onboarding-steps">
-        @foreach (__('frontend.onboarding.steps') as $step)
-          <li>{{ $step }}</li>
-        @endforeach
-      </ol>
-      --}}
+            @if (session('onboarding_notice') || $errors->any())
+                <p class="oriel-rates__notice">{{ session('onboarding_notice') ?: $errors->first() }}</p>
+            @endif
 
-      @if (session('onboarding_notice') || $errors->any())
-        <p class="onboarding-notice">{{ session('onboarding_notice') ?: $errors->first() }}</p>
-      @endif
-
-      <div class="text-center onboarding-heading">
-        <h2>{{ __('frontend.onboarding.plans_title') }}</h2>
-        <p>{{ __('frontend.onboarding.plans_subtitle') }}</p>
-      </div>
-
-      @if ($plans->isEmpty())
-        <p class="text-center">{{ __('frontend.onboarding.empty') }}</p>
-      @else 
-        <div class="row gy-4 justify-content-center">
-          @foreach ($plans as $plan)
-            @php
-              $variant = $loop->index % 3;
-              $icons = ['price-icon1.png', 'price-icon2.png', 'price-icon3.png', 'price-icon4.png', 'price-icon5.png'];
-              $count = $loop->index + 1;
-
-              $icons = array_combine(range(1, count($icons)), $icons);
-
-              $icon = $icons[$count] ?? $icons[1];
-              
-            @endphp
-            <!-- <div class="col-xxl-12 col-xxl-3 col-md-6"> --> 
-            <div class="{{ ($loop->first || $loop->last) ? 'col-xxl-12' : 'col-xxl-4' }}">
-              <div class="onboarding-plan onboarding-plan--1">
-                @if ($plan->is_recommended)
-                  <span class="onboarding-plan__badge">{{ __('frontend.onboarding.popular') }}</span>
-                @endif
-                <div class="onboarding-plan__head">
-                  <span class="onboarding-plan__icon">
-                    <img src="{{ asset('commonassets/images/pricing/'.$icon) }}" alt="">
-                  </span>
-                  <div>
-                    <!-- <span class="onboarding-plan__type">{{ __('frontend.subscription.types.'.$plan->plan_type) }}</span> -->
-                    <h3>{{ $plan->name }}</h3>
-                  </div>
+            <div class="oriel-rates__hero-grid">
+                <div>
+                    <h1>{{ __('oriel.rates_page.title') }}</h1>
+                    <p>{{ __('oriel.rates_page.text') }}</p>
+                    <div class="oriel-actions">
+                        <a class="oriel-btn oriel-btn--solid" href="#mensuel">{{ __('oriel.rates_page.discover') }}</a>
+                        <a class="oriel-btn oriel-btn--ghost" href="#comparatif">{{ __('oriel.rates_page.compare') }}</a>
+                    </div>
                 </div>
-                <p class="onboarding-plan__text">{{ $plan->motto ?: $plan->description }}</p>
-                <p class="onboarding-plan__price">
-                  {{ $plan->displayPrice() }} {{ $plan->currency }}
-                  <span>/ {{ __('frontend.subscription.intervals.'.$plan->billing_interval) }}</span>
-                </p>
-                <span class="onboarding-plan__included">{{ __('frontend.onboarding.included') }}</span>
-                <ul class="{{ ($loop->first || $loop->last) ? 'inline-list-ul' : 'inline-list-ul-2' }}">
-                  <li>{{ __('frontend.subscription.exchanges_included', ['count' => $plan->exchange_quota]) }}</li>
-                  <li>{{ $plan->response_time_label ?: __('frontend.subscription.response_na') }}</li>
-                  <li>
-                    @forelse (($plan->channels ?? []) as $channel)
-                      {{ __('frontend.subscription.channels.'.$channel) }}@if (! $loop->last), @endif
-                    @empty
-                      —
-                    @endforelse
-                  </li>
-                </ul>
-                <a class="onboarding-plan__btn" href="{{ route('frontend.onboarding.account', $plan) }}">
-                  {{ __('frontend.onboarding.get_started') }}
-                </a>
-              </div>
+                <article class="oriel-rates__what">
+                    <h2>{{ __('oriel.rates_page.what_title') }}</h2>
+                    <ol>
+                        @foreach (__('oriel.rates_page.what_steps') as $step)
+                            <li>
+                                <b>{{ $loop->iteration }}</b>
+                                <span>
+                                    <strong>{{ $step['title'] }}</strong>
+                                    {{ $step['text'] }}
+                                </span>
+                            </li>
+                        @endforeach
+                    </ol>
+                    <p>{{ __('oriel.rates_page.what_note') }}</p>
+                </article>
             </div>
-          @endforeach
         </div>
-      @endif
-    </div>
-  </main>
+    </section>
+
+    <section class="oriel-section oriel-section--tight" id="formules">
+        <div class="oriel-wrap">
+            <header class="oriel-rates__block">
+                <h2>{{ __('oriel.rates_page.once_title') }}</h2>
+                <p>{{ __('oriel.rates_page.once_text') }}</p>
+            </header>
+            <article class="oriel-once">
+                <div>
+                    <h3>{{ __('oriel.rates_page.once_name') }}</h3>
+                    <p>{{ __('oriel.rates_page.once_desc') }}</p>
+                </div>
+                <div>
+                    <strong>{{ __('oriel.rates_page.once_count') }}</strong>
+                    <span>{{ __('oriel.rates_page.once_delay') }}</span>
+                    <span>{{ __('oriel.rates_page.once_mode') }}</span>
+                </div>
+                <div class="oriel-once__buy">
+                    <p><b>{{ __('oriel.rates_page.once_price') }}</b> <small>{{ __('oriel.rates_page.once_unit') }}</small></p>
+                    <a class="oriel-btn oriel-btn--ghost" href="{{ $registerUrl }}">{{ __('oriel.rates_page.once_button') }}</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="oriel-section oriel-section--tight" id="mensuel">
+        <div class="oriel-wrap">
+            <div class="oriel-pricing__subhead">
+                <div>
+                    <h2>{{ __('oriel.rates_page.monthly_title') }}</h2>
+                    <p>{{ __('oriel.rates_page.monthly_text') }}</p>
+                </div>
+                <a href="#comparatif">{{ __('oriel.rates_page.compare_link') }}</a>
+            </div>
+            <div class="oriel-plans">
+                @foreach ($plans as $key => $plan)
+                    <article class="oriel-plan oriel-plan--{{ $key }}">
+                        <div class="oriel-plan__top">
+                            <h3>{{ $plan['name'] }}</h3>
+                            <p>{{ $plan['text'] }}</p>
+                            <p class="oriel-plan__count"><b>{{ $plan['count'] }}</b> <span>{{ __('oriel.pricing.per_month') }}</span></p>
+                            <div class="oriel-plan__meter" aria-hidden="true">
+                                @for ($i = 0; $i < (int) $plan['count']; $i++)
+                                    <i></i>
+                                @endfor
+                            </div>
+                        </div>
+                        <div class="oriel-plan__body">
+                            <dl>
+                                <div>
+                                    <dt>{{ __('oriel.pricing.delay_label') }}</dt>
+                                    <dd>{{ $plan['delay'] }}@if ($plan['delay_sub'])<small>{{ $plan['delay_sub'] }}</small>@endif</dd>
+                                </div>
+                                <div>
+                                    <dt>{{ __('oriel.pricing.modes_label') }}</dt>
+                                    <dd>{{ $plan['modes'] }}@if ($plan['modes_sub'])<small>{{ $plan['modes_sub'] }}</small>@endif</dd>
+                                </div>
+                            </dl>
+                            <p class="oriel-plan__price"><b>{{ $plan['price'] }}</b> <small>{{ __('oriel.pricing.per_month_price') }}</small></p>
+                            <a class="oriel-btn oriel-btn--solid oriel-btn--block" href="{{ $registerUrl }}">{{ __('oriel.pricing.choose', ['name' => $plan['name']]) }}</a>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+            <p class="oriel-pricing__note">{{ __('oriel.pricing.fair_use') }}</p>
+
+            <article class="oriel-extra">
+                <div>
+                    <h3>{{ __('oriel.pricing.extra_title') }}</h3>
+                    <p>{{ __('oriel.pricing.extra_text') }}</p>
+                </div>
+                <p><b>{{ __('oriel.pricing.extra_price') }}</b> <small>{{ __('oriel.pricing.extra_unit') }}</small></p>
+            </article>
+        </div>
+    </section>
+
+    <section class="oriel-section" id="comparatif">
+        <div class="oriel-wrap">
+            <header class="oriel-rates__block">
+                <h2>{{ __('oriel.rates_page.table_title') }}</h2>
+                <p>{{ __('oriel.rates_page.table_text') }}</p>
+            </header>
+            <div class="oriel-rates__table-wrap">
+                <table class="oriel-rates__table">
+                    <thead>
+                        <tr>
+                            <th>{{ __('oriel.rates_page.table_feature') }}</th>
+                            @foreach (__('oriel.rates_page.columns') as $column)
+                                <th>{{ $column }}</th>
+                            @endforeach
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (__('oriel.rates_page.rows') as $row)
+                            <tr @class(['is-strong' => ! empty($row['strong'])])>
+                                <th>{{ $row['label'] }}</th>
+                                @if (isset($row['checks']))
+                                    @foreach ($row['checks'] as $checked)
+                                        <td>
+                                            @if ($checked)
+                                                <svg viewBox="0 0 16 16" aria-label="{{ __('oriel.rates_page.choose') }}"><path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            @else
+                                                <span aria-hidden="true">—</span>
+                                            @endif
+                                        </td>
+                                    @endforeach
+                                @else
+                                    @foreach ($row['cells'] as $cell)
+                                        <td>{{ $cell }}</td>
+                                    @endforeach
+                                @endif
+                            </tr>
+                        @endforeach
+                        <tr class="oriel-rates__choose">
+                            <th>{{ __('oriel.rates_page.choose_row') }}</th>
+                            <td><a class="oriel-btn oriel-btn--solid oriel-btn--block" href="{{ $registerUrl }}">{{ __('oriel.rates_page.once_button') }}</a></td>
+                            @foreach ($plans as $plan)
+                                <td><a class="oriel-btn oriel-btn--solid oriel-btn--block" href="{{ $registerUrl }}">{{ __('oriel.rates_page.choose') }}</a></td>
+                            @endforeach
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="oriel-section oriel-section--tight oriel-faq" id="faq">
+        <div class="oriel-wrap oriel-rates__faq">
+            <header>
+                <p>{{ __('oriel.rates_page.faq_kicker') }}</p>
+                <h2>{{ __('oriel.faq.title') }}</h2>
+                <p>{{ __('oriel.rates_page.faq_text') }}</p>
+                <a href="#comparatif">{{ __('oriel.rates_page.back_compare') }}</a>
+            </header>
+            <div class="oriel-faq__list">
+                @foreach (__('oriel.faq.items') as $item)
+                    <details @if ($loop->first) open @endif>
+                        <summary>{{ $item['q'] }}</summary>
+                        <p>{{ $item['a'] }}</p>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="oriel-speak">
+        <div class="oriel-wrap oriel-rates__cta">
+            <div>
+                <h2>{{ __('oriel.rates_page.cta_title') }}</h2>
+                <p>{{ __('oriel.rates_page.cta_text') }}</p>
+            </div>
+            <div class="oriel-actions">
+                <a class="oriel-btn oriel-btn--light" href="#mensuel">{{ __('oriel.rates_page.cta_plans') }}</a>
+                <a class="oriel-btn oriel-btn--line-light" href="{{ $registerUrl }}">{{ __('oriel.rates_page.cta_once') }}</a>
+            </div>
+        </div>
+    </section>
+</main>
 @endsection

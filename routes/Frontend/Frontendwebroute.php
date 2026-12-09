@@ -43,9 +43,19 @@ Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('front
 Route::get('/', [HomeController::class, 'index'])->name('frontend.home');
 Route::get('/about', fn () => app(CmsPageController::class)->show('about'))->name('frontend.about');
 Route::get('/services', fn () => app(CmsPageController::class)->show('services'))->name('frontend.services');
+Route::get('/services/{psychologist}', function (string $psychologist) {
+    $profiles = trans('oriel.directory.profiles');
+    abort_unless(is_array($profiles) && isset($profiles[$psychologist]), 404);
+
+    return view('frontend.psychologists.show', [
+        'slug' => $psychologist,
+        'profile' => $profiles[$psychologist],
+    ]);
+})->where('psychologist', '[a-z0-9\-]+')->name('frontend.services.show');
 Route::get('/faq', fn () => app(CmsPageController::class)->show('faq'))->name('frontend.faq');
 Route::get('/contact', fn () => app(CmsPageController::class)->show('contact'))->name('frontend.contact');
 Route::get('/start', [OnboardingController::class, 'plans'])->name('frontend.onboarding.plans');
+Route::view('/join', 'frontend.join')->name('frontend.join');
 Route::get('/start/{plan}', [OnboardingController::class, 'account'])->name('frontend.onboarding.account');
 Route::post('/contact-inquiries', [ContactInquiryController::class, 'store'])
     ->middleware('throttle:30,1')

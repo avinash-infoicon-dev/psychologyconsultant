@@ -1,169 +1,164 @@
 @php
   $site = app(\App\Services\Cms\CmsSiteSettingService::class)->current();
-  $heroBg = $site->registerHeroUrl();
+  $registerRole = old('role', request('role') === 'psychologist' ? 'psychologist' : 'patient');
 @endphp
 @extends('frontend.layouts.guest')
 
 @section('title', $site->registerCopy('register_hero_title', __('frontend.nav.register')))
 
 @section('content')
-<div class="tp-hero-2-wrapper">
-     <div class="tp-banner-area include-bg pt-180 pb-150" data-background="{{ $heroBg }}">
-         <div class="container">
-             <div class="row">
-                 <div class="col-xl-12">
-                     <div class="tp-hero-2-content text-center mb-25">
-                         <span class="tp-hero-2-subtitle">{{ $site->registerCopy('register_hero_subtitle', __('frontend.auth.register_title')) }}</span>
-                         <h1 class="tp-hero-2-title font-bold">{{ $site->registerCopy('register_hero_title', __('frontend.nav.register')) }}</h1>
-                         <p class="cst-hero-text text-white mb-45">{{ $site->registerCopy('register_hero_text', __('frontend.auth.register_subtitle')) }}</p>
-                     </div>
-                 </div>
-             </div>
-         </div>
-     </div>
-</div>
+@if ($registerRole === 'psychologist')
+<main class="oriel-home oriel-psych">
+    <section class="oriel-psych__hero">
+        <div class="oriel-wrap oriel-psych__hero-grid">
+            <div>
+                <p class="oriel-join__kicker">{{ __('oriel.psych_reg.kicker') }}</p>
+                <h1>
+                    <span>{{ __('oriel.psych_reg.title_1') }}</span>
+                    <span>{{ __('oriel.psych_reg.title_2') }}</span>
+                </h1>
+                <p>{{ __('oriel.psych_reg.text') }}</p>
+            </div>
+            <img src="{{ asset('frontendassets/assets/img/oriel/psych-hero.jpg') }}" alt="">
+        </div>
+        <svg class="oriel-join__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#f6f3eb" d="M0 50C260 86 540 18 860 40C1140 60 1280 18 1440 34V90H0Z"/>
+        </svg>
+    </section>
+    <section class="oriel-section oriel-section--tight">
+        <div class="oriel-wrap">
+            @if ($errors->any())
+              <div class="oriel-rates__notice">
+                <ul>
+                  @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                  @endforeach
+                </ul>
+              </div>
+            @endif
+            @include('frontend.auth._psychologist-register')
+        </div>
+    </section>
+</main>
+@else
+@php
+    $selectedCountry = old(
+        'country',
+        $allowedCountries->has('CH') ? 'CH' : $allowedCountries->keys()->first()
+    );
+@endphp
+<main class="oriel-home oriel-login oriel-register">
+    <section class="oriel-section">
+        <div class="oriel-wrap oriel-login__grid">
+            <aside class="oriel-login__aside">
+                <p class="oriel-join__kicker">{{ __('frontend.nav.register') }}</p>
+                <h1>{{ $site->registerCopy('register_heading', __('frontend.auth.register_title')) }}</h1>
+                <p>{{ $site->registerCopy('register_intro', __('frontend.auth.register_subtitle')) }}</p>
+                <ul class="oriel-login__points">
+                    <li>{{ __('oriel.trust.confidential_title') }}</li>
+                    <li>{{ __('oriel.trust.flexible_title') }}</li>
+                    <li>{{ __('oriel.trust.verified_title') }}</li>
+                </ul>
+            </aside>
 
-<main>
-    <section class="reg-page">
-        <div class="container container-1530">
-            <div class="reg-shell">
-                <div class="reg-head">
-                    @if ($site->registerCopy('register_kicker'))
-                      <span class="cst-section-subtitle">{{ $site->registerCopy('register_kicker') }}</span>
-                    @endif
-                    <h2>{{ $site->registerCopy('register_heading', __('frontend.auth.register_title')) }}</h2>
-                    <p>{{ $site->registerCopy('register_intro', __('frontend.auth.register_subtitle')) }}</p>
+            <div class="oriel-login__card">
+                <div class="oriel-register__roles">
+                    <a class="is-on" href="{{ route('frontend.auth.register') }}">{{ __('frontend.auth.role_patient') }}</a>
+                    <a href="{{ route('frontend.auth.register', ['role' => 'psychologist']) }}">{{ __('frontend.auth.role_psychologist') }}</a>
                 </div>
 
                 @if ($errors->any())
-                  <div class="fe-alert fe-alert--error" style="margin:0 50px 1.25rem;">
-                    <ul style="margin:0;padding-left:1.1rem;">
-                      @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                      @endforeach
-                    </ul>
-                    @if ($errors->has('email'))
-                      <p style="margin:0.65rem 0 0;">
-                        <a href="{{ route('frontend.auth.login', ['email' => old('email')]) }}">{{ __('frontend.nav.login') }}</a>
-                      </p>
-                    @endif
-                  </div>
+                    <div class="oriel-rates__notice">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                        @if ($errors->has('email'))
+                            <p><a href="{{ route('frontend.auth.login', ['email' => old('email')]) }}">{{ __('frontend.nav.login') }}</a></p>
+                        @endif
+                    </div>
                 @endif
 
-                <div class="fe-role-tabs" style="max-width:420px;margin:0 auto 10px;">
-                    <button type="button" class="fe-role-tab @if(old('role', 'patient') === 'patient') active @endif" data-fe-role-tab="patient">
-                      {{ __('frontend.auth.role_patient') }}
-                    </button>
-                    <button type="button" class="fe-role-tab @if(old('role') === 'psychologist') active @endif" data-fe-role-tab="psychologist">
-                      {{ __('frontend.auth.role_psychologist') }}
-                    </button>
-                </div>
-
-                <form class="reg-body fe-role-fields @if(old('role', 'patient') === 'patient') active @endif" method="post" action="{{ route('frontend.auth.register') }}" data-fe-role-form="patient" id="patientRegister">
+                <form method="post" action="{{ route('frontend.auth.register') }}" id="patientRegister">
                     @csrf
-                    <input type="hidden" name="role" id="register_role" value="patient">
-
-                    <div class="reg-panel active">
-                        <div class="panel-title">
-                            <h3>{{ $site->registerCopy('register_form_title', __('frontend.auth.register_title')) }}</h3>
-                            <p>{{ $site->registerCopy('register_form_subtitle', __('frontend.auth.register_subtitle')) }}</p>
+                    <input type="hidden" name="role" value="patient">
+                    <div class="oriel-register__fields">
+                        <div class="form-group" data-icon="user">
+                            <label for="name">{{ __('frontend.auth.name') }}</label>
+                            <input type="text" name="name" id="name" value="{{ old('name') }}" required>
                         </div>
-
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="name">{{ __('frontend.auth.name') }}</label>
-                                <input type="text" name="name" id="name" value="{{ old('name') }}" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">{{ __('frontend.auth.email') }}</label>
-                                <input type="email" name="email" id="email" value="{{ old('email') }}" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">{{ __('frontend.auth.phone') }}</label>
-                                <input type="text" name="phone" id="phone" value="{{ old('phone') }}">
-                            </div>
-                            <div class="form-group">
-                                <label for="password">{{ __('frontend.auth.password') }}</label>
-                                <input type="password" name="password" id="password" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="password_confirmation">{{ __('frontend.auth.password_confirmation') }}</label>
-                                <input type="password" name="password_confirmation" id="password_confirmation" required>
-                            </div>
+                        <div class="form-group" data-icon="mail">
+                            <label for="email">{{ __('frontend.auth.email') }}</label>
+                            <input type="email" name="email" id="email" value="{{ old('email') }}" required>
                         </div>
-
-                        <div class="fe-role-fields @if(old('role', 'patient') === 'patient') active @endif" data-fe-role-fields="patient" style="margin-top:20px;">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="date_of_birth">{{ __('frontend.auth.date_of_birth') }}</label>
-                                    <input type="date" name="date_of_birth" id="date_of_birth" value="{{ old('date_of_birth') }}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="country">{{ __('frontend.auth.country') }}</label>
-                                    {{-- Legacy free-text ISO code:
-                                    <input type="text" name="country" id="country" class="fe-input" maxlength="2" value="{{ old('country', 'CH') }}">
-                                    --}}
-                                    @php
-                                      $selectedCountry = old(
-                                          'country',
-                                          $allowedCountries->has('CH') ? 'CH' : $allowedCountries->keys()->first()
-                                      );
-                                    @endphp
-                                    <select name="country" id="country" required>
-                                      <option value="" disabled @selected(! $selectedCountry)>
-                                        {{ __('frontend.auth.country_placeholder') }}
-                                      </option>
-                                      @foreach ($allowedCountries as $code => $name)
-                                        <option value="{{ $code }}" @selected($selectedCountry === $code)>{{ $name }}</option>
-                                      @endforeach
-                                    </select>
-                                </div>
-                            </div>
+                        <div class="form-group" data-icon="phone">
+                            <label for="phone">{{ __('frontend.auth.phone') }}</label>
+                            <input type="text" name="phone" id="phone" value="{{ old('phone') }}">
                         </div>
-
-                        {{-- Legacy psychologist fields on the patient form (replaced by multi-step form)
-                        <div class="fe-role-fields @if(old('role') === 'psychologist') active @endif" data-fe-role-fields="psychologist">
-                          ...
+                        <div class="form-group">
+                            <label for="date_of_birth">{{ __('frontend.auth.date_of_birth') }}</label>
+                            <input type="date" name="date_of_birth" id="date_of_birth" value="{{ old('date_of_birth') }}">
                         </div>
-                        --}}
-
-                        <div style="margin-top:20px;">
-                            <label class="fe-check">
-                                <input type="checkbox" name="accept_terms" value="1" @checked(old('accept_terms')) required>
-                                <span>{{ __('frontend.auth.accept_terms') }}</span>
-                            </label>
-                            <label class="fe-check" style="margin-top:0.5rem;">
-                                <input type="checkbox" name="accept_privacy_policy" value="1" @checked(old('accept_privacy_policy')) required>
-                                <span>{{ __('frontend.auth.accept_privacy') }}</span>
-                            </label>
+                        <div class="form-group oriel-pass" data-icon="lock">
+                            <label for="password">{{ __('frontend.auth.password') }}</label>
+                            <input type="password" name="password" id="password" required>
+                            <button type="button" class="oriel-eye" aria-label="{{ __('oriel.psych_reg.show_password') }}"></button>
+                        </div>
+                        <div class="form-group oriel-pass" data-icon="lock">
+                            <label for="password_confirmation">{{ __('frontend.auth.password_confirmation') }}</label>
+                            <input type="password" name="password_confirmation" id="password_confirmation" required>
+                            <button type="button" class="oriel-eye" aria-label="{{ __('oriel.psych_reg.show_password') }}"></button>
+                        </div>
+                        <div class="form-group oriel-register__country">
+                            <label for="country">{{ __('frontend.auth.country') }}</label>
+                            <select name="country" id="country" required>
+                                <option value="" disabled @selected(! $selectedCountry)>{{ __('frontend.auth.country_placeholder') }}</option>
+                                @foreach ($allowedCountries as $code => $name)
+                                    <option value="{{ $code }}" @selected($selectedCountry === $code)>{{ $name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
-
-                    <div class="reg-actions">
-                        <span></span>
-                        <button class="reg-btn" type="submit">
-                            {{ __('frontend.auth.register_button') }}
-                            <i class="fa-solid fa-arrow-right ms-2"></i>
-                        </button>
+                    <div class="oriel-register__checks">
+                        <label class="oriel-login__check">
+                            <input type="checkbox" name="accept_terms" value="1" @checked(old('accept_terms')) required>
+                            {{ __('frontend.auth.accept_terms') }}
+                        </label>
+                        <label class="oriel-login__check">
+                            <input type="checkbox" name="accept_privacy_policy" value="1" @checked(old('accept_privacy_policy')) required>
+                            {{ __('frontend.auth.accept_privacy') }}
+                        </label>
                     </div>
-
+                    <button class="oriel-btn oriel-btn--solid oriel-btn--block" type="submit">
+                        {{ __('frontend.auth.register_button') }}
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
                 </form>
-
-                @include('frontend.auth._psychologist-register')
-
-                <div class="auth-footer" style="text-align:center;padding:0 50px 30px;">
+                <p class="oriel-login__foot">
                     {{ __('frontend.auth.has_account') }}
                     <a href="{{ route('frontend.auth.login') }}">{{ __('frontend.nav.login') }}</a>
-                </div>
+                </p>
             </div>
         </div>
     </section>
 </main>
+@endif
 @endsection
 
 @push('scripts')
 <script>
 (function () {
+  document.querySelectorAll('.oriel-register .oriel-eye').forEach((button) => {
+    button.addEventListener('click', function () {
+      const input = button.parentElement.querySelector('input');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.classList.toggle('is-on', show);
+    });
+  });
+
   const form = document.getElementById('professionalRegister');
   if (!form) return;
   const panels = form.querySelectorAll('.reg-panel');
@@ -178,12 +173,24 @@
   function show(n) {
     current = n;
     panels.forEach((p, i) => p.classList.toggle('active', i === n));
-    steps.forEach((s, i) => s.classList.toggle('active', i <= n));
+    steps.forEach((s, i) => {
+      s.classList.toggle('active', i === n);
+      s.classList.toggle('done', i < n);
+    });
     prev.style.visibility = n === 0 ? 'hidden' : 'visible';
     const last = n === panels.length - 1;
     next.hidden = last;
     draft.hidden = !last;
     submit.hidden = !last;
+    const panel = panels[n];
+    const title = document.getElementById('psychStepTitle');
+    const text = document.getElementById('psychStepText');
+    const stepNo = document.querySelector('.oriel-psych__stepno');
+    const aside = document.querySelector('.oriel-psych__aside');
+    if (title && panel) title.textContent = panel.querySelector('.panel-title h3')?.textContent || '';
+    if (text && panel) text.textContent = panel.querySelector('.panel-title p')?.textContent || '';
+    if (stepNo) stepNo.textContent = stepNo.textContent.replace(/\d+/, String(n + 1));
+    if (aside) aside.classList.toggle('is-first', n === 0);
   }
 
   const emailInput = form.querySelector('#psych_email');
@@ -278,6 +285,30 @@
       list.insertAdjacentHTML('beforeend', tpl.innerHTML.replaceAll('__i__', String(i)));
     });
   });
+
+  form.querySelectorAll('.oriel-eye').forEach((btn) => {
+    btn.addEventListener('click', function () {
+      const input = btn.parentElement.querySelector('input');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.classList.toggle('is-on', show);
+    });
+  });
+
+  form.querySelectorAll('.oriel-upload__box input').forEach((input) => {
+    input.addEventListener('change', function () {
+      const name = input.parentElement.querySelector('.oriel-upload__name');
+      if (name) name.textContent = input.files && input.files[0] ? input.files[0].name : name.dataset.empty || name.textContent;
+    });
+  });
+  const bio = document.getElementById('psych_bio');
+  const bioCount = document.getElementById('psychBioCount');
+  if (bio && bioCount) {
+    const paint = () => { bioCount.textContent = bio.value.length + ' / 1000'; };
+    bio.addEventListener('input', paint);
+    paint();
+  }
 
   show(0);
   if (form.classList.contains('active') === false) {

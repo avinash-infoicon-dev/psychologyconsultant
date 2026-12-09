@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'brand' => 'MindCare',
-    'tagline' => 'Consultation psychologique & juridique',
+    'brand' => 'ORIEL',
+    'tagline' => 'Votre psychologue, à portée de message.',
 
     'nav' => [
         'home' => 'Accueil',
@@ -1103,9 +1103,9 @@ return [
 
     'onboarding' => [
         'start_button' => 'Inscrivez-vous et commencez votre accompagnement',
-        'page_title' => 'Forfaits et abonnements',
+        'page_title' => 'Tarifs',
         'intro' => 'Choisissez la formule qui correspond à vos besoins, créez votre compte et accédez ensuite aux psychologues disponibles sur notre plateforme. Vous pourrez sélectionner le professionnel qui vous correspond et commencer à échanger avec lui en toute confidentialité.',
-        'plans_title' => 'Forfaits et abonnements',
+        'plans_title' => 'Tarifs',
         'plans_subtitle' => 'Sans contrat. Sans frais surprises.',
         'included' => 'Ce qui est inclus',
         'get_started' => 'Commencer',

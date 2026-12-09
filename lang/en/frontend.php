@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'brand' => 'MindCare',
-    'tagline' => 'Psychology Consultation',
+    'brand' => 'ORIEL',
+    'tagline' => 'Your psychologist, a message away.',
 
     'nav' => [
         'home' => 'Home',
@@ -1082,9 +1082,9 @@ return [
 
     'onboarding' => [
         'start_button' => 'Sign up and start your support',
-        'page_title' => 'Plans and subscriptions',
+        'page_title' => 'Rates',
         'intro' => 'Choose the plan that matches your needs, create your account, and then access the psychologists available on our platform. You will be able to select the professional who suits you and start talking with them in complete confidentiality.',
-        'plans_title' => 'Plans and subscriptions',
+        'plans_title' => 'Rates',
         'plans_subtitle' => 'No contracts. No surprise fees.',
         'included' => 'What’s included',
         'get_started' => 'Get started',
