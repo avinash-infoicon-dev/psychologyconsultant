@@ -19,7 +19,7 @@
                 </h1>
                 <p>{{ __('oriel.psych_reg.text') }}</p>
             </div>
-            <img src="{{ asset('frontendassets/assets/img/oriel/psych-hero.jpg') }}" alt="">
+            <img src="{{ \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/psych-hero.jpg') }}" alt="">
         </div>
         <svg class="oriel-join__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
             <path fill="#f6f3eb" d="M0 50C260 86 540 18 860 40C1140 60 1280 18 1440 34V90H0Z"/>

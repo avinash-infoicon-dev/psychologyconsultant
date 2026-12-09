@@ -7,7 +7,7 @@
     ];
     $tags = collect($profiles)->flatMap(fn ($profile) => array_slice($profile['tags'], 0, 3))->unique()->values();
     $languages = collect($profiles)->flatMap(fn ($profile) => $profile['languages'])->unique()->values();
-    $hero = asset('frontendassets/assets/img/oriel/directory-hero.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/directory-hero.jpg'));
+    $hero = \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/directory-hero.jpg');
 @endphp
 
 <main class="oriel-home oriel-psychs">
@@ -82,7 +82,7 @@
                         data-tags="{{ implode('|', $cardTags) }}"
                         data-formats="{{ implode('|', $profile['formats']) }}"
                         data-languages="{{ implode('|', $profile['languages']) }}">
-                        <img src="{{ asset('frontendassets/assets/img/oriel/'.$photo) }}" alt="">
+                        <img src="{{ \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/'.$photo) }}" alt="">
                         <div>
                             <h2>{{ $profile['name'] }}</h2>
                             <p class="oriel-psychs__role">{{ $profile['role'] }}</p>

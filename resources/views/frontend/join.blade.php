@@ -5,7 +5,7 @@
 @section('content')
 @php
     $registerUrl = route('frontend.auth.register', ['role' => 'psychologist']);
-    $v = fn (string $file) => asset('frontendassets/assets/img/oriel/'.$file).'?v='.filemtime(public_path('frontendassets/assets/img/oriel/'.$file));
+    $v = fn (string $file) => \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/'.$file);
     $hero = $v('join-hero.jpg');
     $origin = $v('join-origin.jpg');
     $plant = $v('join-plant.jpg');

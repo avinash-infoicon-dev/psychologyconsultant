@@ -16,7 +16,7 @@
             </a>
 
             <div class="oriel-profile__hero">
-                <img src="{{ asset('frontendassets/assets/img/oriel/'.$photo) }}" alt="">
+                <img src="{{ \App\Support\PublicMedia::versionedAssetHref('frontendassets/assets/img/oriel/'.$photo) }}" alt="">
                 <div>
                     <h1>{{ $profile['name'] }}</h1>
                     <p class="oriel-profile__role">{{ $profile['role'] }}</p>
