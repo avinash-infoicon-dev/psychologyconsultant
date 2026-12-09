@@ -1,0 +1,57 @@
+.fe-auth-page .fe-auth-panel--brand ul {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+}
+
+.fe-auth-page .fe-auth-panel--brand li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.95;
+}
+
+.fe-auth-page .fe-auth-panel--brand li i {
+  font-size: 1.1rem;
+}
+
+.fe-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--fe-muted);
+  font-size: 0.85rem;
+}
+
+.fe-auth-divider::before,
+.fe-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--fe-border);
+}
+
+.fe-locale-switch {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  background: var(--fe-bg);
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.fe-locale-switch a {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fe-muted);
+}
+
+.fe-locale-switch a.active {
+  background: #fff;
+  color: var(--fe-primary);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}

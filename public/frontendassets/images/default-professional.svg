@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title id="title">Default professional portrait</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ccfbf1"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="32" fill="url(#bg)"/>
+  <circle cx="160" cy="122" r="62" fill="#f8c9a5"/>
+  <path d="M103 111c3-47 31-75 66-75 38 0 61 31 55 77-16-17-34-28-55-30-20 18-41 29-66 28Z" fill="#334155"/>
+  <path d="M62 320c3-83 38-126 98-126s95 43 98 126Z" fill="url(#coat)"/>
+  <path d="m125 204 35 47 35-47-18-11h-34Z" fill="#fff"/>
+  <circle cx="160" cy="276" r="10" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M160 249v17M133 222c-19 8-25 28-22 49M187 222c19 8 25 28 22 49" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"/>
+</svg>

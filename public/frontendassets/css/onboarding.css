@@ -1,0 +1,227 @@
+.onboarding-hero .tp-hero-2-title {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.15;
+}
+
+.onboarding-page {
+  padding-top: 60px;
+}
+
+.onboarding-notice {
+  max-width: 860px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fef3c7;
+  color: #92400e;
+  text-align: center;
+}
+
+.onboarding-intro {
+  max-width: 920px;
+  margin: 0 auto 28px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.onboarding-steps {
+  max-width: 860px;
+  margin: 0 auto 48px;
+  padding-left: 1.2rem;
+}
+
+.onboarding-steps li {
+  margin-bottom: 10px;
+}
+
+.onboarding-heading {
+  margin-bottom: 36px;
+}
+
+.onboarding-heading p {
+  color: #64748b;
+}
+
+.onboarding-plan {
+  position: relative;
+  height: 100%;
+  border-radius: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 28px 24px 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.onboarding-plan--0 { background: #f3e8ff; }
+.onboarding-plan--1 { background: #4f46e5; color: #fff; }
+.onboarding-plan--2 { background: #dcfce7; }
+
+.onboarding-plan__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 0 24px 0 24px;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+}
+
+.onboarding-plan__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.onboarding-plan__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.onboarding-plan__icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.onboarding-plan h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.onboarding-plan__type,
+.onboarding-plan__text,
+.onboarding-plan__price span,
+.onboarding-plan li {
+  color: #64748b;
+}
+
+.onboarding-plan--1 .onboarding-plan__type,
+.onboarding-plan--1 .onboarding-plan__text,
+.onboarding-plan--1 .onboarding-plan__price span,
+.onboarding-plan--1 li,
+.onboarding-plan--1 h3,
+.onboarding-plan--1 .onboarding-plan__price,
+.onboarding-plan--1 .onboarding-plan__included {
+  color: #fff;
+}
+
+.onboarding-plan__text {
+  margin: 16px 0 20px;
+  min-height: 48px;
+}
+
+.onboarding-plan__price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.onboarding-plan__price span,
+.onboarding-plan__included {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.onboarding-plan ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.onboarding-plan li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 12px;
+}
+
+.onboarding-plan li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.onboarding-plan--1 li::before { background: #fff; color: #4f46e5; }
+.onboarding-plan--2 li::before { background: #16a34a; }
+
+.onboarding-plan__btn {
+  display: block;
+  margin-top: auto;
+  text-align: center;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onboarding-plan--0 .onboarding-plan__btn { background: #7c3aed; color: #fff; }
+.onboarding-plan--1 .onboarding-plan__btn { background: #fff; color: #4f46e5; }
+.onboarding-plan--2 .onboarding-plan__btn { background: #16a34a; color: #fff; }
+
+.onboarding-account {
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+}
+
+.onboarding-account .onboarding-plan__btn {
+  background: #0f766e;
+  color: #fff;
+  width: 100%;
+}
+
+.onboarding-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.onboarding-error {
+  color: #c0392b;
+}
+
+.onboarding-login {
+  margin-top: 16px;
+}
+
+.onboarding-start-btn,
+.tp-contact-form-btn .onboarding-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  margin-left: 12px;
+  padding: 14px 22px;
+  border-radius: 50px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tp-contact-form-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
