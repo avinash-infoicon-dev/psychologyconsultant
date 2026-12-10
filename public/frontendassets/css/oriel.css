@@ -3004,6 +3004,9 @@ body.oriel-site .tp-offcanvas-area {
   font-size: 13px;
   font-weight: 700;
 }
+.oriel-hero {
+  min-height: 470px;
+}
 
 .oriel-psychs__formats {
   display: flex;
