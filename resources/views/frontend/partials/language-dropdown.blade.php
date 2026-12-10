@@ -3,7 +3,7 @@
   $currentMeta = \App\Support\Locales::all()[$currentLocale] ?? ['label' => $currentLocale, 'short' => strtoupper($currentLocale)];
 @endphp
 
-<div class="fe-lang-dropdown" data-fe-dropdown>
+<div class="fe-lang-dropdown mb-0" data-fe-dropdown>
   <button type="button" class="fe-lang-dropdown__toggle" data-fe-dropdown-toggle aria-expanded="false">
     <i class="bi bi-translate"></i>
     <span>{{ $currentMeta['short'] }}</span>

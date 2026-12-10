@@ -36,7 +36,7 @@
                 </div>
                 <div class="oriel-phone__bubble oriel-phone__bubble--reply">
                     <span class="oriel-phone__avatar oriel-phone__avatar--green">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2" fill="currentColor"/><path d="M6.2 18.5c.9-2.6 2.8-3.9 5.8-3.9s4.9 1.3 5.8 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M8 14.5a3.2 3.2 0 0 1 3.2-3.2h.2a3.2 3.2 0 0 1 3.2 3.2V15a2.2 2.2 0 0 1-2.2 2.2h-2.2A2.2 2.2 0 0 1 8 15v-.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 12.2V11a1.8 1.8 0 0 1 3.6 0v1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </span>
                     <div>
                         <p>{{ __('oriel.guide.chat_2') }}</p>
@@ -73,18 +73,20 @@
                     <article class="oriel-guide__step">
                         <span class="oriel-guide__icon">
                             @if ($index === 0)
-                                <svg viewBox="0 0 32 32"><circle cx="13" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 25c1.2-3.8 3.8-5.6 7.5-5.6s6.3 1.8 7.5 5.6M23 11v6M20 14h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                <svg viewBox="0 0 32 32"><circle cx="13" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 24.5c1.1-3.6 3.5-5.4 7-5.4s5.9 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M23 10.5v6M20 13.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                             @elseif ($index === 1)
-                                <svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="21" cy="12.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 24.5c1-3.2 3.2-4.8 6.2-4.8s5.2 1.6 6.2 4.8M16.5 24.2c.7-2.2 2.2-3.4 4.4-3.4 2.1 0 3.6 1.1 4.3 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                <svg viewBox="0 0 32 32"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="13" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 24.5c1-3.2 3.2-4.8 6.5-4.8s5.5 1.6 6.5 4.8M17 24.2c.6-2.1 2.1-3.2 4.2-3.2 2 0 3.4 1 4.1 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                             @elseif ($index === 2)
-                                <svg viewBox="0 0 32 32"><path d="M7 8.5h12.5a4 4 0 0 1 0 8H13l-4.2 3.4V16.2A4.2 4.2 0 0 1 7 8.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                                <svg viewBox="0 0 32 32"><path d="M7 9.5h11.5a3.8 3.8 0 0 1 0 7.6H12.2L8 20.2v-3.2A3.8 3.8 0 0 1 7 9.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                             @else
-                                <svg viewBox="0 0 32 32"><rect x="6.5" y="8" width="19" height="16.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 13h19M11 6.5V9M21 6.5V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                <svg viewBox="0 0 32 32"><rect x="6.5" y="8" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 13h19M11 6.2V9.2M21 6.2V9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m13 19.2 2.1 2.1 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             @endif
                             <b>{{ $index + 1 }}</b>
                         </span>
-                        <h3>{{ $step['title'] }}</h3>
-                        <p>{{ $step['text'] }}</p>
+                        <div>
+                            <h3>{{ $step['title'] }}</h3>
+                            <p>{{ $step['text'] }}</p>
+                        </div>
                     </article>
                 @endforeach
             </div>
@@ -143,10 +145,7 @@
                     </a>
                     <a class="oriel-btn oriel-btn--ghost oriel-btn--on-mint" href="{{ $ratesUrl }}">{{ __('oriel.guide.plans') }}</a>
                 </div>
-                <svg class="oriel-guide__leaf" viewBox="0 0 120 140" aria-hidden="true">
-                    <path d="M96 18c-28 6-48 28-58 52 18-8 34-6 48 4-8 16-24 28-46 34 8 10 22 16 38 16 28 0 48-24 52-58 2-18-8-40-34-48Z" fill="#b7d7c4"/>
-                    <path d="M38 122c18-28 28-52 34-84" fill="none" stroke="#7eae93" stroke-width="3" stroke-linecap="round"/>
-                </svg>
+                <img class="oriel-guide__leaf" src="{{ asset('frontendassets/assets/img/oriel/leaf.png') }}" alt="">
             </article>
             <article class="oriel-guide__benefits">
                 @foreach ($benefits as $index => $benefit)
@@ -181,6 +180,11 @@
                     {{ __('oriel.guide.exchange') }}
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
+                <svg class="oriel-guide__cta-wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+                    <path fill="#187564" d="M0 86c180 42 340-36 560-6 190 26 340 52 560 14 140-16 230-4 320 10v116H0Z"/>
+                    <path fill="#24967c" d="M0 128c200-30 380 40 620 12 210-24 360-8 540 18 120 16 200 4 280-10v72H0Z"/>
+                    <path fill="#3aaa90" d="M0 164c220 28 400-22 640 8 200 24 380 6 540-14 90-10 170 4 260 10v52H0Z"/>
+                </svg>
             </div>
             <p class="oriel-guide__disclaimer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 20H3L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>
