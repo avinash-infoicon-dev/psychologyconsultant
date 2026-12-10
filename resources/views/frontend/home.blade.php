@@ -8,7 +8,7 @@
     $ratesUrl = route('frontend.onboarding.plans');
     $psychologistsUrl = route('frontend.services');
     $joinUrl = route('frontend.auth.register', ['role' => 'psychologist']);
-    $heroImage = asset('frontendassets/assets/img/oriel/hero.jpg');
+    $heroImage = asset('frontendassets/assets/img/oriel/hero-home.webp').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/hero-home.webp'));
     $coffeeImage = asset('frontendassets/assets/img/oriel/coffee.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/coffee.jpg'));
     $deskImage = asset('frontendassets/assets/img/oriel/desk.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/desk.jpg'));
 @endphp
