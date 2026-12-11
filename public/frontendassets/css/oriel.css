@@ -1836,8 +1836,10 @@ body.oriel-site .tp-offcanvas-area {
   border-radius: 14px;
   background: #f8efe6;
   color: #8a5a4a;
-  font-size: 13.5px;
+  font-size: 18px;
   text-align: center;
+  background-color: #fedfdf;
+  padding: 10px;
 }
 
 .oriel-guide__disclaimer svg {
@@ -3704,3 +3706,5 @@ body.oriel-site .tp-offcanvas-area {
 .oriel-guide__steps > .oriel-guide__step p {
   text-align: left;
 }
+
+
