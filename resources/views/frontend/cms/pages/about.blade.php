@@ -2,8 +2,8 @@
     $registerUrl = route('frontend.auth.register');
     $ratesUrl = route('frontend.onboarding.plans');
     $scene = asset('frontendassets/assets/img/oriel/hero.jpg');
-    $writeImage = asset('frontendassets/assets/img/oriel/guide-write.jpg');
-    $voiceImage = asset('frontendassets/assets/img/oriel/guide-voice.jpg');
+    $writeImage = asset('frontendassets/assets/img/oriel/guide-write.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/guide-write.jpg'));
+    $voiceImage = asset('frontendassets/assets/img/oriel/guide-voice.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/guide-voice.jpg'));
     $steps = __('oriel.guide.steps');
     $benefits = __('oriel.guide.benefits');
 @endphp

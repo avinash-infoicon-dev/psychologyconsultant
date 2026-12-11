@@ -180,7 +180,6 @@
                 <p>{{ __('oriel.rates_page.faq_kicker') }}</p>
                 <h2>{{ __('oriel.faq.title') }}</h2>
                 <p>{{ __('oriel.rates_page.faq_text') }}</p>
-                <a href="#comparatif">{{ __('oriel.rates_page.back_compare') }}</a>
             </header>
             <div class="oriel-faq__list">
                 @foreach (__('oriel.faq.items') as $item)
@@ -207,3 +206,26 @@
     </section>
 </main>
 @endsection
+
+@push('scripts')
+<script>
+  document.querySelectorAll('.oriel-rates a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var id = (link.getAttribute('href') || '').slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (!target) {
+        return;
+      }
+      event.preventDefault();
+      var smoother = window.ScrollSmoother && ScrollSmoother.get();
+      if (smoother) {
+        var y = Math.max(0, target.getBoundingClientRect().top + smoother.scrollTop() - 110);
+        smoother.scrollTo(y, false);
+        window.scrollTo(0, y);
+      } else {
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+@endpush

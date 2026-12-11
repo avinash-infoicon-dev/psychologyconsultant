@@ -1345,7 +1345,7 @@ body.oriel-site .tp-offcanvas-area {
 
 .oriel-guide__hero {
   position: relative;
-  padding: 36px 0 28px;
+  padding: 36px 0 96px;
   overflow: hidden;
 }
 
@@ -1649,12 +1649,13 @@ body.oriel-site .tp-offcanvas-area {
   overflow: hidden;
 }
 
-.oriel-guide__way img {
+.oriel-guide__ways > .oriel-guide__way > img {
   display: block;
   width: 100%;
-  height: 210px;
+  height: auto;
+  aspect-ratio: 1024 / 424;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center center;
 }
 
 .oriel-guide__way > div,
@@ -1829,7 +1830,11 @@ body.oriel-site .tp-offcanvas-area {
   justify-content: center;
   align-items: center;
   gap: 8px;
+  width: 100%;
   margin: 16px 0 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #f8efe6;
   color: #8a5a4a;
   font-size: 13.5px;
   text-align: center;
@@ -2132,7 +2137,7 @@ body.oriel-site .tp-offcanvas-area {
 
 .oriel-join__hero {
   position: relative;
-  padding: 28px 0 8px;
+  padding: 28px 0 88px;
   overflow: hidden;
 }
 

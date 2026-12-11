@@ -7,6 +7,7 @@
     $registerUrl = route('frontend.auth.register');
     $ratesUrl = route('frontend.onboarding.plans');
     $psychologistsUrl = route('frontend.services');
+    $joinAsPsychologistUrl = route('frontend.join');
     $joinUrl = route('frontend.auth.register', ['role' => 'psychologist']);
     $heroImage = asset('frontendassets/assets/img/oriel/hero-home.webp').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/hero-home.webp'));
     $coffeeImage = asset('frontendassets/assets/img/oriel/coffee.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/coffee.jpg'));
@@ -85,7 +86,7 @@
                 @endforeach
             </div>
             <div class="oriel-start">
-                <a class="oriel-btn oriel-btn--solid" href="{{ $ratesUrl }}">{{ __('oriel.how.start_today') }}</a>
+                <a class="oriel-btn oriel-btn--solid" href="{{ $registerUrl }}">{{ __('oriel.how.start_today') }}</a>
             </div>
         </div>
     </section>
@@ -171,7 +172,7 @@
                         </span>
                         <h3>{{ __('oriel.platform.patients_title') }}</h3>
                         <p>{{ __('oriel.platform.patients_text') }}</p>
-                        <a class="oriel-btn oriel-btn--solid" href="{{ $psychologistsUrl }}">{{ __('oriel.platform.patients_button') }} <span aria-hidden="true">→</span></a>
+                        <a class="oriel-btn oriel-btn--solid" href="{{ $joinAsPsychologistUrl }}">{{ __('oriel.platform.patients_button') }} <span aria-hidden="true">→</span></a>
                     </div>
                 </article>
                 <article class="oriel-platform__card oriel-platform__card--mint">
