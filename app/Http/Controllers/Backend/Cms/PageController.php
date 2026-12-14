@@ -280,6 +280,13 @@ class PageController extends Controller
             'funfact_circle',
             'social_background',
             'video_image',
+            'hero_image',
+            'platform_patients_image',
+            'platform_pros_image',
+            'guide_scene',
+            'guide_write_image',
+            'guide_voice_image',
+            'directory_hero',
         ];
 
         for ($n = 1; $n <= CmsServicesPageService::MAX_CARDS; $n++) {

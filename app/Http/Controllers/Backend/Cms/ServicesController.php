@@ -79,6 +79,8 @@ class ServicesController extends Controller
             $localeRules["translations.{$locale}.layout.*"] = ['nullable', 'string', 'max:8000'];
             $localeRules["translations.{$locale}.hero_background"] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
             $localeRules["translations.{$locale}.remove_hero_background"] = ['nullable', 'boolean'];
+            $localeRules["translations.{$locale}.directory_hero"] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
+            $localeRules["translations.{$locale}.remove_directory_hero"] = ['nullable', 'boolean'];
             for ($n = 1; $n <= CmsServicesPageService::MAX_CARDS; $n++) {
                 $localeRules["translations.{$locale}.item_{$n}_image"] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
                 $localeRules["translations.{$locale}.remove_item_{$n}_image"] = ['nullable', 'boolean'];
@@ -97,7 +99,7 @@ class ServicesController extends Controller
      */
     protected function syncLayoutImages(CmsPage $page, string $locale, Request $request, array $layout): array
     {
-        $keys = ['hero_background'];
+        $keys = ['hero_background', 'directory_hero'];
         for ($n = 1; $n <= CmsServicesPageService::MAX_CARDS; $n++) {
             $keys[] = 'item_'.$n.'_image';
         }

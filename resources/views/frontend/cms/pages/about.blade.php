@@ -1,11 +1,12 @@
 @php
+    $copy = new \App\Support\AboutPageCopy($page ?? null);
     $registerUrl = route('frontend.auth.register');
     $ratesUrl = route('frontend.onboarding.plans');
-    $scene = asset('frontendassets/assets/img/oriel/hero.jpg');
-    $writeImage = asset('frontendassets/assets/img/oriel/guide-write.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/guide-write.jpg'));
-    $voiceImage = asset('frontendassets/assets/img/oriel/guide-voice.jpg').'?v='.filemtime(public_path('frontendassets/assets/img/oriel/guide-voice.jpg'));
-    $steps = __('oriel.guide.steps');
-    $benefits = __('oriel.guide.benefits');
+    $scene = $copy->image('guide_scene', 'frontendassets/assets/img/oriel/hero.jpg');
+    $writeImage = $copy->image('guide_write_image', 'frontendassets/assets/img/oriel/guide-write.jpg');
+    $voiceImage = $copy->image('guide_voice_image', 'frontendassets/assets/img/oriel/guide-voice.jpg');
+    $steps = $copy->steps();
+    $benefits = $copy->benefits();
 @endphp
 
 <main class="oriel-home oriel-guide">
@@ -13,15 +14,15 @@
         <img class="oriel-guide__scene" src="{{ $scene }}" alt="">
         <div class="oriel-wrap oriel-guide__hero-grid">
             <div class="oriel-guide__copy">
-                <h1>{{ __('oriel.guide.title') }}</h1>
-                <p class="oriel-guide__lead">{{ __('oriel.guide.lead') }}</p>
-                <p>{{ __('oriel.guide.text') }}</p>
+                <h1>{{ $copy->line('guide_title') }}</h1>
+                <p class="oriel-guide__lead">{{ $copy->line('guide_lead') }}</p>
+                <p>{{ $copy->line('guide_text') }}</p>
                 <div class="oriel-actions">
                     <a class="oriel-btn oriel-btn--solid" href="{{ $registerUrl }}">
-                        {{ __('oriel.guide.exchange') }}
+                        {{ $copy->line('guide_exchange') }}
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
-                    <a class="oriel-btn oriel-btn--ghost" href="{{ $ratesUrl }}">{{ __('oriel.guide.rates') }}</a>
+                    <a class="oriel-btn oriel-btn--ghost" href="{{ $ratesUrl }}">{{ $copy->line('guide_rates') }}</a>
                 </div>
             </div>
             <div class="oriel-phone" aria-hidden="true">
@@ -30,8 +31,8 @@
                         <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2" fill="currentColor"/><path d="M6.2 18.5c.9-2.6 2.8-3.9 5.8-3.9s4.9 1.3 5.8 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                     </span>
                     <div>
-                        <p>{{ __('oriel.guide.chat_1') }}</p>
-                        <time>{{ __('oriel.guide.time_1') }} <span>✓✓</span></time>
+                        <p>{{ $copy->line('guide_chat_1') }}</p>
+                        <time>{{ $copy->line('guide_time_1') }} <span>✓✓</span></time>
                     </div>
                 </div>
                 <div class="oriel-phone__bubble oriel-phone__bubble--reply">
@@ -39,8 +40,8 @@
                         <svg viewBox="0 0 24 24"><path d="M8 14.5a3.2 3.2 0 0 1 3.2-3.2h.2a3.2 3.2 0 0 1 3.2 3.2V15a2.2 2.2 0 0 1-2.2 2.2h-2.2A2.2 2.2 0 0 1 8 15v-.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 12.2V11a1.8 1.8 0 0 1 3.6 0v1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </span>
                     <div>
-                        <p>{{ __('oriel.guide.chat_2') }}</p>
-                        <time>{{ __('oriel.guide.time_2') }}</time>
+                        <p>{{ $copy->line('guide_chat_2') }}</p>
+                        <time>{{ $copy->line('guide_time_2') }}</time>
                     </div>
                 </div>
                 <div class="oriel-phone__audio">
@@ -48,7 +49,7 @@
                         <svg viewBox="0 0 24 24"><path d="M9 7.2v9.6l8.2-4.8L9 7.2Z" fill="currentColor"/></svg>
                     </span>
                     <span class="oriel-phone__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                    <span>{{ __('oriel.guide.audio') }}</span>
+                    <span>{{ $copy->line('guide_audio') }}</span>
                 </div>
             </div>
         </div>
@@ -60,7 +61,7 @@
     <section class="oriel-section oriel-guide__steps-wrap">
         <div class="oriel-wrap">
             <h2 class="oriel-guide__center">
-                {{ __('oriel.guide.steps_title') }}
+                {{ $copy->line('guide_steps_title') }}
                 <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2.5l1.4 6.2 6.2 1.4-6.2 1.4L14 17.7l-1.4-6.2-6.2-1.4 6.2-1.4L14 2.5Z" fill="currentColor"/><path d="M22 15l.7 2.6 2.6.7-2.6.7-.7 2.6-.7-2.6-2.6-.7 2.6-.7.7-2.6Z" fill="currentColor"/></svg>
             </h2>
             <div class="oriel-guide__steps">
@@ -95,7 +96,7 @@
 
     <section class="oriel-section oriel-section--tight">
         <div class="oriel-wrap">
-            <h2 class="oriel-guide__center">{{ __('oriel.guide.ways_title') }}</h2>
+            <h2 class="oriel-guide__center">{{ $copy->line('guide_ways_title') }}</h2>
             <div class="oriel-guide__ways">
                 <article class="oriel-guide__way">
                     <img src="{{ $writeImage }}" alt="">
@@ -104,8 +105,8 @@
                             <svg viewBox="0 0 24 24"><path d="M5 6.5h10a3 3 0 0 1 0 6H9.5L6.5 15V12.2A3.2 3.2 0 0 1 5 6.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
                         </span>
                         <div>
-                            <h3>{{ __('oriel.guide.write_title') }}</h3>
-                            <p>{{ __('oriel.guide.write_text') }}</p>
+                            <h3>{{ $copy->line('guide_write_title') }}</h3>
+                            <p>{{ $copy->line('guide_write_text') }}</p>
                         </div>
                     </div>
                 </article>
@@ -116,8 +117,8 @@
                             <svg viewBox="0 0 24 24"><rect x="9" y="4" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 11.5a5 5 0 0 0 10 0M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                         </span>
                         <div>
-                            <h3>{{ __('oriel.guide.voice_title') }}</h3>
-                            <p>{{ __('oriel.guide.voice_text') }}</p>
+                            <h3>{{ $copy->line('guide_voice_title') }}</h3>
+                            <p>{{ $copy->line('guide_voice_text') }}</p>
                         </div>
                     </div>
                 </article>
@@ -128,10 +129,10 @@
     <section class="oriel-section oriel-section--tight">
         <div class="oriel-wrap oriel-guide__offer">
             <article class="oriel-guide__start">
-                <h2>{{ __('oriel.guide.offer_title') }}</h2>
-                <p class="oriel-guide__price"><b>{{ __('oriel.guide.offer_price') }}</b> <small>{{ __('oriel.guide.offer_unit') }}</small></p>
+                <h2>{{ $copy->line('guide_offer_title') }}</h2>
+                <p class="oriel-guide__price"><b>{{ $copy->offerPrice() }}</b> <small>{{ $copy->line('guide_offer_unit') }}</small></p>
                 <ul>
-                    @foreach (__('oriel.guide.offer_points') as $point)
+                    @foreach ($copy->offerPoints() as $point)
                         <li>
                             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             {{ $point }}
@@ -140,10 +141,10 @@
                 </ul>
                 <div class="oriel-actions">
                     <a class="oriel-btn oriel-btn--solid" href="{{ $registerUrl }}">
-                        {{ __('oriel.guide.exchange') }}
+                        {{ $copy->line('guide_exchange') }}
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </a>
-                    <a class="oriel-btn oriel-btn--ghost oriel-btn--on-mint" href="{{ $ratesUrl }}">{{ __('oriel.guide.plans') }}</a>
+                    <a class="oriel-btn oriel-btn--ghost oriel-btn--on-mint" href="{{ $ratesUrl }}">{{ $copy->line('guide_plans') }}</a>
                 </div>
                 <img class="oriel-guide__leaf" src="{{ asset('frontendassets/assets/img/oriel/leaf.png') }}" alt="">
             </article>
@@ -174,10 +175,10 @@
     <section class="oriel-section oriel-section--tight">
         <div class="oriel-wrap">
             <div class="oriel-guide__cta">
-                <h2>{{ __('oriel.guide.cta_title') }}</h2>
-                <p>{{ __('oriel.guide.cta_text') }}</p>
+                <h2>{{ $copy->line('guide_cta_title') }}</h2>
+                <p>{{ $copy->line('guide_cta_text') }}</p>
                 <a class="oriel-btn oriel-btn--light" href="{{ $registerUrl }}">
-                    {{ __('oriel.guide.exchange') }}
+                    {{ $copy->line('guide_exchange') }}
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <svg class="oriel-guide__cta-wave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -188,7 +189,7 @@
             </div>
             <p class="oriel-guide__disclaimer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 20H3L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>
-                {{ __('oriel.guide.disclaimer') }}
+                {{ $copy->line('guide_disclaimer') }}
             </p>
         </div>
     </section>

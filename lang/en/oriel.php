@@ -352,6 +352,7 @@ return [
         'join_title' => 'Are you a psychologist?',
         'join_text' => 'Join ORIEL and support your patients in a simple, flexible, and secure setting.',
         'join_button' => 'Join the platform',
+        'verified' => 'Verified psychologist',
         'back' => 'Back to psychologists',
         'approach' => 'My approach',
         'path' => 'My background',

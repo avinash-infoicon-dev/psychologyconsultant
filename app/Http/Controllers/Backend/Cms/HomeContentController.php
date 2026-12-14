@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CmsPage;
 use App\Services\Cms\CmsHomePageService;
 use App\Services\Cms\CmsUploadService;
+use App\Support\CmsHomeDefaults;
 use App\Support\Locales;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -76,8 +77,10 @@ class HomeContentController extends Controller
             $localeRules["translations.{$locale}.meta_description"] = ['nullable', 'string', 'max:500'];
             $localeRules["translations.{$locale}.layout"] = ['nullable', 'array'];
             $localeRules["translations.{$locale}.layout.*"] = ['nullable', 'string', 'max:8000'];
-            $localeRules["translations.{$locale}.video_image"] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
-            $localeRules["translations.{$locale}.remove_video_image"] = ['nullable', 'boolean'];
+            foreach (array_merge(['video_image'], CmsHomeDefaults::imageKeys()) as $imageKey) {
+                $localeRules["translations.{$locale}.{$imageKey}"] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
+                $localeRules["translations.{$locale}.remove_{$imageKey}"] = ['nullable', 'boolean'];
+            }
         }
 
         return $request->validate(array_merge([
@@ -91,15 +94,17 @@ class HomeContentController extends Controller
      */
     protected function syncLayoutImages(CmsPage $page, string $locale, Request $request, array $layout): array
     {
-        if ($request->boolean("translations.{$locale}.remove_video_image")) {
-            $this->uploads->delete($layout['video_image'] ?? null, 'cms/pages/');
-            $layout['video_image'] = null;
-        }
+        foreach (array_merge(['video_image'], CmsHomeDefaults::imageKeys()) as $imageKey) {
+            if ($request->boolean("translations.{$locale}.remove_{$imageKey}")) {
+                $this->uploads->delete($layout[$imageKey] ?? null, 'cms/pages/');
+                $layout[$imageKey] = null;
+            }
 
-        $file = $request->file("translations.{$locale}.video_image");
-        if ($file) {
-            $this->uploads->delete($layout['video_image'] ?? null, 'cms/pages/');
-            $layout['video_image'] = $this->uploads->store('cms/pages/'.$page->id.'/layout/'.$locale, $file)['path'];
+            $file = $request->file("translations.{$locale}.{$imageKey}");
+            if ($file) {
+                $this->uploads->delete($layout[$imageKey] ?? null, 'cms/pages/');
+                $layout[$imageKey] = $this->uploads->store('cms/pages/'.$page->id.'/layout/'.$locale, $file)['path'];
+            }
         }
 
         return $layout;

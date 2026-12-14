@@ -122,7 +122,11 @@
     if (!select) return;
     var sync = function () {
       document.querySelectorAll('.cms-template-panel').forEach(function (el) {
-        el.style.display = el.getAttribute('data-template') === select.value ? '' : 'none';
+        var active = el.getAttribute('data-template') === select.value;
+        el.style.display = active ? '' : 'none';
+        el.querySelectorAll('input, textarea, select').forEach(function (input) {
+          input.disabled = !active;
+        });
       });
     };
     select.addEventListener('change', sync);

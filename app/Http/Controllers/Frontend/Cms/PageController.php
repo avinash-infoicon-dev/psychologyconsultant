@@ -54,6 +54,17 @@ class PageController extends Controller
             $faqs = CmsFaq::query()->active()->with('translations')->orderBy('sort_order')->get();
         }
 
+        if ($page->isServicesTemplate()) {
+            $psychologists = Professional::query()
+                ->psychologists()
+                ->listedForPatients()
+                ->with(['user', 'specializations.translations', 'professionalType'])
+                ->orderByDesc('is_featured')
+                ->orderBy('first_name')
+                ->orderBy('last_name')
+                ->get();
+        }
+
         return view('frontend.cms.pages.show', compact('page', 'testimonials', 'teamMembers', 'psychologists', 'faqs'));
     }
 }

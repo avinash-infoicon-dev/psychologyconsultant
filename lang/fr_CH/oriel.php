@@ -352,6 +352,7 @@ return [
         'join_title' => 'Vous êtes psychologue ?',
         'join_text' => 'Rejoignez ORIEL et accompagnez vos patients dans un cadre simple, flexible et sécurisé.',
         'join_button' => 'Rejoindre la plateforme',
+        'verified' => 'Psychologue vérifié',
         'back' => 'Retour aux psychologues',
         'approach' => 'Mon approche',
         'path' => 'Mon parcours',

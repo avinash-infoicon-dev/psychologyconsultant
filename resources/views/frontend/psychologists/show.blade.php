@@ -4,8 +4,14 @@
 
 @section('content')
 @php
-    $photo = $profile['photo'] === 'elise' ? 'elise.jpg' : 'thomas.jpg';
+    $photo = ($profile['photo'] ?? '') === 'elise' ? 'elise.jpg' : 'thomas.jpg';
+    $photoUrl = $profile['photo_url'] ?? asset('frontendassets/assets/img/oriel/'.$photo);
     $registerUrl = route('frontend.auth.register');
+    $facts = array_filter([
+        'approach' => $profile['approach'] ?? '',
+        'path' => $profile['path'] ?? '',
+        'drive' => $profile['drive'] ?? '',
+    ]);
 @endphp
 <main class="oriel-home oriel-profile">
     <section class="oriel-section oriel-section--tight">
@@ -16,7 +22,7 @@
             </a>
 
             <div class="oriel-profile__hero">
-                <img src="{{ asset('frontendassets/assets/img/oriel/'.$photo) }}" alt="">
+                <img src="{{ $photoUrl }}" alt="">
                 <div>
                     <h1>{{ $profile['name'] }}</h1>
                     <p class="oriel-profile__role">{{ $profile['role'] }}</p>
@@ -39,6 +45,7 @@
                 </div>
             </div>
 
+            @if ($facts !== [])
             <div class="oriel-profile__facts">
                 <article>
                     <span aria-hidden="true">
@@ -68,6 +75,7 @@
                     </div>
                 </article>
             </div>
+            @endif
 
             <aside class="oriel-profile__cta">
                 <span aria-hidden="true">

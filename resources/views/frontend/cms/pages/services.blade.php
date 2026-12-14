@@ -1,21 +1,31 @@
 @php
-    $profiles = __('oriel.directory.profiles');
+    $copy = new \App\Support\DirectoryPageCopy($page ?? null);
+    $cards = ($psychologists ?? collect())->map(function ($professional) {
+        return array_merge(
+            \App\Support\DirectoryProfile::fromProfessional($professional),
+            ['slug' => (string) $professional->slug]
+        );
+    });
     $formatLabels = [
-        'written' => __('oriel.directory.written'),
-        'audio' => __('oriel.directory.audio'),
-        'video' => __('oriel.directory.video'),
+        'written' => $copy->line('directory_written'),
+        'audio' => $copy->line('directory_audio'),
+        'video' => $copy->line('directory_video'),
     ];
-    $tags = collect($profiles)->flatMap(fn ($profile) => array_slice($profile['tags'], 0, 3))->unique()->values();
-    $languages = collect($profiles)->flatMap(fn ($profile) => $profile['languages'])->unique()->values();
-    $hero = asset('frontendassets/assets/img/oriel/directory-hero.jpg');
+    $tags = $cards->flatMap(fn ($card) => array_slice($card['tags'], 0, 3))->unique()->values();
+    $languages = $cards->flatMap(fn ($card) => collect($card['language_codes'])->map(fn ($code, $index) => [
+        'code' => $code,
+        'label' => $card['languages'][$index] ?? $code,
+    ]))->unique('code')->values();
+    $formatsInUse = $cards->flatMap(fn ($card) => $card['formats'])->unique()->values();
+    $hero = $copy->image('directory_hero', 'frontendassets/assets/img/oriel/directory-hero.jpg');
 @endphp
 
 <main class="oriel-home oriel-psychs">
     <section class="oriel-psychs__hero">
         <div class="oriel-wrap oriel-psychs__hero-grid">
             <div>
-                <h1>{{ __('oriel.directory.title') }}</h1>
-                <p>{{ __('oriel.directory.text') }}</p>
+                <h1>{{ $copy->line('directory_title') }}</h1>
+                <p>{{ $copy->line('directory_text') }}</p>
             </div>
             <img src="{{ $hero }}" alt="">
         </div>
@@ -29,13 +39,13 @@
             <div class="oriel-psychs__filters" data-directory>
                 <button type="button" class="oriel-psychs__all is-on" data-clear>
                     <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span data-count-label>{{ __('oriel.directory.all') }} (<span data-count>{{ count($profiles) }}</span>)</span>
+                    <span data-count-label>{{ $copy->line('directory_all') }} (<span data-count>{{ $cards->count() }}</span>)</span>
                 </button>
 
                 <div class="oriel-psychs__drop">
                     <button type="button" aria-expanded="false" data-filter="tag">
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.2 6.4 11.4 12.8 4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        <span data-filter-label>{{ __('oriel.directory.support') }}</span>
+                        <span data-filter-label>{{ $copy->line('directory_support') }}</span>
                         <svg class="oriel-psychs__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2 12 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </button>
                     <div class="oriel-psychs__menu" hidden>
@@ -45,44 +55,45 @@
                     </div>
                 </div>
 
+                @if ($formatsInUse->isNotEmpty())
                 <div class="oriel-psychs__drop">
                     <button type="button" aria-expanded="false" data-filter="format">
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.2h7.2a2 2 0 0 1 2 2V11a1.2 1.2 0 0 1-1.2 1.2H5.2L3 13.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-                        <span data-filter-label>{{ __('oriel.directory.formats') }}</span>
+                        <span data-filter-label>{{ $copy->line('directory_formats') }}</span>
                         <svg class="oriel-psychs__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2 12 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </button>
                     <div class="oriel-psychs__menu" hidden>
-                        @foreach ($formatLabels as $key => $label)
-                            <button type="button" data-value="{{ $key }}">{{ $label }}</button>
+                        @foreach ($formatsInUse as $key)
+                            <button type="button" data-value="{{ $key }}">{{ $formatLabels[$key] ?? $key }}</button>
                         @endforeach
                     </div>
                 </div>
+                @endif
 
                 <div class="oriel-psychs__drop">
                     <button type="button" aria-expanded="false" data-filter="language">
                         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.8 8h10.4M8 2.8c1.6 1.6 2.4 3.3 2.4 5.2S9.6 11.6 8 13.2C6.4 11.6 5.6 9.9 5.6 8S6.4 4.4 8 2.8Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-                        <span data-filter-label>{{ __('oriel.directory.language') }}</span>
+                        <span data-filter-label>{{ $copy->line('directory_language') }}</span>
                         <svg class="oriel-psychs__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2 8 10.2 12 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </button>
                     <div class="oriel-psychs__menu" hidden>
                         @foreach ($languages as $language)
-                            <button type="button" data-value="{{ $language }}">{{ $language }}</button>
+                            <button type="button" data-value="{{ $language['code'] }}">{{ $language['label'] }}</button>
                         @endforeach
                     </div>
                 </div>
             </div>
 
             <div class="oriel-psychs__grid">
-                @foreach ($profiles as $slug => $profile)
+                @foreach ($cards as $profile)
                     @php
                         $cardTags = array_slice($profile['tags'], 0, 3);
-                        $photo = $profile['photo'] === 'elise' ? 'elise-card.jpg' : 'thomas.jpg';
                     @endphp
                     <article class="oriel-psychs__card"
                         data-tags="{{ implode('|', $cardTags) }}"
                         data-formats="{{ implode('|', $profile['formats']) }}"
-                        data-languages="{{ implode('|', $profile['languages']) }}">
-                        <img src="{{ asset('frontendassets/assets/img/oriel/'.$photo) }}" alt="">
+                        data-languages="{{ implode('|', $profile['language_codes']) }}">
+                        <img src="{{ $profile['photo_url'] }}" alt="">
                         <div>
                             <h2>{{ $profile['name'] }}</h2>
                             <p class="oriel-psychs__role">{{ $profile['role'] }}</p>
@@ -91,6 +102,7 @@
                                     <li>{{ $tag }}</li>
                                 @endforeach
                             </ul>
+                            @if ($profile['formats'] !== [])
                             <ul class="oriel-psychs__formats">
                                 @foreach ($profile['formats'] as $format)
                                     <li>
@@ -105,30 +117,33 @@
                                     </li>
                                 @endforeach
                             </ul>
+                            @endif
+                            @if ($profile['languages'] !== [])
                             <p class="oriel-psychs__lang">
                                 <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.8 8h10.4M8 2.8c1.6 1.6 2.4 3.3 2.4 5.2S9.6 11.6 8 13.2C6.4 11.6 5.6 9.9 5.6 8S6.4 4.4 8 2.8Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-                                {{ count($profile['languages']) > 1 ? __('oriel.directory.languages') : __('oriel.directory.language') }} : {{ implode(', ', $profile['languages']) }}
+                                {{ count($profile['languages']) > 1 ? $copy->line('directory_languages') : $copy->line('directory_language') }} : {{ implode(', ', $profile['languages']) }}
                             </p>
-                            <a class="oriel-btn oriel-btn--solid" href="{{ route('frontend.services.show', $slug) }}">
-                                {{ __('oriel.directory.discover') }}
+                            @endif
+                            <a class="oriel-btn oriel-btn--solid" href="{{ route('frontend.services.show', $profile['slug']) }}">
+                                {{ $copy->line('directory_discover') }}
                                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </a>
                         </div>
                     </article>
                 @endforeach
             </div>
-            <p class="oriel-psychs__empty" data-empty hidden>{{ __('oriel.directory.empty') }}</p>
+            <p class="oriel-psychs__empty" data-empty @if ($cards->isNotEmpty()) hidden @endif>{{ $copy->line('directory_empty') }}</p>
 
             <aside class="oriel-psychs__join">
                 <span aria-hidden="true">
                     <svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="21" cy="13" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.8 23.2c.8-3.2 3-4.8 6.2-4.8s5.4 1.6 6.2 4.8M18.2 18.8c2.4.2 4.2 1.4 5 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 </span>
                 <div>
-                    <strong>{{ __('oriel.directory.join_title') }}</strong>
-                    <p>{{ __('oriel.directory.join_text') }}</p>
+                    <strong>{{ $copy->line('directory_join_title') }}</strong>
+                    <p>{{ $copy->line('directory_join_text') }}</p>
                 </div>
                 <a class="oriel-btn oriel-btn--on-mint" href="{{ route('frontend.join') }}">
-                    {{ __('oriel.directory.join_button') }}
+                    {{ $copy->line('directory_join_button') }}
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
             </aside>

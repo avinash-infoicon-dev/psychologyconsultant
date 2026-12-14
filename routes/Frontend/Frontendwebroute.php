@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Frontend\AppointmentController;
+use App\Models\Professional;
+use App\Support\DirectoryProfile;
 use App\Http\Controllers\Frontend\Auth\EmailVerificationController;
 use App\Http\Controllers\Frontend\Auth\LoginController;
 use App\Http\Controllers\Frontend\Auth\PasswordResetController;
@@ -44,6 +46,20 @@ Route::get('/', [HomeController::class, 'index'])->name('frontend.home');
 Route::get('/about', fn () => app(CmsPageController::class)->show('about'))->name('frontend.about');
 Route::get('/services', fn () => app(CmsPageController::class)->show('services'))->name('frontend.services');
 Route::get('/services/{psychologist}', function (string $psychologist) {
+    $professional = Professional::query()
+        ->psychologists()
+        ->listedForPatients()
+        ->with(['user', 'specializations.translations', 'professionalType'])
+        ->where('slug', $psychologist)
+        ->first();
+
+    if ($professional) {
+        return view('frontend.psychologists.show', [
+            'slug' => $psychologist,
+            'profile' => DirectoryProfile::fromProfessional($professional),
+        ]);
+    }
+
     $profiles = trans('oriel.directory.profiles');
     abort_unless(is_array($profiles) && isset($profiles[$psychologist]), 404);
 

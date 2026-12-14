@@ -12,6 +12,7 @@ use App\Models\Plan;
 use App\Models\Professional;
 use App\Services\Cms\CmsHomePageService;
 use App\Services\Cms\CmsServicesPageService;
+use App\Support\HomePageCopy;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -77,6 +78,8 @@ class HomeController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('frontend.home', compact('homeSliders', 'testimonials', 'teamMembers', 'psychologists', 'aboutPage', 'faqs', 'faqPage', 'servicesPage', 'homePage', 'plans'));
+        $copy = new HomePageCopy($homePage, $plans);
+
+        return view('frontend.home', compact('homeSliders', 'testimonials', 'teamMembers', 'psychologists', 'aboutPage', 'faqs', 'faqPage', 'servicesPage', 'homePage', 'plans', 'copy'));
     }
 }
