@@ -9,7 +9,6 @@
     $ratesUrl = route('frontend.onboarding.plans');
     $psychologistsUrl = route('frontend.services');
     $joinAsPsychologistUrl = route('frontend.join');
-    $joinUrl = route('frontend.auth.register', ['role' => 'psychologist']);
     $heroImage = $copy->image('hero_image', 'frontendassets/assets/img/oriel/hero-home.webp');
     $coffeeImage = $copy->image('platform_patients_image', 'frontendassets/assets/img/oriel/coffee.jpg');
     $deskImage = $copy->image('platform_pros_image', 'frontendassets/assets/img/oriel/desk.jpg');
@@ -185,7 +184,7 @@
                         </span>
                         <h3>{{ $copy->line('platform_pros_title') }}</h3>
                         <p>{{ $copy->line('platform_pros_text') }}</p>
-                        <a class="oriel-btn oriel-btn--ghost oriel-btn--on-mint" href="{{ $joinUrl }}">{{ $copy->line('platform_pros_button') }} <span aria-hidden="true">→</span></a>
+                        <a class="oriel-btn oriel-btn--ghost oriel-btn--on-mint" href="{{ $joinAsPsychologistUrl }}">{{ $copy->line('platform_pros_button') }} <span aria-hidden="true">→</span></a>
                     </div>
                     <img src="{{ $deskImage }}" alt="">
                 </article>
