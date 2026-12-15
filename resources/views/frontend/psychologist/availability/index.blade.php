@@ -106,7 +106,7 @@
 @endphp
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <div class="fe-profile-toolbar">
       <div>
         <h2 style="margin:0;">{{ __('frontend.availability.title') }}</h2>

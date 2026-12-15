@@ -4,7 +4,7 @@
 @section('page_title', __('frontend.reports.create'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <p class="fe-muted">{{ __('frontend.reports.form_hint') }}</p>
 
     <form method="post" action="{{ route($routePrefix.'.reports.store') }}" class="fe-form" data-report-form>

@@ -3,6 +3,7 @@
 return [
     'brand' => 'ORIEL',
     'tagline' => 'Votre psychologue, à portée de message.',
+    'upload_too_large' => 'Ce fichier est trop volumineux. Choisissez un fichier plus petit et réessayez.',
 
     'nav' => [
         'home' => 'Accueil',

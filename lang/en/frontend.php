@@ -3,6 +3,7 @@
 return [
     'brand' => 'ORIEL',
     'tagline' => 'Your psychologist, a message away.',
+    'upload_too_large' => 'This upload is too large. Choose a smaller file and try again.',
 
     'nav' => [
         'home' => 'Home',

@@ -3,6 +3,7 @@
 return [
     'brand' => 'MindCare',
     'tagline' => 'Psychologische Beratung',
+    'upload_too_large' => 'Diese Datei ist zu gross. Wählen Sie eine kleinere Datei und versuchen Sie es erneut.',
 
     'nav' => [
         'home' => 'Startseite',

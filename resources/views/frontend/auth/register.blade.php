@@ -340,6 +340,10 @@ Previous register layout (kept for reference):
         <h2>{{ __('frontend.auth.register_title') }}</h2>
         <!-- <p class="fe-subtitle">{{ __('frontend.auth.register_subtitle') }}</p> -->
 
+        @if (session('error'))
+          <div class="fe-alert fe-alert--error">{{ session('error') }}</div>
+        @endif
+
         @if ($errors->any())
           <div class="fe-alert fe-alert--error">
             <ul style="margin:0;padding-left:1.1rem;">

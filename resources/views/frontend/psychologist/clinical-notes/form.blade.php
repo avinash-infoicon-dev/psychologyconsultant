@@ -4,7 +4,7 @@
 @section('page_title', $note ? __('frontend.clinical_notes.edit') : __('frontend.clinical_notes.create'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <h2 style="margin-top:0;">{{ $note ? __('frontend.clinical_notes.edit') : __('frontend.clinical_notes.create') }}</h2>
     <p class="fe-muted">{{ $patient->user?->name }}</p>
 

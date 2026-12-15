@@ -9,6 +9,7 @@ use App\Http\Middleware\SetApiLocale;
 use App\Http\Middleware\SetLocale;
 use App\Support\Locales;
 use Illuminate\Foundation\Application;
+use Illuminate\Http\Exceptions\PostTooLargeException;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
@@ -124,5 +125,16 @@ return Application::configure(basePath: dirname(__DIR__))
             Locales::applyFromRequest($request, true);
 
             return null;
+        });
+
+        $exceptions->render(function (PostTooLargeException $e, Request $request) {
+            Locales::applyFromRequest($request, true);
+            $message = __('frontend.upload_too_large');
+
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['message' => $message], 413);
+            }
+
+            return back()->with('error', $message);
         });
     })->create();

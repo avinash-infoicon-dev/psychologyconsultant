@@ -5,7 +5,7 @@
 
 @section('content')
   {{-- Success flash is rendered by frontend.layouts.dashboard --}}
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <div class="fe-exchange-queue__head">
       <div>
         <h2 style="margin:0;">{{ __('frontend.clinical_notes.title') }}</h2>

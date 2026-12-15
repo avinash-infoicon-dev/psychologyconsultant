@@ -4,7 +4,7 @@
 @section('page_title', __('frontend.tracking.title'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <h2 style="margin-top:0;">{{ __('frontend.tracking.title') }}</h2>
     <p class="fe-muted">{{ __('frontend.tracking.subtitle') }}</p>
 

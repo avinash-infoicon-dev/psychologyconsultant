@@ -12,7 +12,7 @@
   : __('frontend.reports.show_title', ['id' => $report->id]))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
       <a href="{{ route($routePrefix.'.reports.index') }}" class="fe-btn fe-btn--outline fe-btn--sm">{{ __('frontend.reports.back') }}</a>
       <span class="fe-report-badge {{ $report->statusBadgeClass() }}">{{ __('frontend.reports.status_'.$report->status) }}</span>

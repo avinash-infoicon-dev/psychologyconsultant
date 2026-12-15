@@ -1995,36 +1995,3 @@ a.fe-dash-btn-icon:hover {
     top: -2px;
 }
 
-/* Dashboard shell uses the public site look. Page actions stay the same. */
-body.oriel-dash {
-  background: #f6f3eb;
-  color: #16382f;
-}
-
-body.oriel-dash .dashboard-main {
-  background: transparent;
-}
-
-body.oriel-dash .twin-sidebar {
-  box-shadow: none;
-  border-right: 1px solid #e4dfd4;
-}
-
-body.oriel-dash .dashboard-main-body .card,
-body.oriel-dash .dashboard-main-body .fe-dash-profile-card,
-body.oriel-dash .dashboard-main-body .pricing-plan {
-  border: 1px solid #e4dfd4;
-  box-shadow: 0 10px 30px rgba(22, 56, 47, 0.06);
-}
-
-body.oriel-dash .bg-primary-600,
-body.oriel-dash .btn-primary,
-body.oriel-dash .btn.btn-primary {
-  background-color: #1b6b56 !important;
-  border-color: #145846 !important;
-}
-
-body.oriel-dash .text-primary-600,
-body.oriel-dash .hover-text-primary:hover {
-  color: #1b6b56 !important;
-}

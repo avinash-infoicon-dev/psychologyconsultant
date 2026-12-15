@@ -236,142 +236,51 @@
   @endif
 
   <div class="row gy-20-px mb-20">
-    <div class="col-sm-3">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.stat_active_patients') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.psychologist.patients.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.reports.view') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.psychologist.patients.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-users"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.stat_active_patients') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ $patientCount }}</h2>
         </div>
-        <a href="{{ route('frontend.psychologist.patients.index') }}" class="d-flex align-items-center justify-content-between gap-8 text-decoration-none">
-          <div>
-            <h2 class="text-2xl mb-0">{{ $patientCount }}</h2>
-            <div class="mt-16">
-              <span class="text-primary-600 text-lg line-height-1"><i class="ph ph-arrow-up"></i></span>
-              <span class="text-primary-600 fw-medium">{{ __('frontend.dashboard.stat_active_patients') }}</span>
-            </div>
-          </div>
-          <div>
-            {{--<div id="psychBarChart"></div>--}}
-          </div>
-        </a>
-      </div>
+      </a>
     </div>
-
-    <div class="col-sm-3">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.stat_new_requests') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.psychologist.relationships.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.reports.view') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.psychologist.relationships.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-user-plus"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.stat_new_requests') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ $psychKpiRequests }}</h2>
         </div>
-        <a href="{{ route('frontend.psychologist.relationships.index') }}" class="d-flex align-items-center justify-content-between gap-8 text-decoration-none">
-          <div>
-            <h2 class="text-2xl mb-0">{{ $psychKpiRequests }}</h2>
-            <div class="mt-16">
-              <span class="text-warning-600 text-lg line-height-1"><i class="ph ph-arrows-down-up"></i></span>
-              <span class="text-warning-600 fw-medium">{{ __('frontend.dashboard.stat_new_requests') }}</span>
-            </div>
-          </div>
-          <div style="width:140px">
-            <div class="remove-tooltip-title rounded-tooltip-value">
-              {{--<div id="psychLineChart"></div>--}}
-            </div>
-          </div>
-        </a>
-      </div>
+      </a>
     </div>
-
-    <div class="col-sm-3">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.stat_unread_conversations') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.psychologist.conversations.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.reports.view') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.psychologist.conversations.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-chat-circle-dots"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.stat_unread_conversations') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ $psychKpiUnread }}</h2>
+          <span class="text-secondary-light text-sm">{{ $psychKpiUnreadMessages }} {{ __('frontend.dashboard.unread_messages') }}</span>
         </div>
-        <a href="{{ route('frontend.psychologist.conversations.index') }}" class="d-flex align-items-center justify-content-between gap-8 text-decoration-none">
-          <div>
-            <h2 class="text-2xl mb-0">{{ $psychKpiUnread }}</h2>
-            <div class="mt-16">
-              <span class="text-danger-600 text-lg line-height-1"><i class="ph ph-arrow-down"></i></span>
-              <span class="text-danger-600 fw-medium">{{ $psychKpiUnreadMessages }} {{ __('frontend.dashboard.unread_messages') }}</span>
-            </div>
-          </div>
-          <div>
-            {{--<div id="psychRadialChart" class="m--8-px" style="min-width:90px; min-height:90px;"></div>--}}
-          </div>
-        </a>
-      </div>
+      </a>
     </div>
-
-    <div class="col-sm-3">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.stat_awaiting_reply') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.psychologist.conversations.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.reports.view') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.psychologist.conversations.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-hourglass"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.stat_awaiting_reply') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ $pendingCount }}</h2>
+          <span class="text-secondary-light text-sm">{{ $overdueCount }} {{ __('frontend.dashboard.stat_overdue') }}</span>
         </div>
-        <a href="{{ route('frontend.psychologist.conversations.index') }}" class="d-flex align-items-center justify-content-between gap-8 text-decoration-none">
-          <div>
-            <h2 class="text-2xl mb-0">{{ $pendingCount }}</h2>
-            <div class="mt-16">
-              <span class="text-warning-600 text-lg line-height-1"><i class="ph ph-hourglass"></i></span>
-              <span class="text-warning-600 fw-medium">{{ $overdueCount }} {{ __('frontend.dashboard.stat_overdue') }}</span>
-            </div>
-          </div>
-          <div>
-            {{--<div id="psychAwaitChart"></div>--}}
-          </div>
-        </a>
-      </div>
+      </a>
     </div>
   </div>
  
@@ -570,7 +479,7 @@
   </div>
 
   {{-- Pending Relationship Requests --}}
-  <section class="fe-cms-card fe-exchange-queue fe-dash-queue-card">
+  <section class="fe-cms-card patient-surface fe-exchange-queue fe-dash-queue-card">
     <div class="fe-exchange-queue__head">
       <h2>{{ __('frontend.dashboard.patient_requests_title') }}</h2>
       <a href="{{ route('frontend.psychologist.relationships.index') }}" class="fe-btn fe-btn--outline">
@@ -626,7 +535,7 @@
   </section>
 
   {{-- §5.7 queue of exchanges to process --}}
-  <section class="fe-cms-card fe-exchange-queue fe-dash-queue-card">
+  <section class="fe-cms-card patient-surface fe-exchange-queue fe-dash-queue-card">
     <div class="fe-exchange-queue__head">
       <h2>{{ __('frontend.psych_queue.title') }}</h2>
       <a href="{{ route('frontend.psychologist.conversations.index') }}" class="fe-btn fe-btn--outline">
@@ -661,79 +570,68 @@
 
   <div class="row gy-20-px mb-20">
     <div class="col-lg-4">
-      <div class="user-grid-card position-relative border radius-16 overflow-hidden bg-base h-100">
-        <img src="{{ asset('commonassets/images/user-grid/user-grid-bg1.png') }}" alt="" class="w-100 object-fit-cover">
-        <a
-          href="{{ route('frontend.psychologist.profile.show') }}"
-          class="fe-dash-profile-card__menu z-2"
-          aria-label="{{ __('frontend.dashboard.quick_profile') }}"
-        >
-          <i class="bi bi-three-dots-vertical"></i>
-        </a>
-        <div class="pb-24 ms-16 mb-24 me-16 mt--100">
-          <div class="text-center border border-top-0 border-start-0 border-end-0">
-            <img
-              src="{{ $avatarUrl }}"
-              alt="{{ $user->name }}"
-              class="border br-white border-width-2-px w-200-px h-200-px rounded-circle object-fit-cover"
+      <div class="dash-profile h-100">
+        <div class="dash-profile__cover">
+          <a
+            href="{{ route('frontend.psychologist.profile.show') }}"
+            class="dash-profile__menu"
+            aria-label="{{ __('frontend.dashboard.quick_profile') }}"
+          >
+            <i class="bi bi-three-dots-vertical"></i>
+          </a>
+        </div>
+        <div class="dash-profile__body">
+          <img src="{{ $avatarUrl }}" alt="{{ $user->name }}" class="dash-profile__avatar">
+          <h2 class="dash-profile__name">{{ $displayName }}</h2>
+          <p class="dash-profile__role">{{ __('frontend.dashboard.psychologist_subtitle') }}</p>
+          <ul class="dash-profile__facts">
+            <li>
+              <span>{{ __('backend.psychologists.license') }}</span>
+              <strong>{{ $psychologist?->license_number ?: '—' }}</strong>
+            </li>
+            <li>
+              <span>{{ __('backend.psychologists.specialization') }}</span>
+              <strong>{{ $psychologist?->specialization ?: '—' }}</strong>
+            </li>
+            <li>
+              <span>{{ __('frontend.dashboard.stat_verified') }}</span>
+              @if (in_array($psychologist?->verification_status, ['verified'], true) || $psychologist?->is_verified)
+                <strong class="dash-profile__pill is-ok">{{ __('frontend.psych_profile.verification_status_'.($psychologist?->verification_status ?: 'verified')) }}</strong>
+              @else
+                <strong class="dash-profile__pill is-wait">{{ __('frontend.psych_profile.verification_status_'.($psychologist?->verification_status ?: 'draft')) }}</strong>
+              @endif
+            </li>
+          </ul>
+          @if ($psychologist)
+            @include('frontend.psychologist.partials.verification-banner', ['professional' => $psychologist])
+          @endif
+          <div class="dash-profile__actions">
+            <a href="{{ route('frontend.psychologist.profile.show') }}" class="btn btn-primary btn-sm">
+              {{ __('frontend.dashboard.quick_profile') }}
+            </a>
+            <a
+              href="{{ route('frontend.psychologist.conversations.index') }}"
+              class="dash-profile__icon"
+              aria-label="{{ __('frontend.dashboard.quick_messages') }}"
+              title="{{ __('frontend.dashboard.quick_messages') }}"
             >
-            <h2 class="h6 mb-0 mt-16">{{ $displayName }}</h2>
-            {{-- <span class="text-secondary-light mb-8 d-block">{{ $user->email }}</span> --}}
-            <span class="text-secondary-light text-sm mb-16 d-block">{{ __('frontend.dashboard.psychologist_subtitle') }}</span>
-          </div>
-          <div class="mt-24">
-            <h2 class="h6 text-xl mb-16">{{ __('frontend.dashboard.account_profile') }}</h2>
-            <ul>
-              <li class="d-flex align-items-center gap-1 mb-12">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('backend.psychologists.license') }}</span>
-                <span class="w-70 text-secondary-light fw-medium">: {{ $psychologist?->license_number ?: '—' }}</span>
-              </li>
-              <li class="d-flex align-items-center gap-1 mb-12">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('backend.psychologists.specialization') }}</span>
-                <span class="w-70 text-secondary-light fw-medium">: {{ $psychologist?->specialization ?: '—' }}</span>
-              </li>
-              <li class="d-flex align-items-center gap-1 mb-16">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('frontend.dashboard.stat_verified') }}</span>
-                <span class="w-70 fw-medium">:
-                  @if (in_array($psychologist?->verification_status, ['verified'], true) || $psychologist?->is_verified)
-                    <span class="bg-success-focus text-success-600 border border-success-main px-12 py-2 radius-4 fw-medium text-sm">{{ __('frontend.psych_profile.verification_status_'.($psychologist?->verification_status ?: 'verified')) }}</span>
-                  @else
-                    <span class="bg-warning-focus text-warning-600 border border-warning-main px-12 py-2 radius-4 fw-medium text-sm">{{ __('frontend.psych_profile.verification_status_'.($psychologist?->verification_status ?: 'draft')) }}</span>
-                  @endif
-                </span>
-              </li>
-            </ul>
-            @if ($psychologist)
-              @include('frontend.psychologist.partials.verification-banner', ['professional' => $psychologist])
-            @endif
-            <div class="d-flex flex-wrap align-items-center gap-8">
-              <a href="{{ route('frontend.psychologist.profile.show') }}" class="btn btn-primary btn-sm px-16 py-8 radius-8">
-                {{ __('frontend.dashboard.quick_profile') }}
-              </a>
-              <a
-                href="{{ route('frontend.psychologist.conversations.index') }}"
-                class="w-40-px h-40-px d-flex align-items-center justify-content-center bg-success-50 text-success-600 rounded-circle"
-                aria-label="{{ __('frontend.dashboard.quick_messages') }}"
-                title="{{ __('frontend.dashboard.quick_messages') }}"
-              >
-                <i class="bi bi-pencil-square"></i>
-              </a>
-              <a
-                href="{{ route('frontend.psychologist.availability.index') }}"
-                class="w-40-px h-40-px d-flex align-items-center justify-content-center bg-danger-50 text-danger-600 rounded-circle"
-                aria-label="{{ __('frontend.dashboard.quick_availability') }}"
-                title="{{ __('frontend.dashboard.quick_availability') }}"
-              >
-                <i class="bi bi-calendar-week"></i>
-              </a>
-            </div>
+              <i class="bi bi-chat-dots"></i>
+            </a>
+            <a
+              href="{{ route('frontend.psychologist.availability.index') }}"
+              class="dash-profile__icon"
+              aria-label="{{ __('frontend.dashboard.quick_availability') }}"
+              title="{{ __('frontend.dashboard.quick_availability') }}"
+            >
+              <i class="bi bi-calendar-week"></i>
+            </a>
           </div>
         </div>
       </div>
     </div>
 
     <div class="col-lg-8">
-      <div class="card h-100">
+      <div class="patient-home-box card h-100">
         <div class="card-body p-24">
           <ul class="nav border-gradient-tab nav-pills mb-20 d-inline-flex" id="psych-home-tabs" role="tablist">
             <li class="nav-item" role="presentation">
@@ -880,66 +778,27 @@
   @endif
 
   <div class="row gy-20-px mb-20">
-    <div class="col-sm-4">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.quick_profile') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.psychologist.profile.show') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.reports.view') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.psychologist.profile.show') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-user"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.quick_profile') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ __('frontend.dashboard.stat_profile_hint') }}</h2>
         </div>
-        <a href="{{ route('frontend.psychologist.profile.show') }}" class="d-flex align-items-center justify-content-between gap-8 text-decoration-none">
-          <div>
-            <h2 class="text-2xl mb-0">{{ __('frontend.dashboard.quick_profile') }}</h2>
-            <div class="mt-16">
-              <span class="text-primary-600 text-lg line-height-1"><i class="ph ph-user"></i></span>
-              <span class="text-primary-600 fw-medium">{{ __('frontend.dashboard.stat_profile_hint') }}</span>
-            </div>
-          </div>
-        </a>
-      </div>
+      </a>
     </div>
-
-    <div class="col-sm-4">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.quick_availability') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.psychologist.availability.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.reports.view') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.psychologist.availability.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-calendar"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.quick_availability') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ __('frontend.availability.title') }}</h2>
         </div>
-        <a href="{{ route('frontend.psychologist.availability.index') }}" class="d-flex align-items-center justify-content-between gap-8 text-decoration-none">
-          <div>
-            <h2 class="text-2xl mb-0">{{ __('frontend.dashboard.quick_availability') }}</h2>
-            <div class="mt-16">
-              <span class="text-warning-600 text-lg line-height-1"><i class="ph ph-calendar"></i></span>
-              <span class="text-warning-600 fw-medium">{{ __('frontend.availability.title') }}</span>
-            </div>
-          </div>
-        </a>
-      </div>
+      </a>
     </div>
 
     {{--<div class="col-sm-4">

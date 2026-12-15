@@ -4,7 +4,7 @@
 @section('page_title', $absence ? __('frontend.absences.edit') : __('frontend.absences.create'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <h2 style="margin-top:0;">{{ $absence ? __('frontend.absences.edit') : __('frontend.absences.create') }}</h2>
 
     <form

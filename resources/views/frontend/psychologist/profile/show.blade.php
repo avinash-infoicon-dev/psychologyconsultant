@@ -18,7 +18,7 @@
 @endphp
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <div class="fe-exchange-queue__head">
       <div>
         <h2 style="margin:0;">{{ __('frontend.psych_profile.title') }}</h2>

@@ -4,7 +4,7 @@
 @section('page_title', __('profile_api.web.title'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <form action="{{ route('frontend.patient.profile.update') }}" method="post" enctype="multipart/form-data">
       @csrf
       @method('PUT')

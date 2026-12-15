@@ -54,214 +54,125 @@
   @endphp
 
   <div class="row gy-20-px mb-20">
-    <div class="col-sm-4">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.quick_conversations') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.patient.conversations.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.dashboard.quick_conversations') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.patient.conversations.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-chat-circle-dots"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.quick_conversations') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ $conversationCount }}</h2>
+          <span class="text-secondary-light text-sm">{{ $unreadMessageCount }} {{ __('frontend.dashboard.unread_messages') }}</span>
         </div>
-        <div class="d-flex align-items-center justify-content-between gap-8">
-          <div>
-            <h2 class="text-2xl mb-0">{{ $conversationCount }}</h2>
-            <div class="mt-16">
-              <span class="text-primary-600 text-lg line-height-1">
-                <i class="ph ph-chat-circle-dots"></i>
-              </span>
-              <span class="text-primary-600 fw-medium">{{ $unreadMessageCount }} {{ __('frontend.dashboard.unread_messages') }}</span>
-            </div>
-          </div>
-          <div>
-            {{-- <div id="barChart"></div> --}}
-          </div>
-        </div>
-      </div>
+      </a>
     </div>
-
-    <div class="col-sm-4">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ $subscription?->plan?->name ?: __('frontend.dashboard.no_plan') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.patient.subscription.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.dashboard.quick_subscription') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.patient.subscription.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-crown"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.stat_plan') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ $subscription?->plan?->name ?: __('frontend.dashboard.no_plan') }}</h2>
+          <span class="text-secondary-light text-sm">
+            {{ __('frontend.dashboard.renewal') }}:
+            {{ $subscription?->current_period_ends_at?->format('d M Y') ?? ($exchangeBalance['renewal_label'] ?? '—') }}
+          </span>
         </div>
-        <div class="d-flex align-items-center justify-content-between gap-8">
-          <div>
-            <h2 class="text-2xl mb-0">{{ (int) ($exchangeBalance['remaining'] ?? 0) }}</h2>
-            <div class="mt-16">
-              <span class="text-warning-600 text-lg line-height-1">
-                <i class="ph ph-arrows-down-up"></i>
-              </span>
-              <span class="text-warning-600 fw-medium">{{ __('frontend.dashboard.exchanges_remaining') }}</span>
-            </div>
-            <div class="mt-8 text-secondary-light text-sm">
-              {{ __('frontend.dashboard.renewal') }}:
-              {{ $subscription?->current_period_ends_at?->format('d M Y') ?? ($exchangeBalance['renewal_label'] ?? '—') }}
-            </div>
-          </div>
-          <div style="width:140px">
-            <div class="remove-tooltip-title rounded-tooltip-value">
-              {{-- <div id="lineChart"></div> --}}
-            </div>
-          </div>
-        </div>
-      </div>
+      </a>
     </div>
-
-    <div class="col-sm-4">
-      <div class="bg-base p-24 radius-20 h-100">
-        <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
-          <span class="text-neutral-700 fw-medium">{{ __('frontend.dashboard.find_psychologist') }}</span>
-          <div class="dropdown">
-            <button type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <iconify-icon icon="entypo:dots-three-vertical" class="icon text-secondary-light"></iconify-icon>
-            </button>
-            <ul class="dropdown-menu p-12 border bg-base shadow">
-              <li>
-                <a href="{{ route('frontend.patient.psychologists.index') }}"
-                  class="dropdown-item px-16 py-8 rounded text-secondary-light bg-hover-neutral-200 text-hover-neutral-900 d-flex align-items-center gap-10">
-                  <iconify-icon icon="hugeicons:view" class="icon text-lg line-height-1"></iconify-icon>
-                  {{ __('frontend.dashboard.find_psychologist') }}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.patient.subscription.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-arrows-left-right"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.exchanges_remaining') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ (int) ($exchangeBalance['remaining'] ?? 0) }}</h2>
         </div>
-        <div class="d-flex align-items-center justify-content-between gap-8">
-          <div>
-            <h2 class="text-2xl mb-0"><i class="ph ph-magnifying-glass"></i></h2>
-            <div class="mt-16">
-              <span class="text-danger-600 text-lg line-height-1">
-                <i class="ph ph-arrow-right"></i>
-              </span>
-              <a href="{{ route('frontend.patient.psychologists.index') }}">
-                <span class="text-danger-600 fw-medium">{{ __('frontend.dashboard.find_psychologist_hint') }}</span>
-              </a>
-            </div>
-          </div>
-          <div>
-            {{-- <div id="radialChart" class="m--8-px" style="min-width:90px; min-height:90px;"></div> --}}
-          </div>
+      </a>
+    </div>
+    <div class="col-xxl-3 col-sm-6">
+      <a href="{{ route('frontend.patient.psychologists.index') }}" class="bg-base p-20 radius-16 h-100 d-flex align-items-center gap-16 text-decoration-none">
+        <span class="w-56-px h-56-px bg-primary-50 text-primary-600 rounded-circle d-flex align-items-center justify-content-center text-2xl flex-shrink-0">
+          <i class="ph ph-magnifying-glass"></i>
+        </span>
+        <div>
+          <span class="text-secondary-light text-sm fw-medium">{{ __('frontend.dashboard.find_psychologist') }}</span>
+          <h2 class="h6 fw-semibold mb-0">{{ __('frontend.dashboard.find_psychologist_hint') }}</h2>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 
 
   <div class="row gy-20-px mb-20">
     <div class="col-lg-4">
-      <div class="user-grid-card position-relative border radius-16 overflow-hidden bg-base h-100">
-        <img src="{{ asset('commonassets/images/user-grid/user-grid-bg1.png') }}" alt="" class="w-100 object-fit-cover">
-        <a
-          href="{{ route('frontend.patient.profile.show') }}"
-          class="fe-dash-profile-card__menu z-2"
-          aria-label="{{ __('frontend.dashboard.quick_profile') }}"
-        >
-          <i class="bi bi-three-dots-vertical"></i>
-        </a>
-        <div class="pb-24 ms-16 mb-24 me-16 mt--100">
-          <div class="text-center border border-top-0 border-start-0 border-end-0">
-            <img
-              src="{{ $avatarUrl }}"
-              alt="{{ $user->name }}"
-              class="border br-white border-width-2-px w-200-px h-200-px rounded-circle object-fit-cover"
-            >
-            <h2 class="h6 mb-0 mt-16">{{ __('frontend.dashboard.welcome', ['name' => $user->name]) }}</h2>
-            <span class="text-secondary-light mb-8 d-block">{{ $user->email }}</span>
-            <span class="text-secondary-light text-sm mb-16 d-block">{{ __('frontend.dashboard.patient_subtitle') }}</span>
-          </div>
-          <div class="mt-24">
-            <h2 class="h6 text-xl mb-16">{{ __('frontend.dashboard.account_profile') }}</h2>
-            <ul>
-             {{-- <li class="d-flex align-items-center gap-1 mb-12">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('backend.name') }}</span>
-                <span class="w-70 text-secondary-light fw-medium">: {{ $user->name }}</span>
-              </li>
-              <li class="d-flex align-items-center gap-1 mb-12">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('backend.email') }}</span>
-                <span class="w-70 text-secondary-light fw-medium">: {{ $user->email }}</span>
-              </li>
-              <li class="d-flex align-items-center gap-1 mb-12">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('frontend.dashboard.stat_conversations') }}</span>
-                <span class="w-70 text-secondary-light fw-medium">: {{ $conversationCount }}</span>
-              </li>--}}
-              <li class="d-flex align-items-center gap-1 mb-12">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('frontend.dashboard.stat_plan') }}</span>
-                <span class="w-70 text-secondary-light fw-medium">: {{ $subscription?->plan?->name ?: __('frontend.dashboard.no_plan') }}</span>
-              </li>
-              <li class="d-flex align-items-center gap-1 mb-16">
-                <span class="w-30 text-md fw-semibold text-primary-light">{{ __('backend.patients.email_verified') }}</span>
-                <span class="w-70 fw-medium">:
-                  @if ($user->hasVerifiedEmail())
-                    <span class="bg-success-focus text-success-600 border border-success-main px-12 py-2 radius-4 fw-medium text-sm">{{ __('frontend.dashboard.verified') }}</span>
-                  @else
-                    <span class="bg-warning-focus text-warning-600 border border-warning-main px-12 py-2 radius-4 fw-medium text-sm">{{ __('ui.pending') }}</span>
-                  @endif
-                </span>
-              </li>
-            </ul>
-            <div class="d-flex flex-wrap align-items-center gap-8">
-              @if ($care['messaging_paused'] ?? false)
-                <a href="{{ $care['history_url'] ?? route('frontend.patient.conversations.index') }}" class="btn btn-primary btn-sm px-16 py-8 radius-8">
-                  {{ __('frontend.dashboard.view_conversation_history') }}
-                </a>
-              @elseif (($care['continue_url'] ?? null))
-                <a href="{{ $care['continue_url'] }}" class="btn btn-primary btn-sm px-16 py-8 radius-8">
-                  {{ __('frontend.dashboard.continue_conversation') }}
-                </a>
+      <div class="dash-profile h-100">
+        <div class="dash-profile__cover">
+          <a
+            href="{{ route('frontend.patient.profile.show') }}"
+            class="dash-profile__menu"
+            aria-label="{{ __('frontend.dashboard.quick_profile') }}"
+          >
+            <i class="bi bi-three-dots-vertical"></i>
+          </a>
+        </div>
+        <div class="dash-profile__body">
+          <img src="{{ $avatarUrl }}" alt="{{ $user->name }}" class="dash-profile__avatar">
+          <h2 class="dash-profile__name">{{ __('frontend.dashboard.welcome', ['name' => $user->name]) }}</h2>
+          <p class="dash-profile__role">{{ __('frontend.dashboard.patient_subtitle') }}</p>
+          <ul class="dash-profile__facts">
+            <li>
+              <span>{{ __('frontend.dashboard.stat_plan') }}</span>
+              <strong>{{ $subscription?->plan?->name ?: __('frontend.dashboard.no_plan') }}</strong>
+            </li>
+            <li>
+              <span>{{ __('backend.patients.email_verified') }}</span>
+              @if ($user->hasVerifiedEmail())
+                <strong class="dash-profile__pill is-ok">{{ __('frontend.dashboard.verified') }}</strong>
               @else
-                <a href="{{ route('frontend.patient.psychologists.index') }}" class="btn btn-primary btn-sm px-16 py-8 radius-8">
-                  {{ __('frontend.dashboard.find_psychologist') }}
-                </a>
+                <strong class="dash-profile__pill is-wait">{{ __('ui.pending') }}</strong>
               @endif
-              <a
-                href="{{ route('frontend.patient.conversations.index') }}"
-                class="w-40-px h-40-px d-flex align-items-center justify-content-center bg-success-50 text-success-600 rounded-circle"
-                aria-label="{{ __('frontend.dashboard.quick_conversations') }}"
-                title="{{ __('frontend.dashboard.quick_conversations') }}"
-              >
-                <i class="bi bi-pencil-square"></i>
+            </li>
+          </ul>
+          <div class="dash-profile__actions">
+            @if ($care['messaging_paused'] ?? false)
+              <a href="{{ $care['history_url'] ?? route('frontend.patient.conversations.index') }}" class="btn btn-primary btn-sm">
+                {{ __('frontend.dashboard.view_conversation_history') }}
               </a>
-              <a
-                href="{{ route('frontend.patient.subscription.index') }}"
-                class="w-40-px h-40-px d-flex align-items-center justify-content-center bg-danger-50 text-danger-600 rounded-circle"
-                aria-label="{{ __('frontend.dashboard.quick_subscription') }}"
-                title="{{ __('frontend.dashboard.quick_subscription') }}"
-              >
-                <i class="bi bi-credit-card"></i>
+            @elseif (($care['continue_url'] ?? null))
+              <a href="{{ $care['continue_url'] }}" class="btn btn-primary btn-sm">
+                {{ __('frontend.dashboard.continue_conversation') }}
               </a>
-            </div>
+            @else
+              <a href="{{ route('frontend.patient.psychologists.index') }}" class="btn btn-primary btn-sm">
+                {{ __('frontend.dashboard.find_psychologist') }}
+              </a>
+            @endif
+            <a
+              href="{{ route('frontend.patient.conversations.index') }}"
+              class="dash-profile__icon"
+              aria-label="{{ __('frontend.dashboard.quick_conversations') }}"
+              title="{{ __('frontend.dashboard.quick_conversations') }}"
+            >
+              <i class="bi bi-chat-dots"></i>
+            </a>
+            <a
+              href="{{ route('frontend.patient.subscription.index') }}"
+              class="dash-profile__icon"
+              aria-label="{{ __('frontend.dashboard.quick_subscription') }}"
+              title="{{ __('frontend.dashboard.quick_subscription') }}"
+            >
+              <i class="bi bi-credit-card"></i>
+            </a>
           </div>
         </div>
       </div>
     </div>
 
     <div class="col-lg-8">
-      <div class="card h-100">
+      <div class="patient-home-box card h-100">
         <div class="card-body p-24">
           <ul class="nav border-gradient-tab nav-pills mb-20 d-inline-flex" id="patient-home-tabs" role="tablist">
             <li class="nav-item" role="presentation">
@@ -369,9 +280,9 @@
   @endphp
 
   <div class="row gy-20-px mb-20">
-    <div class="col-sm-4">
+    <div class="col-xxl-4 col-sm-6">
       <div
-        class="bg-base p-24 radius-20 h-100{{ (int) ($balance['remaining'] ?? 0) <= 2 ? ' is-low' : '' }}"
+        class="patient-home-box bg-base p-24 radius-20 h-100{{ (int) ($balance['remaining'] ?? 0) <= 2 ? ' is-low' : '' }}"
         data-exchange-balance
       >
         <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
@@ -430,7 +341,7 @@
     </div>
 
     <div class="col-sm-4">
-      <div class="bg-base p-24 radius-20 h-100">
+      <div class="patient-home-box bg-base p-24 radius-20 h-100">
         <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
           <span class="text-neutral-700 fw-medium">{{ __('relationship.accepted_requests') }}</span>
           <div class="dropdown">
@@ -495,7 +406,7 @@
     </div>
 
     <div class="col-sm-4">
-      <div class="bg-base p-24 radius-20 h-100">
+      <div class="patient-home-box bg-base p-24 radius-20 h-100">
         <div class="d-flex align-items-center justify-content-between gap-8 pb-20 mb-20 border-bottom border-neutral-200">
           <span class="text-neutral-700 fw-medium">{{ __('frontend.psych_queue.title') }}</span>
           <div class="dropdown">

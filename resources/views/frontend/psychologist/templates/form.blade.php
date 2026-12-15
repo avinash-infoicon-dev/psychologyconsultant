@@ -4,7 +4,7 @@
 @section('page_title', $template ? __('frontend.templates.edit') : __('frontend.templates.create'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <h2 style="margin-top:0;">{{ $template ? __('frontend.templates.edit') : __('frontend.templates.create') }}</h2>
 
     <form

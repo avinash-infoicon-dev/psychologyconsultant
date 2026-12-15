@@ -80,7 +80,7 @@
 
   <div class="card h-100 p-0 radius-12">
     <form method="get" role="search">
-      <div class="card-header border-bottom bg-base py-16 px-24 d-flex align-items-center flex-wrap gap-3 justify-content-between">
+      <div class="patient-surface card-header border-bottom bg-base py-16 px-24 d-flex align-items-center flex-wrap gap-3 justify-content-between">
         <div class="d-flex align-items-center flex-wrap gap-3">
           {{--<span class="text-md fw-medium text-secondary-light mb-0">Show</span>
           <select name="per_page" class="form-select form-select-sm w-auto ps-12 py-6 radius-12 h-40-px" onchange="this.form.submit()">
@@ -214,8 +214,12 @@
       @endphp
 
       <div class="col-xxl-3 col-md-6 user-grid-card">
-        <div class="position-relative border radius-16 overflow-hidden bg-base h-100">
-          <img src="{{ $bannerUrl }}" alt="" class="w-100 object-fit-cover">
+        <div class="patient-surface position-relative border radius-16 overflow-hidden bg-base h-100">
+          <div class="patient-psych-cover">
+            @if ($professional->cover_image)
+              <img src="{{ $bannerUrl }}" alt="" onerror="this.remove()">
+            @endif
+          </div>
 
           <div class="dropdown position-absolute top-0 end-0 me-16 mt-16 z-2">
             <button type="button" data-bs-toggle="dropdown" aria-expanded="false"

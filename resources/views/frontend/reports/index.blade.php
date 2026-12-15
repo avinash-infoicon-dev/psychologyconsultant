@@ -4,7 +4,7 @@
 @section('page_title', __('frontend.reports.title'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
       <div>
         <p class="mb-0 fe-muted">{{ __('frontend.reports.hint') }}</p>

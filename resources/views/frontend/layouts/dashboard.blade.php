@@ -54,11 +54,18 @@
   <link rel="stylesheet" href="{{ asset('commonassets/css/style.css')}}">
   {{-- <link rel="stylesheet" href="{{ asset('frontendassets/css/dashboard.css') }}?v={{ filemtime(public_path('frontendassets/css/dashboard.css')) }}"> --}}
   <link rel="stylesheet" href="{{ asset('frontendassets/css/dashboard.css') }}?v={{ $assetVersion('frontendassets/css/dashboard.css') }}">
-  <link rel="stylesheet" href="{{ \App\Support\PublicMedia::versionedAssetHref('frontendassets/css/oriel.css') }}">
+  @php
+    $dashUser = auth()->user();
+    $isOrielDash = $dashUser && ($dashUser->isPatient() || $dashUser->isPsychologist());
+  @endphp
+  @if ($isOrielDash)
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="{{ asset('frontendassets/css/patient-dashboard.css') }}?v={{ $assetVersion('frontendassets/css/patient-dashboard.css') }}">
+  @endif
 
   @stack('styles')
 </head>
-<body class="position-relative z-1 oriel-dash">
+<body class="position-relative z-1{{ !empty($isOrielDash) ? ' oriel-dash' : '' }}">
 {{--<body class="position-relative z-1 twin-collapsed">--}}
   <img
     src="{{ asset('commonassets/images/body-bg.png') }}"

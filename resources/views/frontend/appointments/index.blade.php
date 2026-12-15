@@ -4,7 +4,7 @@
 @section('page_title', __('frontend.appointments.title'))
 
 @section('content')
-  <div class="fe-cms-card">
+  <div class="fe-cms-card patient-surface">
     <div class="fe-exchange-queue__head">
       <div>
         <h2 style="margin:0;">{{ __('frontend.appointments.title') }}</h2>
@@ -56,12 +56,12 @@
     @endif
   </div>
 
-  <div class="fe-cms-card" style="margin-top:1rem;">
+  <div class="fe-cms-card patient-surface" style="margin-top:1rem;">
     <h2 style="margin-top:0;">{{ __('frontend.appointments.upcoming') }}</h2>
     @include('frontend.appointments._table', ['rows' => $upcoming, 'isPsychologist' => $isPsychologist, 'routePrefix' => $routePrefix, 'showActions' => true])
   </div>
 
-  <div class="fe-cms-card" style="margin-top:1rem;">
+  <div class="fe-cms-card patient-surface" style="margin-top:1rem;">
     <h2 style="margin-top:0;">{{ __('frontend.appointments.history') }}</h2>
     @include('frontend.appointments._table', ['rows' => $history, 'isPsychologist' => $isPsychologist, 'routePrefix' => $routePrefix, 'showActions' => false])
   </div>

@@ -5,7 +5,7 @@
 
 @section('content')
   <div
-    class="fe-cms-card"
+    class="fe-cms-card patient-surface"
     data-fe-notification-inbox
     data-open-label="{{ __('frontend.notifications.open') }}"
     data-mark-read-label="{{ __('frontend.notifications.mark_read') }}"

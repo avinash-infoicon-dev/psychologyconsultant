@@ -23,7 +23,7 @@
 
   <article class="fe-profile">
     <div class="fe-profile-cover">
-      <img src="{{ $professional->cover_image_url }}" alt="">
+      <img src="{{ $professional->cover_image_url }}" alt="" onerror="this.remove()">
     </div>
 
     <header class="fe-profile-header">

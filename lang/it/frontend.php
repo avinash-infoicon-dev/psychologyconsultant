@@ -3,6 +3,7 @@
 return [
     'brand' => 'MindCare',
     'tagline' => 'Consulenza psicologica',
+    'upload_too_large' => 'Questo file è troppo grande. Scegli un file più piccolo e riprova.',
 
     'nav' => [
         'home' => 'Home',
