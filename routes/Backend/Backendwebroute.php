@@ -10,7 +10,10 @@ use App\Http\Controllers\Backend\Cms\FaqController as CmsFaqController;
 use App\Http\Controllers\Backend\Cms\BlogCategoryController as CmsBlogCategoryController;
 use App\Http\Controllers\Backend\Cms\BlogPostController as CmsBlogPostController;
 use App\Http\Controllers\Backend\Cms\PageController as CmsPageController;
+use App\Http\Controllers\Backend\Cms\ChromeContentController as CmsChromeContentController;
 use App\Http\Controllers\Backend\Cms\HomeContentController as CmsHomeContentController;
+use App\Http\Controllers\Backend\Cms\JoinContentController as CmsJoinContentController;
+use App\Http\Controllers\Backend\Cms\RatesContentController as CmsRatesContentController;
 use App\Http\Controllers\Backend\Cms\ServicesController as CmsServicesController;
 use App\Http\Controllers\Backend\Cms\SiteSettingController as CmsSiteSettingController;
 use App\Http\Controllers\Backend\DashboardController;
@@ -36,14 +39,14 @@ use Illuminate\Support\Facades\Route;
 $adminPrefix = 'admin';
 
 Route::prefix($adminPrefix)->group(function () {
-    Route::middleware('guest')->group(function () {
+    Route::middleware('guest:admin')->group(function () {
         Route::get('/', [AdminLoginController::class, 'index'])->name('admin');
         Route::post('/login', [AdminLoginController::class, 'login'])->name('admin.login');
     });
 
     Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('admin.locale');
 
-    Route::middleware(['auth', 'backend.access'])->group(function () {
+    Route::middleware(['auth:admin', 'backend.access'])->group(function () {
         Route::post('/logout', [AdminLoginController::class, 'logout'])->name('admin.logout');
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
         Route::get('/notifications', [BackendNotificationController::class, 'index'])->name('admin.notifications.index');
@@ -198,6 +201,9 @@ Route::prefix($adminPrefix)->group(function () {
             Route::get('/cms/pages', [CmsPageController::class, 'index'])->name('admin.cms.pages.index');
             Route::get('/cms/home', [CmsHomeContentController::class, 'edit'])->name('admin.cms.home.edit');
             Route::get('/cms/services', [CmsServicesController::class, 'edit'])->name('admin.cms.services.edit');
+            Route::get('/cms/rates', [CmsRatesContentController::class, 'edit'])->name('admin.cms.rates.edit');
+            Route::get('/cms/join', [CmsJoinContentController::class, 'edit'])->name('admin.cms.join.edit');
+            Route::get('/cms/chrome', [CmsChromeContentController::class, 'edit'])->name('admin.cms.chrome.edit');
             Route::get('/cms/pages/{page}/sections', [CmsPageController::class, 'sections'])->name('admin.cms.pages.sections');
         });
         Route::middleware('permission:cms.pages.create')->group(function () {
@@ -209,6 +215,9 @@ Route::prefix($adminPrefix)->group(function () {
             Route::put('/cms/pages/{page}', [CmsPageController::class, 'update'])->name('admin.cms.pages.update');
             Route::put('/cms/home', [CmsHomeContentController::class, 'update'])->name('admin.cms.home.update');
             Route::put('/cms/services', [CmsServicesController::class, 'update'])->name('admin.cms.services.update');
+            Route::put('/cms/rates', [CmsRatesContentController::class, 'update'])->name('admin.cms.rates.update');
+            Route::put('/cms/join', [CmsJoinContentController::class, 'update'])->name('admin.cms.join.update');
+            Route::put('/cms/chrome', [CmsChromeContentController::class, 'update'])->name('admin.cms.chrome.update');
         });
         Route::middleware('permission:cms.pages.delete')->group(function () {
             Route::delete('/cms/pages/{page}', [CmsPageController::class, 'destroy'])->name('admin.cms.pages.destroy');

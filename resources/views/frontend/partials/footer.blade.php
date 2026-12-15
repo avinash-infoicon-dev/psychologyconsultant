@@ -1,11 +1,6 @@
 @php
-    $legal = [
-        'terms-and-conditions' => __('oriel.footer.terms'),
-        'cookie-policy' => __('oriel.footer.cookies'),
-        'privacy-policy' => __('oriel.footer.privacy'),
-        'gdpr-policy' => __('oriel.footer.gdpr'),
-        'legal-notice' => __('oriel.footer.legal'),
-    ];
+    $chrome = \App\Support\ChromeCopy::current();
+    $legal = $chrome->legalLinks();
 @endphp
 
 <footer class="oriel-footer">
@@ -14,7 +9,7 @@
             @include('frontend.partials.oriel-logo', ['light' => true])
         </a>
 
-        <nav class="oriel-footer__links" aria-label="{{ __('oriel.footer.legal') }}">
+        <nav class="oriel-footer__links" aria-label="{{ $legal['legal-notice'] ?? '' }}">
             @foreach ($legal as $slug => $label)
                 <a href="{{ route('frontend.cms.pages.show', $slug) }}">
                     <span>{{ $label }}</span>
@@ -28,12 +23,12 @@
                 <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m5 7.5 7 6 7-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <div>
-                <p class="text-white">{{ __('oriel.footer.support') }}</p>
-                <a href="mailto:{{ __('oriel.footer.email') }}">{{ __('oriel.footer.email') }}</a>
+                <p class="text-white">{{ $chrome->line('footer_support', 'oriel.footer.support') }}</p>
+                <a href="mailto:{{ $chrome->line('footer_email', 'oriel.footer.email') }}">{{ $chrome->line('footer_email', 'oriel.footer.email') }}</a>
             </div>
         </div>
     </div>
-    <p class="oriel-footer__copy">&copy; {{ date('Y') }} {{ __('oriel.brand') }}. {{ __('oriel.footer.rights') }}</p>
+    <p class="oriel-footer__copy">&copy; {{ date('Y') }} {{ $chrome->line('brand', 'oriel.brand') }}. {{ $chrome->line('footer_rights', 'oriel.footer.rights') }}</p>
     <div class="oriel-footer__wave" aria-hidden="true">
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
             <rect width="1440" height="120" fill="transparent"/>

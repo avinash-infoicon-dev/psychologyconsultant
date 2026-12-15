@@ -19,6 +19,37 @@
       <a href="{{ route('admin.cms.faqs.index') }}" class="btn btn-sm btn-outline-secondary">{{ __('backend.cms.faqs.manage') }}</a>
     </p>
   @endpermission
+  <p class="form-text">{{ __('backend.cms.pages.faq_page_note') }}</p>
+  <div class="row">
+    @foreach ([
+      'faqpage_crumb' => 'oriel.nav.faq',
+      'faqpage_title' => 'oriel.faq.title',
+      'faqpage_text' => 'oriel.faq.text',
+      'faqpage_exchange' => 'oriel.hero.exchange',
+      'faqpage_rates' => 'oriel.hero.rates',
+      'faqpage_aside_kicker' => 'oriel.faq_page.aside_kicker',
+      'faqpage_aside_title' => 'oriel.faq_page.aside_title',
+      'faqpage_aside_text' => 'oriel.faq_page.aside_text',
+      'faqpage_aside_link' => 'oriel.faq_page.aside_link',
+      'faqpage_cta_title' => 'oriel.faq_page.cta_title',
+      'faqpage_cta_text' => 'oriel.faq_page.cta_text',
+      'faqpage_cta_button' => 'oriel.speak.button',
+    ] as $field => $transKey)
+      @php
+        $fallback = trans($transKey, [], $locale);
+        $fallback = is_string($fallback) && $fallback !== $transKey ? $fallback : '';
+        $value = array_key_exists($field, $layout) ? $layout[$field] : $fallback;
+      @endphp
+      <div class="col-md-6 mb-3">
+        <label class="form-label">{{ str_replace('_', ' ', $field) }}</label>
+        @if (str_ends_with($field, '_text'))
+          <textarea name="translations[{{ $locale }}][layout][{{ $field }}]" class="form-control" rows="3">{{ $value }}</textarea>
+        @else
+          <input type="text" name="translations[{{ $locale }}][layout][{{ $field }}]" class="form-control" value="{{ $value }}">
+        @endif
+      </div>
+    @endforeach
+  </div>
   <div class="mb-3">
     <label class="form-label">{{ __('backend.cms.pages.hero_subtitle') }}</label>
     <input type="text" name="translations[{{ $locale }}][layout][hero_subtitle]" class="form-control" value="{{ $layout['hero_subtitle'] ?? '' }}">

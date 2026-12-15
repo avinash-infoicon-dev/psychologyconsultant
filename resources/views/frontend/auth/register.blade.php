@@ -12,12 +12,12 @@
     <section class="oriel-psych__hero">
         <div class="oriel-wrap oriel-psych__hero-grid">
             <div>
-                <p class="oriel-join__kicker">{{ __('oriel.psych_reg.kicker') }}</p>
+                <p class="oriel-join__kicker">{{ $site->psychWizardCopy('kicker', __('oriel.psych_reg.kicker')) }}</p>
                 <h1>
-                    <span>{{ __('oriel.psych_reg.title_1') }}</span>
-                    <span>{{ __('oriel.psych_reg.title_2') }}</span>
+                    <span>{{ $site->psychWizardCopy('title_1', __('oriel.psych_reg.title_1')) }}</span>
+                    <span>{{ $site->psychWizardCopy('title_2', __('oriel.psych_reg.title_2')) }}</span>
                 </h1>
-                <p>{{ __('oriel.psych_reg.text') }}</p>
+                <p>{{ $site->psychWizardCopy('text', __('oriel.psych_reg.text')) }}</p>
             </div>
             <img src="{{ asset('frontendassets/assets/img/oriel/psych-hero.jpg') }}" alt="">
         </div>

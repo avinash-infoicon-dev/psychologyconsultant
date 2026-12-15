@@ -13,6 +13,7 @@ use App\Http\Controllers\Frontend\Cms\CategoryController as CmsCategoryControlle
 use App\Http\Controllers\Frontend\Cms\PageController as CmsPageController;
 use App\Http\Controllers\Frontend\ContactInquiryController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\JoinController;
 use App\Http\Controllers\Frontend\LocaleController;
 use App\Http\Controllers\Frontend\OnboardingController;
 use App\Http\Controllers\Frontend\NotificationController as FrontendNotificationController;
@@ -71,7 +72,7 @@ Route::get('/services/{psychologist}', function (string $psychologist) {
 Route::get('/faq', fn () => app(CmsPageController::class)->show('faq'))->name('frontend.faq');
 Route::get('/contact', fn () => app(CmsPageController::class)->show('contact'))->name('frontend.contact');
 Route::get('/start', [OnboardingController::class, 'plans'])->name('frontend.onboarding.plans');
-Route::view('/join', 'frontend.join')->name('frontend.join');
+Route::get('/join', [JoinController::class, 'show'])->name('frontend.join');
 Route::get('/start/{plan}', [OnboardingController::class, 'account'])->name('frontend.onboarding.account');
 Route::post('/contact-inquiries', [ContactInquiryController::class, 'store'])
     ->middleware('throttle:30,1')

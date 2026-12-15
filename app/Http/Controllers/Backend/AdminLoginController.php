@@ -12,7 +12,9 @@ class AdminLoginController extends Controller
 {
     public function index(): View|RedirectResponse
     {
-        if (Auth::check() && Auth::user()->hasAnyRbacRole(['superadmin', 'admin', 'psychologist', 'legal_advisor'])) {
+        $admin = Auth::guard('admin')->user();
+
+        if ($admin && $admin->hasAnyRbacRole(['superadmin', 'admin', 'psychologist', 'legal_advisor'])) {
             return redirect()->route('admin.dashboard');
         }
 
@@ -26,7 +28,7 @@ class AdminLoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
             return back()
                 ->withInput($request->only('email', 'remember'))
                 ->withErrors(['email' => __('backend.auth.failed')]);
@@ -34,11 +36,10 @@ class AdminLoginController extends Controller
 
         $request->session()->regenerate();
 
-        $user = Auth::user();
+        $user = Auth::guard('admin')->user();
 
         if (! $user->is_active || ! $user->hasAnyRbacRole(['superadmin', 'admin', 'psychologist', 'legal_advisor'])) {
-            Auth::logout();
-            $request->session()->invalidate();
+            Auth::guard('admin')->logout();
             $request->session()->regenerateToken();
 
             return back()
@@ -55,8 +56,7 @@ class AdminLoginController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
-        Auth::logout();
-        $request->session()->invalidate();
+        Auth::guard('admin')->logout();
         $request->session()->regenerateToken();
 
         return redirect()->route('admin');

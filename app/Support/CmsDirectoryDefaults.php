@@ -34,12 +34,13 @@ class CmsDirectoryDefaults
             'hero' => ['directory_title', 'directory_text'],
             'filters' => ['directory_all', 'directory_support', 'directory_formats', 'directory_language', 'directory_languages', 'directory_discover', 'directory_written', 'directory_audio', 'directory_video', 'directory_empty'],
             'join' => ['directory_join_title', 'directory_join_text', 'directory_join_button'],
+            'profile' => ['directory_back', 'directory_approach', 'directory_path', 'directory_drive', 'directory_cta_title', 'directory_cta_text', 'directory_exchange', 'directory_verified'],
         ];
     }
 
     public static function isLong(string $key): bool
     {
-        return in_array($key, ['directory_text', 'directory_join_text', 'directory_empty'], true);
+        return in_array($key, ['directory_text', 'directory_join_text', 'directory_empty', 'directory_cta_text'], true);
     }
 
     /**
@@ -63,6 +64,14 @@ class CmsDirectoryDefaults
             'directory_join_title' => 'oriel.directory.join_title',
             'directory_join_text' => 'oriel.directory.join_text',
             'directory_join_button' => 'oriel.directory.join_button',
+            'directory_back' => 'oriel.directory.back',
+            'directory_approach' => 'oriel.directory.approach',
+            'directory_path' => 'oriel.directory.path',
+            'directory_drive' => 'oriel.directory.drive',
+            'directory_cta_title' => 'oriel.directory.cta_title',
+            'directory_cta_text' => 'oriel.directory.cta_text',
+            'directory_exchange' => 'oriel.directory.exchange',
+            'directory_verified' => 'oriel.directory.verified',
         ];
     }
 
@@ -95,6 +104,7 @@ class CmsDirectoryDefaults
             'section_hero' => 'Hero',
             'section_filters' => 'Filters and cards',
             'section_join' => 'Join banner',
+            'section_profile' => 'Profile page',
             'directory_hero' => 'Hero photo',
             'directory_title' => 'Title',
             'directory_text' => 'Introduction',
@@ -111,6 +121,14 @@ class CmsDirectoryDefaults
             'directory_join_title' => 'Join title',
             'directory_join_text' => 'Join text',
             'directory_join_button' => 'Join button',
+            'directory_back' => 'Back link',
+            'directory_approach' => 'Approach heading',
+            'directory_path' => 'Background heading',
+            'directory_drive' => 'Motivation heading',
+            'directory_cta_title' => 'Closing title (:name)',
+            'directory_cta_text' => 'Closing text',
+            'directory_exchange' => 'Exchange button',
+            'directory_verified' => 'Verified label',
         ];
 
         if (! str_starts_with(app()->getLocale(), 'fr')) {
@@ -121,6 +139,7 @@ class CmsDirectoryDefaults
             'section_hero' => 'Bandeau',
             'section_filters' => 'Filtres et cartes',
             'section_join' => 'Bandeau d’adhésion',
+            'section_profile' => 'Page profil',
             'directory_hero' => 'Photo du bandeau',
             'directory_title' => 'Titre',
             'directory_text' => 'Introduction',
@@ -137,6 +156,14 @@ class CmsDirectoryDefaults
             'directory_join_title' => 'Adhésion, titre',
             'directory_join_text' => 'Adhésion, texte',
             'directory_join_button' => 'Adhésion, bouton',
+            'directory_back' => 'Lien retour',
+            'directory_approach' => 'Titre approche',
+            'directory_path' => 'Titre parcours',
+            'directory_drive' => 'Titre motivation',
+            'directory_cta_title' => 'Titre final (:name)',
+            'directory_cta_text' => 'Texte final',
+            'directory_exchange' => 'Bouton échanger',
+            'directory_verified' => 'Libellé vérifié',
         ];
     }
 }

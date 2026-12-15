@@ -16,6 +16,18 @@ class PageController extends Controller
 {
     public function show(string $slug): View|RedirectResponse
     {
+        if ($slug === 'rates') {
+            return redirect()->route('frontend.onboarding.plans');
+        }
+
+        if ($slug === 'join') {
+            return redirect()->route('frontend.join');
+        }
+
+        if (in_array($slug, ['chrome'], true)) {
+            abort(404);
+        }
+
         if ($slug === 'services' && ! CmsPage::query()->where('slug', 'services')->exists()) {
             app(CmsServicesPageService::class)->ensure();
         }

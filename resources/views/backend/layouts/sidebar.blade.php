@@ -150,6 +150,24 @@
                     <p>{{ __('backend.menu.cms_services') }}</p>
                   </a>
                 </li>
+                <li class="nav-item">
+                  <a href="{{ route('admin.cms.rates.edit') }}" class="nav-link @if(request()->routeIs('admin.cms.rates.*')) active @endif">
+                    <i class="nav-icon bi bi-cash-coin"></i>
+                    <p>{{ __('backend.menu.cms_rates') }}</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="{{ route('admin.cms.join.edit') }}" class="nav-link @if(request()->routeIs('admin.cms.join.*')) active @endif">
+                    <i class="nav-icon bi bi-person-plus"></i>
+                    <p>{{ __('backend.menu.cms_join') }}</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="{{ route('admin.cms.chrome.edit') }}" class="nav-link @if(request()->routeIs('admin.cms.chrome.*')) active @endif">
+                    <i class="nav-icon bi bi-menu-button-wide"></i>
+                    <p>{{ __('backend.menu.cms_chrome') }}</p>
+                  </a>
+                </li>
                 {{-- Nested Pages + FAQ questions (kept):
                 @php
                   $pagesMenuOpen = request()->routeIs('admin.cms.pages.*')

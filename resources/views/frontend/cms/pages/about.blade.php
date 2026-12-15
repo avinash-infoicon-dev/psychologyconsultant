@@ -3,8 +3,8 @@
     $registerUrl = route('frontend.auth.register');
     $ratesUrl = route('frontend.onboarding.plans');
     $scene = $copy->image('guide_scene', 'frontendassets/assets/img/oriel/hero.jpg');
-    $writeImage = $copy->image('guide_write_image', 'frontendassets/assets/img/oriel/guide-write.jpg');
-    $voiceImage = $copy->image('guide_voice_image', 'frontendassets/assets/img/oriel/guide-voice.jpg');
+    $writeImage = $copy->image('guide_write_image', 'frontendassets/assets/img/oriel/guide-write.webp');
+    $voiceImage = $copy->image('guide_voice_image', 'frontendassets/assets/img/oriel/guide-voice.webp');
     $steps = $copy->steps();
     $benefits = $copy->benefits();
 @endphp

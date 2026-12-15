@@ -13,13 +13,7 @@
     @include('frontend.cms.pages.services')
   @else
   @php
-    $legal = [
-        'terms-and-conditions' => __('oriel.footer.terms'),
-        'cookie-policy' => __('oriel.footer.cookies'),
-        'privacy-policy' => __('oriel.footer.privacy'),
-        'gdpr-policy' => __('oriel.footer.gdpr'),
-        'legal-notice' => __('oriel.footer.legal'),
-    ];
+    $legal = \App\Support\ChromeCopy::current()->legalLinks();
     $isLegal = array_key_exists($page->slug, $legal);
   @endphp
   <main class="oriel-home oriel-legal">

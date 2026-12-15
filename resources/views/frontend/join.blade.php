@@ -1,28 +1,28 @@
 @extends('frontend.layouts.guest')
 
-@section('title', __('oriel.nav.join'))
+@section('title', \App\Support\ChromeCopy::current()->line('nav_join', 'oriel.nav.join'))
 
 @section('content')
 @php
+    $copy = $copy ?? new \App\Support\JoinPageCopy;
     $registerUrl = route('frontend.auth.register', ['role' => 'psychologist']);
-    $v = fn (string $file) => asset('frontendassets/assets/img/oriel/'.$file);
-    $hero = $v('join-hero.jpg');
-    $origin = $v('join-origin.jpg');
-    $plant = $v('join-plant.jpg');
+    $hero = $copy->image('join_hero', 'frontendassets/assets/img/oriel/join-hero.jpg');
+    $origin = $copy->image('join_origin', 'frontendassets/assets/img/oriel/join-origin.jpg');
+    $plant = $copy->image('join_plant', 'frontendassets/assets/img/oriel/join-plant.jpg');
 @endphp
 
 <main class="oriel-home oriel-join">
     <section class="oriel-join__hero">
         <div class="oriel-wrap oriel-join__hero-grid">
             <div>
-                <p class="oriel-join__kicker">{{ __('oriel.join_page.kicker') }}</p>
+                <p class="oriel-join__kicker">{{ $copy->line('kicker') }}</p>
                 <h1>
-                    <span>{{ __('oriel.join_page.title_1') }}</span>
-                    <span>{{ __('oriel.join_page.title_2') }}</span>
+                    <span>{{ $copy->line('title_1') }}</span>
+                    <span>{{ $copy->line('title_2') }}</span>
                 </h1>
-                <p>{{ __('oriel.join_page.text') }}</p>
+                <p>{{ $copy->line('text') }}</p>
                 <a class="oriel-btn oriel-btn--solid" href="{{ $registerUrl }}">
-                    {{ __('oriel.join_page.button') }}
+                    {{ $copy->line('button') }}
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
             </div>
@@ -35,9 +35,9 @@
 
     <section class="oriel-section">
         <div class="oriel-wrap">
-            <h2>{{ __('oriel.join_page.why_title') }}</h2>
+            <h2>{{ $copy->line('why_title') }}</h2>
             <div class="oriel-join__reasons">
-                @foreach (__('oriel.join_page.reasons') as $reason)
+                @foreach ($copy->reasons() as $reason)
                     <article>
                         <span aria-hidden="true">
                             @if ($loop->iteration === 1)
@@ -60,9 +60,9 @@
 
     <section class="oriel-section oriel-section--tight">
         <div class="oriel-wrap">
-            <h2>{{ __('oriel.join_page.how_title') }}</h2>
+            <h2>{{ $copy->line('how_title') }}</h2>
             <ol class="oriel-join__steps">
-                @foreach (__('oriel.join_page.steps') as $step)
+                @foreach ($copy->steps() as $step)
                     <li>
                         <b>{{ $loop->iteration }}</b>
                         <h3>{{ $step['title'] }}</h3>
@@ -76,11 +76,11 @@
     <section class="oriel-section oriel-section--tight">
         <div class="oriel-wrap oriel-join__who">
             <div>
-                <h2>{{ __('oriel.join_page.who_title') }}</h2>
-                <p>{{ __('oriel.join_page.who_text') }}</p>
+                <h2>{{ $copy->line('who_title') }}</h2>
+                <p>{{ $copy->line('who_text') }}</p>
             </div>
             <ul>
-                @foreach (__('oriel.join_page.who_points') as $point)
+                @foreach ($copy->points() as $point)
                     <li>
                         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 6.2 11.5 13 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         {{ $point }}
@@ -95,9 +95,9 @@
             <article class="oriel-join__origin">
                 <img src="{{ $origin }}" alt="">
                 <div>
-                    <p>{{ __('oriel.join_page.origin_kicker') }}</p>
-                    <h2>{{ __('oriel.join_page.origin_title') }}</h2>
-                    <p>{{ __('oriel.join_page.origin_text') }}</p>
+                    <p>{{ $copy->line('origin_kicker') }}</p>
+                    <h2>{{ $copy->line('origin_title') }}</h2>
+                    <p>{{ $copy->line('origin_text') }}</p>
                 </div>
             </article>
         </div>
@@ -106,10 +106,10 @@
     <section class="oriel-section oriel-section--tight">
         <div class="oriel-wrap oriel-join__cta">
             <div>
-                <h2>{{ __('oriel.join_page.cta_title') }}</h2>
-                <p>{{ __('oriel.join_page.cta_text') }}</p>
+                <h2>{{ $copy->line('cta_title') }}</h2>
+                <p>{{ $copy->line('cta_text') }}</p>
                 <a class="oriel-btn oriel-btn--solid" href="{{ $registerUrl }}">
-                    {{ __('oriel.join_page.button') }}
+                    {{ $copy->line('button') }}
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
             </div>

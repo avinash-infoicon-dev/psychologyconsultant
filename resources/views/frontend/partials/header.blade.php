@@ -1,6 +1,9 @@
 @php
   $headerMenus = app(\App\Services\Cms\CmsMenuService::class)->forLocation('header');
   $site = app(\App\Services\Cms\CmsSiteSettingService::class)->current();
+  $chrome = \App\Support\ChromeCopy::current();
+  $signedIn = auth()->user();
+  $siteUser = ($signedIn && ($signedIn->isPatient() || $signedIn->isPsychologist())) ? $signedIn : null;
   $siteBrand = $site->brandName();
   $siteTagline = $site->taglineText();
   $siteLogo = $site->logoUrl();
@@ -52,22 +55,22 @@
                 <nav></nav>
             </div>
             <div class="tp-offcanvas-content d-none d-xl-block">
-                <h3 class="tp-offcanvas-title">{{ __('oriel.brand') }}</h3>
-                <p>{{ __('oriel.tagline') }}</p>
+                <h3 class="tp-offcanvas-title">{{ $chrome->line('brand', 'oriel.brand') }}</h3>
+                <p>{{ $chrome->line('tagline', 'oriel.tagline') }}</p>
             </div>
             <div class="tp-offcanvas-contact">
-                <h3 class="tp-offcanvas-title sm">{{ __('oriel.footer.support') }}</h3>
+                <h3 class="tp-offcanvas-title sm">{{ $chrome->line('footer_support', 'oriel.footer.support') }}</h3>
                 <ul>
-                    <li><a href="mailto:{{ __('oriel.footer.email') }}">{{ __('oriel.footer.email') }}</a></li>
+                    <li><a href="mailto:{{ $chrome->line('footer_email', 'oriel.footer.email') }}">{{ $chrome->line('footer_email', 'oriel.footer.email') }}</a></li>
                     {{-- Previous hardcoded contact:
                     <li><a href="tel:+18005551234">+1 (800) 555-1234</a></li>
                     <li><a href="mailto:support@mindlawconnect.com">support@mindlawconnect.com</a></li>
                     <li><a href="#">Available 24/7 Online Worldwide</a></li>
                     --}}
-                    @auth
-                      @if (auth()->user()->isPatient())
+                    @if ($siteUser)
+                      @if ($siteUser->isPatient())
                         <li><a href="{{ route('frontend.patient.dashboard') }}">{{ __('frontend.nav.dashboard') }}</a></li>
-                      @elseif (auth()->user()->isPsychologist())
+                      @elseif ($siteUser->isPsychologist())
                         <li><a href="{{ route('frontend.psychologist.dashboard') }}">{{ __('frontend.nav.dashboard') }}</a></li>
                       @endif
                       <li>
@@ -78,10 +81,10 @@
                         </form>
                       </li>
                     @else
-                      <li><a href="{{ route('frontend.auth.login') }}">{{ __('oriel.nav.login') }}</a></li>
-                      <li><a href="{{ route('frontend.auth.register') }}">{{ __('oriel.nav.start') }}</a></li>
-                      <li><a href="{{ route('frontend.join') }}">{{ __('oriel.nav.join') }}</a></li>
-                    @endauth
+                      <li><a href="{{ route('frontend.auth.login') }}">{{ $chrome->line('nav_login', 'oriel.nav.login') }}</a></li>
+                      <li><a href="{{ route('frontend.auth.register') }}">{{ $chrome->line('nav_start', 'oriel.nav.start') }}</a></li>
+                      <li><a href="{{ route('frontend.join') }}">{{ $chrome->line('nav_join', 'oriel.nav.join') }}</a></li>
+                    @endif
                 </ul>
             </div>
         </div>
@@ -112,37 +115,35 @@
                 <nav class="tp-mobile-menu-active">
                     <ul>
                         <li class="@if(request()->routeIs('frontend.home')) active @endif">
-                            <a href="{{ route('frontend.home') }}">{{ __('oriel.nav.welcome') }}</a>
+                            <a href="{{ route('frontend.home') }}">{{ $chrome->line('nav_welcome', 'oriel.nav.welcome') }}</a>
                         </li>
                         <li class="@if(request()->routeIs('frontend.about')) active @endif">
-                            <a href="{{ route('frontend.about') }}">{{ __('oriel.nav.how') }}</a>
+                            <a href="{{ route('frontend.about') }}">{{ $chrome->line('nav_how', 'oriel.nav.how') }}</a>
                         </li>
                         <li class="@if(request()->routeIs('frontend.services', 'frontend.services.show')) active @endif">
-                            <a href="{{ route('frontend.services') }}">{{ __('oriel.nav.psychologists') }}</a>
+                            <a href="{{ route('frontend.services') }}">{{ $chrome->line('nav_psychologists', 'oriel.nav.psychologists') }}</a>
                         </li>
                         <li class="@if(request()->routeIs('frontend.onboarding.*', 'frontend.patient.subscription.*')) active @endif">
-                            <a href="{{ auth()->user()?->isPatient() ? route('frontend.patient.subscription.index') : route('frontend.onboarding.plans') }}">{{ __('oriel.nav.rates') }}</a>
+                            <a href="{{ $siteUser?->isPatient() ? route('frontend.patient.subscription.index') : route('frontend.onboarding.plans') }}">{{ $chrome->line('nav_rates', 'oriel.nav.rates') }}</a>
                         </li>
                         <li class="@if(request()->routeIs('frontend.faq')) active @endif">
-                            <a href="{{ route('frontend.faq') }}">{{ __('oriel.nav.faq') }}</a>
+                            <a href="{{ route('frontend.faq') }}">{{ $chrome->line('nav_faq', 'oriel.nav.faq') }}</a>
                         </li>
                         <li class="oriel-nav__join @if(request()->routeIs('frontend.join')) active @endif">
                             <a href="{{ route('frontend.join') }}">
-                                <span>{{ __('oriel.nav.join') }}</span>
-                                <small>{{ __('oriel.nav.join_sub') }}</small>
+                                <span>{{ $chrome->line('nav_join', 'oriel.nav.join') }}</span>
+                                <small>{{ $chrome->line('nav_join_sub', 'oriel.nav.join_sub') }}</small>
                             </a>
                         </li>
-                        @auth
-                            @if (auth()->user()->isPatient())
+                        @if ($siteUser?->isPatient())
                                 <li class="oriel-nav__mobile-only @if(request()->routeIs('frontend.patient.dashboard')) active @endif">
                                     <a href="{{ route('frontend.patient.dashboard') }}">{{ __('frontend.nav.dashboard') }}</a>
                                 </li>
-                            @elseif (auth()->user()->isPsychologist())
+                        @elseif ($siteUser?->isPsychologist())
                                 <li class="oriel-nav__mobile-only @if(request()->routeIs('frontend.psychologist.dashboard')) active @endif">
                                     <a href="{{ route('frontend.psychologist.dashboard') }}">{{ __('frontend.nav.dashboard') }}</a>
                                 </li>
-                            @endif
-                        @endauth
+                        @endif
                     </ul>
                 </nav>
             </div>
@@ -151,10 +152,10 @@
                 @include('frontend.partials.header-message-bell')
                 @include('frontend.partials.language-dropdown')
 
-                @auth
-                    @if (auth()->user()->isPatient())
+                @if ($siteUser)
+                    @if ($siteUser->isPatient())
                         <a href="{{ route('frontend.patient.dashboard') }}" class="oriel-btn oriel-btn--ghost d-none d-lg-inline-flex">{{ __('frontend.nav.dashboard') }}</a>
-                    @elseif (auth()->user()->isPsychologist())
+                    @elseif ($siteUser->isPsychologist())
                         <a href="{{ route('frontend.psychologist.dashboard') }}" class="oriel-btn oriel-btn--ghost d-none d-lg-inline-flex">{{ __('frontend.nav.dashboard') }}</a>
                     @endif
                     <form action="{{ route('frontend.auth.logout') }}" method="post" class="d-none d-lg-block">
@@ -163,9 +164,9 @@
                         <button type="submit" class="oriel-btn oriel-btn--solid">{{ __('frontend.nav.logout') }}</button>
                     </form>
                 @else
-                    <a href="{{ route('frontend.auth.login') }}" class="oriel-btn oriel-btn--ghost d-none d-lg-inline-flex">{{ __('oriel.nav.login') }}</a>
-                    <a href="{{ route('frontend.auth.register') }}" class="oriel-btn oriel-btn--solid d-none d-md-inline-flex">{{ __('oriel.nav.start') }}</a>
-                @endauth
+                    <a href="{{ route('frontend.auth.login') }}" class="oriel-btn oriel-btn--ghost d-none d-lg-inline-flex">{{ $chrome->line('nav_login', 'oriel.nav.login') }}</a>
+                    <a href="{{ route('frontend.auth.register') }}" class="oriel-btn oriel-btn--solid d-none d-md-inline-flex">{{ $chrome->line('nav_start', 'oriel.nav.start') }}</a>
+                @endif
 
                 <button class="tp-offcanvas-open-btn oriel-header__burger d-xl-none" type="button" aria-label="Menu">
                     <i></i><i></i><i></i>

@@ -10,7 +10,7 @@
     <section class="oriel-section">
         <div class="oriel-wrap oriel-login__grid">
             <aside class="oriel-login__aside">
-                <p class="oriel-join__kicker">{{ __('oriel.nav.login') }}</p>
+                <p class="oriel-join__kicker">{{ \App\Support\ChromeCopy::current()->line('nav_login', 'oriel.nav.login') }}</p>
                 <h1>{{ $site->loginCopy('login_visual_title', __('frontend.auth.brand_title')) }}</h1>
                 <p>{{ $site->loginCopy('login_visual_text', __('frontend.auth.brand_text')) }}</p>
                 <ul class="oriel-login__points">

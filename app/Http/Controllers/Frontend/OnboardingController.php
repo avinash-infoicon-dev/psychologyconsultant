@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\CmsFaq;
+use App\Models\CmsPage;
 use App\Models\CountryRestriction;
 use App\Models\Plan;
 use App\Services\AuthService;
+use App\Support\RatesPageCopy;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,8 +32,26 @@ class OnboardingController extends Controller
             ->orderBy('name')
             ->get();
 
+        $faqs = CmsFaq::query()
+            ->active()
+            ->with('translations')
+            ->orderBy('sort_order')
+            ->get();
+
+        $ratesPage = CmsPage::query()
+            ->where('slug', 'rates')
+            ->with('translations')
+            ->first();
+
+        $homePage = CmsPage::query()
+            ->where('slug', 'home')
+            ->with('translations')
+            ->first();
+
         return view('frontend.onboarding.plans', [
             'plans' => $plans,
+            'faqs' => $faqs,
+            'copy' => new RatesPageCopy($ratesPage, $plans, $homePage),
         ]);
     }
 

@@ -101,8 +101,20 @@
               </div>
 
               <h6 class="mb-3 mt-2">{{ __('backend.cms.site.psych_wizard') }}</h6>
-              <p class="text-muted small">{{ __('backend.cms.site.psych_wizard_help') }}</p>
               @php($psych = old("translations.$locale.psych", $tr?->register_psychologist_copy ?? []))
+              <div class="row">
+                @foreach (['kicker','title_1','title_2','text','intro','perk_1','perk_2','perk_3','show_password','file_choose','file_empty','file_hint','file_hint_cover','ph_name','ph_email','ph_phone','ph_password','ph_password_confirm','ph_title','ph_first','ph_last','ph_website','ph_org','ph_license','ph_years','ph_fee','ph_languages','ph_address','ph_city','ph_state','ph_postal','ph_bio'] as $key)
+                  @php
+                    $fallback = trans('oriel.psych_reg.'.$key, [], $locale);
+                    $fallback = is_string($fallback) && $fallback !== 'oriel.psych_reg.'.$key ? $fallback : '';
+                  @endphp
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">{{ str_replace('_', ' ', $key) }}</label>
+                    <input type="text" name="translations[{{ $locale }}][psych][{{ $key }}]" class="form-control" value="{{ $psych[$key] ?? $fallback }}">
+                  </div>
+                @endforeach
+              </div>
+              <p class="text-muted small">{{ __('backend.cms.site.psych_wizard_help') }}</p>
               <div class="row">
                 @foreach ([1, 2, 3, 4, 5, 6, 7] as $n)
                   <div class="col-md-4 mb-3">

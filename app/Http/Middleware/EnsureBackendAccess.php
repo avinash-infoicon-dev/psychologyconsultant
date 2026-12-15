@@ -13,7 +13,7 @@ class EnsureBackendAccess
         $user = $request->user();
 
         if (! $user || ! $user->is_active) {
-            auth()->logout();
+            auth()->guard('admin')->logout();
 
             return redirect()
                 ->route('admin')
@@ -21,7 +21,7 @@ class EnsureBackendAccess
         }
 
         if (! $user->hasAnyRbacRole(['superadmin', 'admin', 'psychologist', 'legal_advisor'])) {
-            auth()->logout();
+            auth()->guard('admin')->logout();
 
             return redirect()
                 ->route('admin')

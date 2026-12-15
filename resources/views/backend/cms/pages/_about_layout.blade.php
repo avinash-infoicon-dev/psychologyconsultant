@@ -11,11 +11,11 @@
     'ways' => [
       [
         'key' => 'guide_write_image',
-        'fallback' => asset('frontendassets/assets/img/oriel/guide-write.jpg'),
+        'fallback' => asset('frontendassets/assets/img/oriel/guide-write.webp'),
       ],
       [
         'key' => 'guide_voice_image',
-        'fallback' => asset('frontendassets/assets/img/oriel/guide-voice.jpg'),
+        'fallback' => asset('frontendassets/assets/img/oriel/guide-voice.webp'),
       ],
     ],
   ];
