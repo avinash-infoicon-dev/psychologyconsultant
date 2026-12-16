@@ -124,6 +124,22 @@
 
   @stack('scripts')
   <script>
+    document.querySelectorAll('.oriel-faq').forEach(function (group) {
+      group.querySelectorAll('details').forEach(function (item) {
+        item.addEventListener('toggle', function () {
+          if (!item.open) {
+            return;
+          }
+          group.querySelectorAll('details[open]').forEach(function (other) {
+            if (other !== item) {
+              other.open = false;
+            }
+          });
+        });
+      });
+    });
+  </script>
+  <script>
     (function () {
       if (window.__feDropdownBound) {
         return;

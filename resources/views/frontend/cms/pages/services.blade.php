@@ -22,15 +22,15 @@
 
 <main class="oriel-home oriel-psychs">
     <section class="oriel-psychs__hero">
+        <img class="oriel-psychs__scene" src="{{ $hero }}" alt="">
         <div class="oriel-wrap oriel-psychs__hero-grid">
             <div>
                 <h1>{{ $copy->line('directory_title') }}</h1>
                 <p>{{ $copy->line('directory_text') }}</p>
             </div>
-            <img src="{{ $hero }}" alt="">
         </div>
-        <svg class="oriel-join__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="#f6f3eb" d="M0 62C300 92 560 20 860 40C1140 58 1280 18 1440 34V90H0Z"/>
+        <svg class="oriel-guide__wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#f6f3eb" d="M0 70C240 96 480 28 760 48C1040 68 1220 20 1440 40V100H0Z"/>
         </svg>
     </section>
 

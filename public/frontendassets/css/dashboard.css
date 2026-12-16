@@ -144,9 +144,10 @@
 }
 
 .dashboard-main-body.is-chat .fe-chat.chat-wrapper {
-  flex: 1 1 auto;
-  height: calc(100vh - 13.5rem);
-  min-height: 480px;
+  flex: 0 1 auto;
+  height: 520px;
+  max-height: 520px;
+  min-height: 0;
   overflow: hidden;
   background: transparent;
 }

@@ -1,7 +1,6 @@
 {{-- Twin sidebar (icon rail + menu panel). Same routes and role visibility as before. --}}
 @php
   $site = app(\App\Services\Cms\CmsSiteSettingService::class)->current();
-  $headerLogo = $site->logoUrl('dark') ?: $site->logoUrl();
   $user = auth()->user();
   $isPatient = $user->isPatient();
   $isPsychologist = $user->isPsychologist();
@@ -54,7 +53,7 @@
   <div class="twin-rail">
     <a href="{{ route('frontend.home') }}" class="twin-rail__brand" aria-label="{{ $site->brandName() }}">
       {{-- <img src="{{ asset('commonassets/images/logo-icon.png') }}" alt="{{ __('frontend.brand') }}"> --}}
-      <img src="{{ $headerLogo }}" alt="{{ $site->brandName() }}">
+      <img src="{{ asset('frontendassets/assets/img/oriel/logo.png') }}" alt="{{ __('oriel.brand') }}">
     </a>
 
     <div class="twin-rail__nav">
@@ -141,7 +140,7 @@
     <div class="twin-panel__head">
       <a href="{{ route('frontend.home') }}" class="twin-panel__logo" aria-label="{{ $site->brandName() }}">
         {{-- {{ __('frontend.brand') }} --}}
-        <img src="{{ $headerLogo }}" alt="{{ $site->brandName() }}">
+        <img src="{{ asset('frontendassets/assets/img/oriel/logo.png') }}" alt="{{ __('oriel.brand') }}">
       </a>
     </div>
 

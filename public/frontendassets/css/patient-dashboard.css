@@ -73,6 +73,97 @@ body.oriel-dash .twin-sidebar {
   border-right: 1px solid var(--oriel-line);
 }
 
+body.oriel-dash .twin-menu {
+  display: block;
+}
+
+body.oriel-dash .twin-rail__brand {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+}
+
+body.oriel-dash .twin-rail__brand img {
+  width: 132px;
+  height: 44px;
+  max-width: none;
+  object-fit: cover;
+  object-position: left center;
+}
+
+body.oriel-dash .twin-panel__logo img {
+  height: 54px;
+  max-width: 200px;
+}
+
+@media (min-width: 1200px) {
+  body.oriel-dash .twin-rail {
+    display: none;
+  }
+
+  body.oriel-dash .dashboard-main,
+  body.oriel-dash.twin-collapsed .dashboard-main {
+    margin-inline-start: var(--ts-panel-w);
+  }
+}
+
+body.oriel-dash .row > .user-grid-card {
+  display: flex;
+  flex-direction: column;
+}
+
+body.oriel-dash .patient-psych-card,
+body.oriel-dash .patient-psych-card.h-100 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto !important;
+  flex: 1 1 auto;
+}
+
+body.oriel-dash .patient-psych-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+body.oriel-dash .patient-psych-actions {
+  margin-top: auto !important;
+}
+
+body.oriel-dash .patient-psych-dialog {
+  position: fixed;
+}
+
+body.oriel-dash .patient-psych-card .bi,
+body.oriel-dash .patient-psych-card iconify-icon {
+  font-size: 1rem !important;
+  line-height: 1;
+}
+
+body.oriel-dash .patient-psych-actions > :not(.w-100) {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 !important;
+  border-radius: 999px !important;
+}
+
+body.oriel-dash .patient-psych-actions iconify-icon {
+  font-size: 1.6rem !important;
+}
+
+body.oriel-dash .pricing-plan {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+body.oriel-dash .pricing-plan > a:last-child,
+body.oriel-dash .pricing-plan > button:last-child {
+  margin-top: auto !important;
+}
+
 body.oriel-dash .twin-rail,
 body.oriel-dash .twin-panel {
   background: #fff;

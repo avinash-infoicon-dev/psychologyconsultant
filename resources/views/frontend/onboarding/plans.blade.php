@@ -192,7 +192,7 @@
             <div class="oriel-faq__list">
                 @foreach ($faqs as $item)
                     @if ($item->question)
-                        <details @if ($loop->first) open @endif>
+                        <details name="oriel-faq" @if ($loop->first) open @endif>
                             <summary>{{ $item->question }}</summary>
                             <p>{{ $item->answer }}</p>
                         </details>

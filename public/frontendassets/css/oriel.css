@@ -1862,8 +1862,9 @@ body.oriel-site .tp-offcanvas-area {
 
   .oriel-guide__scene {
     width: 100%;
-    height: 240px;
-    mask-image: linear-gradient(#000, transparent);
+    height: 320px;
+    object-position: center 20%;
+    mask-image: linear-gradient(#000 62%, transparent);
   }
 
   .oriel-phone {
@@ -2833,43 +2834,47 @@ body.oriel-site .tp-offcanvas-area {
 
 .oriel-psychs__hero {
   position: relative;
-  padding: 28px 0 0;
+  padding: 36px 0 96px;
   overflow: hidden;
+}
+
+.oriel-psychs__scene {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(62%, 820px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
+  pointer-events: none;
 }
 
 .oriel-psychs__hero-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(280px, 640px) minmax(220px, 1fr);
-  gap: 24px 36px;
-  align-items: end;
+  grid-template-columns: minmax(280px, 520px) minmax(280px, 1fr);
+  gap: 28px 40px;
+  align-items: center;
 }
 
 .oriel-psychs__hero h1 {
-  margin: 0 0 12px;
-  max-width: 640px;
-  font-size: clamp(34px, 3.8vw, 48px);
+  margin: 0 0 14px;
+  max-width: 520px;
+  font-size: clamp(36px, 4vw, 52px);
 }
 
 .oriel-psychs__hero p {
-  max-width: 560px;
-  margin: 0 0 28px;
-  color: #3e514b;
-  line-height: 1.5;
+  max-width: 520px;
+  margin: 0;
+  color: #4d5e58;
+  font-size: 16.5px;
+  line-height: 1.55;
 }
 
 .oriel-psychs__hero-grid > img {
-  display: block;
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  object-position: center 40%;
-  border-radius: 90px 0 0 0;
-}
-
-.oriel-psychs .oriel-join__wave {
-  height: 56px;
+  display: none;
 }
 
 .oriel-psychs__filters {
@@ -2900,8 +2905,8 @@ body.oriel-site .tp-offcanvas-area {
 
 .oriel-psychs__all svg,
 .oriel-psychs__drop > button svg {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   flex: 0 0 auto;
 }
 
@@ -2962,6 +2967,13 @@ body.oriel-site .tp-offcanvas-area {
   border: 1px solid var(--oriel-line);
   border-radius: 22px;
   background: #fff;
+  align-items: stretch;
+}
+
+.oriel-psychs__card > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
 }
 
 .oriel-psychs__card[hidden] {
@@ -3035,10 +3047,10 @@ body.oriel-site .tp-offcanvas-area {
 .oriel-psychs__formats svg,
 .oriel-psychs__lang svg,
 .oriel-profile__meta svg {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  color: var(--oriel-green);
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  color: var(--oriel-green-deep);
 }
 
 .oriel-psychs__lang,
@@ -3054,6 +3066,7 @@ body.oriel-site .tp-offcanvas-area {
 
 .oriel-psychs__card .oriel-btn {
   width: 100%;
+  margin-top: auto;
 }
 
 .oriel-psychs__empty {
@@ -3193,6 +3206,13 @@ body.oriel-site .tp-offcanvas-area {
 }
 
 @media (max-width: 980px) {
+  .oriel-psychs__scene {
+    width: 100%;
+    height: 320px;
+    object-position: center 20%;
+    mask-image: linear-gradient(#000 62%, transparent);
+  }
+
   .oriel-psychs__hero-grid,
   .oriel-psychs__grid,
   .oriel-profile__hero,
@@ -3515,8 +3535,8 @@ body.oriel-site .tp-offcanvas-area {
   height: 16px;
 }
 
-.oriel-login__foot {
-  margin: 16px 0 0;
+.oriel-login__card > p.oriel-login__foot {
+  margin: 20px 0 0;
   text-align: center;
   color: var(--oriel-muted);
 }
@@ -3705,5 +3725,3 @@ body.oriel-site .tp-offcanvas-area {
 .oriel-guide__steps > .oriel-guide__step p {
   text-align: left;
 }
-
-

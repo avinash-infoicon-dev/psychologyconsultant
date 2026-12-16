@@ -185,7 +185,7 @@
                       </li>
                     </ul>
                     @if (is_array($plan->features) && count($plan->features))
-                      <ul class="mt-16">
+                      <ul class="mt-16 mb-16">
                         @foreach ($plan->features as $feature)
                           <li class="d-flex align-items-center gap-16 {{ $loop->last ? '' : 'mb-16' }}">
                             <span class="w-24-px h-24-px d-flex justify-content-center align-items-center bg-primary-600 rounded-circle">

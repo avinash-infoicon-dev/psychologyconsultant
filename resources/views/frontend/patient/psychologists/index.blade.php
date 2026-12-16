@@ -214,7 +214,7 @@
       @endphp
 
       <div class="col-xxl-3 col-md-6 user-grid-card">
-        <div class="patient-surface position-relative border radius-16 overflow-hidden bg-base h-100">
+        <div class="patient-surface patient-psych-card position-relative border radius-16 overflow-hidden bg-base h-100">
           <div class="patient-psych-cover">
             @if ($professional->cover_image)
               <img src="{{ $bannerUrl }}" alt="" onerror="this.remove()">
@@ -243,7 +243,7 @@
             </ul>
           </div>
 
-          <div class="ps-16 pb-16 pe-16 text-center mt--50">
+          <div class="patient-psych-body ps-16 pb-16 pe-16 text-center mt--50">
             <a href="{{ $profileUrl }}">
               <img src="{{ $professional->profile_image_url }}" alt="{{ $professional->name }}"
                 class="border br-white border-width-2-px w-100-px h-100-px rounded-circle object-fit-cover">
@@ -294,7 +294,7 @@
             </div>
 
             @if ($professional->specializations->isNotEmpty())
-              <div class="d-flex flex-wrap justify-content-center gap-4 mt-8">
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-8">
                 @foreach ($professional->specializations->take(4) as $specialization)
                   <span class="bg-primary-50 text-primary-600 px-8 py-4 radius-4 text-xs">{{ $specialization->name }}</span>
                 @endforeach
@@ -319,7 +319,7 @@
               @endif
             </div>
 
-            <dialog id="{{ $modalId }}" class="fe-modal fe-avail-modal">
+            <dialog id="{{ $modalId }}" class="fe-modal fe-avail-modal patient-psych-dialog">
               <div class="fe-modal__panel fe-avail-modal__panel">
                 <div class="fe-avail-modal__head">
                   <div>
@@ -361,7 +361,7 @@
               </div>
             </dialog>
 
-            <div class="d-flex align-items-center gap-8 mt-16">
+            <div class="patient-psych-actions d-flex align-items-center gap-8 pt-8">
               <a href="{{ $profileUrl }}"
                 class="bg-primary-50 text-primary-600 bg-hover-primary-600 hover-text-white p-10 text-sm btn-sm px-12 py-10 radius-8 d-flex align-items-center justify-content-center fw-medium gap-2 w-100 text-decoration-none">
                 {{ __('frontend.professionals.view_profile') }}

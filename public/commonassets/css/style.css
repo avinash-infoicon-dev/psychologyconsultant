@@ -7702,7 +7702,7 @@ h6, .h6 {
   width: 1px;
   height: calc(100% - 9px);
   background-color: var(--neutral-300);
-  left: 50%;
+  left: 47%;
   transform: translateX(-50%);
 }
 
@@ -17949,4 +17949,23 @@ body.twin-collapsed .dashboard-main {
 
 [data-theme=dark] .bg-info-100 {
   background-color: rgba(219, 234, 254, 0.0588235294) !important;
+}
+
+span.time-date {
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+
+.oriel-dash .patient-surface label {
+  text-transform: capitalize;
+}
+.oriel-dash .pagination .page-item.active .page-link {
+  color: #fff;
+}
+nav .d-none.flex-sm-fill.d-sm-flex.align-items-sm-center.justify-content-sm-between {
+  gap: 12px;
 }

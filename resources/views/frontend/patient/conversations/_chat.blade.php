@@ -562,7 +562,7 @@
                 </div>
                 --}}
                 <p class="chat-time mb-0 fe-chat-bubble__meta">
-                  <span>
+                  <span class="time-date">
                     <time datetime="{{ $message->created_at?->toIso8601String() }}" title="{{ $message->created_at?->format('d M Y H:i') }}">
                       {{ $message->created_at?->format('d M Y · H:i') }}
                     </time>
