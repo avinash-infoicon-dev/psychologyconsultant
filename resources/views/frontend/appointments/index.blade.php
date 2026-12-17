@@ -30,8 +30,8 @@
               @foreach ($slots as $slot)
                 <tr>
                   <td>{{ __('frontend.availability.days.'.$slot->day) }}</td>
-                  <td>{{ \Illuminate\Support\Str::of($slot->start_time)->substr(0, 5) }}</td>
-                  <td>{{ \Illuminate\Support\Str::of($slot->end_time)->substr(0, 5) }}</td>
+                  <td>{{ $slot->start_time ? date('g:i A', strtotime((string) $slot->start_time)) : '' }}</td>
+                  <td>{{ $slot->end_time ? date('g:i A', strtotime((string) $slot->end_time)) : '' }}</td>
                 </tr>
               @endforeach
             </tbody>

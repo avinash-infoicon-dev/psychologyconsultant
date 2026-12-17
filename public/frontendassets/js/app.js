@@ -2317,6 +2317,9 @@ document.addEventListener('DOMContentLoaded', () => {
         markEchoDown();
       });
 
+      // The signed-in viewer is on this page, so mark them online before the socket answers.
+      syncPresenceUi();
+
       // Join global presence so chat avatars / Online labels stay accurate.
       initPresence(echo);
 
@@ -2355,7 +2358,7 @@ document.addEventListener('DOMContentLoaded', () => {
       syncPresenceUi();
     }
   } else {
-    // No Echo available — use slow fallback only; show Offline for presence.
+    // No Echo available — the viewer is still online; other people stay offline.
     markEchoDown();
     syncPresenceUi();
   }

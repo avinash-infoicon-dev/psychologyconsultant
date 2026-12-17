@@ -143,8 +143,8 @@
             @foreach ($availabilities as $slot)
               <tr>
                 <td>{{ __('frontend.availability.days.'.$slot->day) }}</td>
-                <td>{{ $formatTime($slot->start_time) }}</td>
-                <td>{{ $formatTime($slot->end_time) }}</td>
+                <td>{{ $slot->start_time ? date('g:i A', strtotime((string) $slot->start_time)) : '' }}</td>
+                <td>{{ $slot->end_time ? date('g:i A', strtotime((string) $slot->end_time)) : '' }}</td>
                 <td>
                   @if ($slot->is_available)
                     <span class="fe-badge">{{ __('frontend.availability.available') }}</span>

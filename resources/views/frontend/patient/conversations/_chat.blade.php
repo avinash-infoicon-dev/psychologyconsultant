@@ -117,7 +117,7 @@
   <aside class="fe-chat-sidebar chat-sidebar card">
     <div class="chat-sidebar-single active top-profile">
       <div
-        class="img fe-chat-avatar"
+        class="img fe-chat-avatar is-online"
         data-tone="1"
         data-presence-user-id="{{ $authUser->id }}"
       >
@@ -126,9 +126,9 @@
       <div class="info">
         {{-- Legacy: <strong>{{ $authUser->name }}</strong> --}}
         <h2 class="h6 text-md mb-0">{{ $authUser->name }}</h2>
-        <p class="mb-0 fe-chat-presence" data-presence-status data-presence-user-id="{{ $authUser->id }}">
-          <i class="bi bi-circle-fill" data-presence-dot hidden></i>
-          <span data-presence-label>{{ __('frontend.chat.offline') }}</span>
+        <p class="mb-0 fe-chat-presence is-online" data-presence-status data-presence-user-id="{{ $authUser->id }}">
+          <i class="bi bi-circle-fill" data-presence-dot></i>
+          <span data-presence-label>{{ __('frontend.chat.online') }}</span>
         </p>
       </div>
       <div class="action">

@@ -23,7 +23,7 @@
                 : ($appointment->professional?->user?->name ?: __('frontend.chat.unknown')) }}
             </td>
             <td>
-              {{ $appointment->startsAt()->format('d M Y H:i') }}
+              {{ $appointment->startsAt()->format('d M Y g:i A') }}
               · {{ $appointment->duration_minutes }} {{ __('frontend.appointments.min') }}
             </td>
             <td>{{ __('frontend.appointments.types.'.$appointment->consultation_type) }}</td>
