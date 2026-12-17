@@ -599,8 +599,9 @@
       @endif
 
       @if ($active->status === 'closed' || ($relationship && $relationship->status === 'closed'))
-        <div class="fe-chat-empty-panel chat-message-box">
-          <p class="fe-muted mb-0"><i class="bi bi-info-circle"></i> {{ __('relationship.chat_is_closed') }}</p>
+        <div class="chat-message-box fe-chat-closed">
+          <span class="fe-chat-closed__icon" aria-hidden="true"><i class="bi bi-info-lg"></i></span>
+          <p>{{ __('relationship.chat_is_closed') }}</p>
         </div>
       @elseif ($pauseMessaging)
         <div class="fe-quota-block chat-message-box">

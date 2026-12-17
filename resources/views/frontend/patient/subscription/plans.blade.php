@@ -158,44 +158,16 @@
                     <p class="mt-16 mb-0 text-secondary-light mb-28">{{ $plan->motto ?: $plan->description }}</p>
                     <h2 class="h3 mb-24">{{ $plan->displayPrice() }} {{ $plan->currency }} <span class="fw-medium text-md text-secondary-light">/ {{ __('frontend.subscription.intervals.'.$plan->billing_interval) }}</span></h2>
                     <span class="mb-20 fw-medium">{{ __('frontend.subscription.included') }}</span>
-                    <ul>
-                      <li class="d-flex align-items-center gap-16 mb-16">
-                        <span class="w-24-px h-24-px d-flex justify-content-center align-items-center bg-primary-600 rounded-circle">
-                          <iconify-icon icon="iconamoon:check-light" class="text-white text-lg"></iconify-icon>
-                        </span>
-                        <span class="text-secondary-light text-lg">{{ __('frontend.subscription.exchanges_included', ['count' => $plan->exchange_quota]) }}</span>
-                      </li>
-                      <li class="d-flex align-items-center gap-16 mb-16">
-                        <span class="w-24-px h-24-px d-flex justify-content-center align-items-center bg-primary-600 rounded-circle">
-                          <iconify-icon icon="iconamoon:check-light" class="text-white text-lg"></iconify-icon>
-                        </span>
-                        <span class="text-secondary-light text-lg">{{ $plan->response_time_label ?: __('frontend.subscription.response_na') }}</span>
-                      </li>
-                      <li class="d-flex align-items-center gap-16">
-                        <span class="w-24-px h-24-px d-flex justify-content-center align-items-center bg-primary-600 rounded-circle">
-                          <iconify-icon icon="iconamoon:check-light" class="text-white text-lg"></iconify-icon>
-                        </span>
-                        <span class="text-secondary-light text-lg">
-                          @forelse (($plan->channels ?? []) as $channel)
-                            {{ __('frontend.subscription.channels.'.$channel) }}@if (! $loop->last), @endif
-                          @empty
-                            —
-                          @endforelse
-                        </span>
-                      </li>
+                    <ul class="mb-16">
+                      @foreach ($plan->includedLines() as $line)
+                        <li class="d-flex align-items-center gap-16 {{ $loop->last ? '' : 'mb-16' }}">
+                          <span class="w-24-px h-24-px d-flex justify-content-center align-items-center bg-primary-600 rounded-circle">
+                            <iconify-icon icon="iconamoon:check-light" class="text-white text-lg"></iconify-icon>
+                          </span>
+                          <span class="text-secondary-light text-lg">{{ $line }}</span>
+                        </li>
+                      @endforeach
                     </ul>
-                    @if (is_array($plan->features) && count($plan->features))
-                      <ul class="mt-16 mb-16">
-                        @foreach ($plan->features as $feature)
-                          <li class="d-flex align-items-center gap-16 {{ $loop->last ? '' : 'mb-16' }}">
-                            <span class="w-24-px h-24-px d-flex justify-content-center align-items-center bg-primary-600 rounded-circle">
-                              <iconify-icon icon="iconamoon:check-light" class="text-white text-lg"></iconify-icon>
-                            </span>
-                            <span class="text-secondary-light text-lg">{{ $feature }}</span>
-                          </li>
-                        @endforeach
-                      </ul>
-                    @endif
                     <a href="{{ route('frontend.patient.subscription.checkout', array_filter(['plan' => $plan, 'intent' => $plan->isPerExchange() ? 'addon' : 'subscribe', 'reason' => $quotaExceeded ? 'quota' : null, 'return' => request('return')])) }}"
                       class="bg-primary-600 bg-hover-primary-700 text-white text-center border border-primary-600 text-sm btn-sm px-12 py-10 w-100 radius-8 mt-28 d-inline-block text-decoration-none">
                       {{ $plan->billing_interval === 'per_exchange' ? __('frontend.subscription.buy') : __('frontend.subscription.subscribe') }}

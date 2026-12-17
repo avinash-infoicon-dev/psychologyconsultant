@@ -364,6 +364,11 @@ document.addEventListener('DOMContentLoaded', () => {
     || 'Offline';
 
   const syncPresenceUi = () => {
+    const selfId = Number(document.querySelector('[data-chat-root]')?.dataset?.chatUserId || 0);
+    if (selfId) {
+      onlineUserIds.add(selfId);
+    }
+
     document.querySelectorAll('[data-presence-user-id]').forEach((el) => {
       const userId = Number(el.getAttribute('data-presence-user-id'));
       if (!userId) {

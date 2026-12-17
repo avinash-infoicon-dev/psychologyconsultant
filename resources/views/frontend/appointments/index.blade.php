@@ -15,17 +15,29 @@
     </div>
 
     @if ($slots->isNotEmpty())
-      <p class="fe-muted" style="margin:1rem 0 .35rem;">{{ __('frontend.appointments.hours') }}</p>
-      <ul style="margin:0 0 1rem; padding-left:1.1rem;">
-        @foreach ($slots as $slot)
-          <li>
-            {{ __('frontend.availability.days.'.$slot->day) }}
-            {{ \Illuminate\Support\Str::of($slot->start_time)->substr(0, 5) }}
-            –
-            {{ \Illuminate\Support\Str::of($slot->end_time)->substr(0, 5) }}
-          </li>
-        @endforeach
-      </ul>
+      <div class="appt-hours">
+        <h2>{{ __('frontend.appointments.hours') }}</h2>
+        <div class="appt-hours__wrap">
+          <table class="appt-hours__table">
+            <thead>
+              <tr>
+                <th>{{ __('frontend.appointments.day') }}</th>
+                <th>{{ __('frontend.appointments.from') }}</th>
+                <th>{{ __('frontend.appointments.to') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach ($slots as $slot)
+                <tr>
+                  <td>{{ __('frontend.availability.days.'.$slot->day) }}</td>
+                  <td>{{ \Illuminate\Support\Str::of($slot->start_time)->substr(0, 5) }}</td>
+                  <td>{{ \Illuminate\Support\Str::of($slot->end_time)->substr(0, 5) }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
     @endif
 
     @if ($isPsychologist)

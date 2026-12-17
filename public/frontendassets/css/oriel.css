@@ -2988,6 +2988,7 @@ body.oriel-site .tp-offcanvas-area {
   min-height: 210px;
   object-fit: cover;
   border-radius: 16px;
+  aspect-ratio: 1/1.2;
 }
 
 .oriel-psychs__card h2,

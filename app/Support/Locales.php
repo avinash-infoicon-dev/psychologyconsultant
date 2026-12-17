@@ -22,6 +22,64 @@ class Locales
         return self::all()[$code]['label'] ?? $code;
     }
 
+    /**
+     * Map a stored language (locale code or free text) onto one supported code.
+     * "ENGLISH" and "English" both become "en". Unknown text is kept, lowercased,
+     * so the same word cannot appear twice in a filter.
+     */
+    public static function canonical(string $value): ?string
+    {
+        $value = trim($value);
+        if ($value === '') {
+            return null;
+        }
+
+        if (self::isSupported($value)) {
+            return $value;
+        }
+
+        $needle = mb_strtolower($value);
+
+        foreach (self::all() as $code => $meta) {
+            if ($needle === mb_strtolower((string) $code)) {
+                return $code;
+            }
+
+            $label = mb_strtolower((string) ($meta['label'] ?? ''));
+            $short = mb_strtolower((string) ($meta['short'] ?? ''));
+
+            if ($needle === $label || ($short !== '' && $needle === $short)) {
+                return $code;
+            }
+        }
+
+        $aliases = [
+            'en' => ['english', 'anglais', 'en-us', 'en_us', 'en-gb', 'en_gb'],
+            'fr_CH' => ['french', 'français', 'francais', 'fr', 'fr-ch', 'fr-fr', 'fr_fr'],
+            'de' => ['german', 'deutsch', 'allemand', 'de-ch', 'de_ch'],
+            'de_CH' => ['deutsch (schweiz)', 'german (switzerland)'],
+            'it' => ['italian', 'italiano', 'italien', 'it-ch', 'it_ch'],
+            'it_CH' => ['italiano (svizzera)', 'italian (switzerland)'],
+            'fr' => ['français', 'francais'],
+        ];
+
+        foreach ($aliases as $code => $names) {
+            if (self::isSupported($code) && in_array($needle, $names, true)) {
+                return $code;
+            }
+        }
+
+        $short = strtolower((string) strtok(str_replace('_', '-', $needle), '-'));
+        foreach (self::codes() as $code) {
+            $codeShort = strtolower((string) strtok(str_replace('_', '-', $code), '-'));
+            if ($short !== '' && $codeShort === $short) {
+                return $code;
+            }
+        }
+
+        return $needle;
+    }
+
     public static function labels(array $codes): array
     {
         return array_map(

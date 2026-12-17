@@ -160,6 +160,125 @@ class Plan extends Model
         };
     }
 
+    /**
+     * One included list: quota, response time, channels, then feature
+     * lines that are not a restatement of those three.
+     *
+     * @return list<string>
+     */
+    public function includedLines(): array
+    {
+        $quota = __('frontend.subscription.exchanges_included', ['count' => $this->exchange_quota]);
+        $response = $this->response_time_label ?: __('frontend.subscription.response_na');
+        $channelNames = collect($this->channels ?? [])
+            ->map(fn ($channel) => __('frontend.subscription.channels.'.$channel))
+            ->filter(fn ($label) => is_string($label) && $label !== '')
+            ->values();
+        $channels = $channelNames->isNotEmpty() ? $channelNames->implode(', ') : '—';
+
+        $lines = [$quota, $response, $channels];
+        $covered = array_map(fn (string $line) => $this->normalizeIncludedLine($line), [$quota, $response]);
+        if ($channels !== '—') {
+            $covered[] = $this->normalizeIncludedLine($channels);
+        }
+
+        foreach ($this->features ?? [] as $feature) {
+            if (! is_string($feature)) {
+                continue;
+            }
+
+            $feature = trim($feature);
+            if ($feature === '' || $this->featureRestatesIncluded($feature, $covered)) {
+                continue;
+            }
+
+            $lines[] = $feature;
+        }
+
+        return $lines;
+    }
+
+    /**
+     * @param  list<string>  $covered
+     */
+    protected function featureRestatesIncluded(string $feature, array $covered): bool
+    {
+        $normalized = $this->normalizeIncludedLine($feature);
+        foreach ($covered as $line) {
+            if ($line !== '' && ($normalized === $line || str_contains($normalized, $line) || str_contains($line, $normalized))) {
+                return true;
+            }
+        }
+
+        $tokens = array_values(array_filter(
+            preg_split('/[^[:alnum:]]+/u', $normalized) ?: [],
+            fn ($token) => $token !== ''
+                && ! preg_match('/^\d+$/u', $token)
+                && mb_strlen($token) > 1
+                && ! in_array($token, $this->includedStopWords(), true)
+        ));
+
+        if ($tokens === []) {
+            return true;
+        }
+
+        $topics = [
+            'exchange', 'exchanges', 'echange', 'echanges', 'scambio', 'scambi', 'austausch',
+            'response', 'reponse', 'reponses', 'delai', 'antwort', 'risposta',
+            'text', 'texte', 'testo', 'dictation', 'dictee', 'diktat', 'audio', 'video', 'visio',
+        ];
+
+        foreach ($tokens as $token) {
+            if (in_array($token, $topics, true)) {
+                continue;
+            }
+
+            $seen = false;
+            foreach ($covered as $line) {
+                if (str_contains($line, $token)) {
+                    $seen = true;
+                    break;
+                }
+            }
+
+            if (! $seen) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    protected function normalizeIncludedLine(string $value): string
+    {
+        $value = mb_strtolower($value);
+        $value = strtr($value, [
+            'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
+            'à' => 'a', 'â' => 'a', 'ù' => 'u', 'û' => 'u',
+            'ô' => 'o', 'î' => 'i', 'ï' => 'i', 'ç' => 'c',
+            'ä' => 'a', 'ö' => 'o', 'ü' => 'u',
+        ]);
+        $value = preg_replace('/[^[:alnum:]]+/u', ' ', $value) ?? $value;
+
+        return trim($value);
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function includedStopWords(): array
+    {
+        return [
+            'and', 'or', 'of', 'per', 'to', 'for', 'with', 'on', 'in', 'the', 'an',
+            'de', 'du', 'des', 'la', 'le', 'les', 'et', 'ou', 'un', 'une', 'au', 'aux',
+            'selon', 'und', 'oder', 'der', 'die', 'das', 'di', 'del',
+            'use', 'pay', 'paiement', 'usage', 'month', 'mois', 'monat', 'mese',
+            'time', 'temps', 'zeit', 'tempo', 'according', 'plan', 'formule',
+            'hours', 'hour', 'heures', 'heure', 'ouvrables', 'ouvrees', 'stunden', 'stunde', 'ore', 'ora',
+            'working', 'priority', 'priorite', 'prioritaire', 'additional', 'supplementaire',
+        ];
+    }
+
     public function isDraft(): bool
     {
         return $this->status === self::STATUS_DRAFT;

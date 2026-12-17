@@ -131,6 +131,44 @@
           </section>
         @endif
 
+        @php
+          $galleryItems = $professional->galleries->filter(fn ($gallery) => filled($gallery->url));
+        @endphp
+        @if ($galleryItems->isNotEmpty())
+          <section class="fe-profile-section">
+            <h2><i class="bi bi-images"></i> {{ __('frontend.professionals.gallery') }}</h2>
+            <div class="fe-profile-gallery" data-profile-gallery>
+              @foreach ($galleryItems as $gallery)
+                <figure>
+                  <button type="button" class="fe-profile-gallery__open" data-gallery-open data-src="{{ $gallery->url }}" data-title="{{ $gallery->title }}" data-caption="{{ $gallery->description }}">
+                    <img src="{{ $gallery->url }}" alt="{{ $gallery->title }}" onerror="this.closest('figure').remove()">
+                    <span class="fe-profile-gallery__view" aria-hidden="true"><i class="bi bi-eye"></i></span>
+                  </button>
+                  @if ($gallery->title || $gallery->description)
+                    <figcaption>
+                      @if ($gallery->title)<strong>{{ $gallery->title }}</strong>@endif
+                      @if ($gallery->description)<span>{{ $gallery->description }}</span>@endif
+                    </figcaption>
+                  @endif
+                </figure>
+              @endforeach
+            </div>
+            <dialog class="fe-gallery-lightbox" data-gallery-lightbox>
+              <div class="fe-gallery-lightbox__frame">
+                <button type="button" class="fe-gallery-lightbox__close" data-gallery-close aria-label="{{ __('frontend.psych_profile.close') }}">&times;</button>
+                <button type="button" class="fe-gallery-lightbox__nav is-prev" data-gallery-prev aria-label="{{ __('frontend.professionals.gallery_prev') }}">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <img alt="">
+                <button type="button" class="fe-gallery-lightbox__nav is-next" data-gallery-next aria-label="{{ __('frontend.professionals.gallery_next') }}">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+                <p data-gallery-caption hidden></p>
+              </div>
+            </dialog>
+          </section>
+        @endif
+
         @if ($professional->experiences->isNotEmpty())
           <section class="fe-profile-section">
             <h2><i class="bi bi-briefcase"></i> {{ __('frontend.professionals.experience') }}</h2>
@@ -308,12 +346,9 @@
         <section class="fe-profile-side-card">
           <h2>{{ __('frontend.professionals.languages') }}</h2>
           <div class="fe-chip-row">
-            {{--@foreach ($professional->languages ?? [] as $language)
-              <span class="fe-chip">{{ $language }}</span>
-            @endforeach--}}
-            @if ($professional->languages)
-               <span class="fe-chip"> {{ collect($professional->languages)->map(fn ($code) => \App\Support\Locales::label($code))->implode(', ') }}</span>
-            @endif
+            @foreach (collect($professional->languages ?? [])->filter(fn ($code) => is_string($code) && trim($code) !== '') as $code)
+              <span class="fe-chip">{{ \App\Support\Locales::label($code) }}</span>
+            @endforeach
           </div>
 
           <div class="fe-consultation-options">
@@ -337,3 +372,45 @@
     @endif
   </article>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+  const root = document.querySelector('[data-profile-gallery]');
+  const box = document.querySelector('[data-gallery-lightbox]');
+  if (!root || !box) return;
+
+  const items = [...root.querySelectorAll('[data-gallery-open]')];
+  const image = box.querySelector('img');
+  const caption = box.querySelector('[data-gallery-caption]');
+  let index = 0;
+
+  function show(next) {
+    if (!items.length) return;
+    index = (next + items.length) % items.length;
+    const item = items[index];
+    image.src = item.dataset.src || '';
+    image.alt = item.dataset.title || '';
+    const text = [item.dataset.title, item.dataset.caption].filter(Boolean).join(' — ');
+    caption.textContent = text;
+    caption.hidden = text === '';
+    box.classList.toggle('is-single', items.length < 2);
+    if (!box.open) box.showModal();
+  }
+
+  items.forEach((item, itemIndex) => {
+    item.addEventListener('click', () => show(itemIndex));
+  });
+
+  box.querySelector('[data-gallery-close]').addEventListener('click', () => box.close());
+  box.querySelector('[data-gallery-prev]').addEventListener('click', () => show(index - 1));
+  box.querySelector('[data-gallery-next]').addEventListener('click', () => show(index + 1));
+  box.addEventListener('click', (event) => {
+    if (event.target === box) box.close();
+  });
+  box.addEventListener('close', () => {
+    image.removeAttribute('src');
+  });
+})();
+</script>
+@endpush

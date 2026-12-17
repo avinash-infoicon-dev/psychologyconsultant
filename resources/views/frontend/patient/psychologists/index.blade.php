@@ -189,7 +189,7 @@
                 </div>
   --}}
   <div class="card-body p-24">
-  <div class="row gy-20-px">
+  <div class="row gy-20-px patient-psych-grid">
     @forelse ($professionals as $professional)
       @php
         $bannerIndex = ($loop->index % 12) + 1;
@@ -244,16 +244,16 @@
           </div>
 
           <div class="patient-psych-body ps-16 pb-16 pe-16 text-center mt--50">
-            <a href="{{ $profileUrl }}">
+            <a href="{{ $profileUrl }}" class="patient-psych-avatar">
               <img src="{{ $professional->profile_image_url }}" alt="{{ $professional->name }}"
                 class="border br-white border-width-2-px w-100-px h-100-px rounded-circle object-fit-cover">
             </a>
-            <h2 class="h6 text-lg mb-0 mt-4">
+            <h2 class="patient-psych-name h6 text-lg mb-0">
               <a href="{{ $profileUrl }}" class="text-decoration-none text-primary-light">{{ $displayName }}</a>
             </h2>
-            <span class="text-secondary-light mb-16 d-block">{{ $specializationLabel }}</span>
+            <span class="patient-psych-role text-secondary-light d-block">{{ $specializationLabel }}</span>
 
-            <div class="center-border position-relative bg-danger-gradient-light radius-8 p-12 d-flex align-items-center gap-4">
+            <div class="patient-psych-split center-border position-relative bg-danger-gradient-light radius-8 p-12 d-flex align-items-center gap-4">
               <div class="text-center w-50">
                 <h2 class="h6 text-md mb-0">{{ $professional->license_number ?: '—' }}</h2>
                 <span class="text-secondary-light text-sm mb-0">{{ __('backend.psychologists.license') }}</span>
@@ -264,7 +264,7 @@
               </div>
             </div>
 
-            <div class="d-flex align-items-center justify-content-center gap-8 mt-12 flex-wrap">
+            <div class="patient-psych-status d-flex align-items-center justify-content-center gap-8 flex-wrap">
               <span class="{{ $professional->is_accepting_patients ? 'bg-success-focus text-success-600 border border-success-main' : 'bg-neutral-200 text-neutral-600 border border-neutral-400' }} px-12 py-4 radius-4 fw-medium text-xs d-inline-flex align-items-center gap-4">
                 <iconify-icon icon="{{ $professional->is_accepting_patients ? 'solar:check-circle-bold' : 'solar:danger-circle-bold' }}" class="icon text-sm"></iconify-icon>
                 {{ $professional->is_accepting_patients ? __('frontend.professionals.accepting') : __('frontend.professionals.not_accepting') }}
@@ -278,44 +278,40 @@
               @endif
             </div>
 
-            <div class="text-start mt-12 text-secondary-light text-sm">
+            <div class="patient-psych-facts text-start text-secondary-light text-sm">
               @if ($professional->experience_years)
-                <div class="mb-4"><i class="bi bi-briefcase me-4"></i>{{ __('frontend.professionals.years_experience', ['count' => $professional->experience_years]) }}</div>
+                <div><i class="bi bi-briefcase me-4"></i>{{ __('frontend.professionals.years_experience', ['count' => $professional->experience_years]) }}</div>
               @endif
               @if ($professional->languages)
-                <div class="mb-4">
+                <div>
                   <i class="bi bi-translate me-4"></i>
                   {{ collect($professional->languages)->map(fn ($code) => \App\Support\Locales::label($code))->implode(', ') }}
                 </div>
               @endif
               @if ($professional->city || $professional->country)
-                <div class="mb-4"><i class="bi bi-geo-alt me-4"></i>{{ implode(', ', array_filter([$professional->city, $professional->country])) }}</div>
+                <div><i class="bi bi-geo-alt me-4"></i>{{ implode(', ', array_filter([$professional->city, $professional->country])) }}</div>
               @endif
             </div>
 
-            @if ($professional->specializations->isNotEmpty())
-              <div class="d-flex flex-wrap justify-content-center gap-2 mt-8">
-                @foreach ($professional->specializations->take(4) as $specialization)
-                  <span class="bg-primary-50 text-primary-600 px-8 py-4 radius-4 text-xs">{{ $specialization->name }}</span>
-                @endforeach
-              </div>
-            @endif
+            <div class="patient-psych-chips d-flex flex-wrap justify-content-center gap-2">
+              @foreach ($professional->specializations->take(4) as $specialization)
+                <span class="bg-primary-50 text-primary-600 px-8 py-4 radius-4 text-xs">{{ $specialization->name }}</span>
+              @endforeach
+            </div>
 
-            <div class="text-start mt-12 text-sm">
+            <div class="patient-psych-days text-start text-sm text-success-600">
               @if (count($availableDays) > 0)
-                <div class="text-success-600 mb-4">
-                  <span class="d-inline-block w-8-px h-8-px rounded-circle bg-success-600 me-4"></span>
-                  {{ implode(', ', array_map(fn ($day) => __('frontend.availability.days.'.$day), $availableDays)) }}
-                </div>
+                <span class="d-inline-block w-8-px h-8-px rounded-circle bg-success-600 me-4"></span>
+                {{ implode(', ', array_map(fn ($day) => __('frontend.availability.days.'.$day), $availableDays)) }}
               @endif
-              <button type="button" class="p-0 border-0 bg-transparent text-primary-600 text-sm" onclick="document.getElementById('{{ $modalId }}').showModal();">
-                {{ __('frontend.professionals.availability') }}
-              </button>
+            </div>
+            <button type="button" class="patient-psych-avail p-0 border-0 bg-transparent text-primary-600 text-sm" onclick="document.getElementById('{{ $modalId }}').showModal();">
+              {{ __('frontend.professionals.availability') }}
+            </button>
+            <div class="patient-psych-off text-start text-sm text-secondary-light">
               @if (count($unavailableDays) > 0)
-                <div class="text-secondary-light mt-4">
-                  <span class="d-inline-block w-8-px h-8-px rounded-circle bg-neutral-400 me-4"></span>
-                  {{ implode(', ', array_map(fn ($day) => __('frontend.availability.days.'.$day), $unavailableDays)) }} ({{ __('frontend.availability.unavailable') }})
-                </div>
+                <span class="d-inline-block w-8-px h-8-px rounded-circle bg-neutral-400 me-4"></span>
+                {{ implode(', ', array_map(fn ($day) => __('frontend.availability.days.'.$day), $unavailableDays)) }} ({{ __('frontend.availability.unavailable') }})
               @endif
             </div>
 
@@ -380,6 +376,7 @@
                 <iconify-icon icon="solar:export-bold" class="icon text-lg line-height-1"></iconify-icon>
               </a>
             </div>
+            <div class="patient-psych-spacer" aria-hidden="true"></div>
           </div>
         </div>
       </div>

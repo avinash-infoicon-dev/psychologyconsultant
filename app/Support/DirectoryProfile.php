@@ -25,10 +25,25 @@ class DirectoryProfile
      */
     public static function fromProfessional(Professional $professional): array
     {
-        $codes = array_values(array_filter(array_map(
-            fn ($code) => is_string($code) ? $code : '',
-            (array) $professional->languages
-        )));
+        $resolved = [];
+        foreach ((array) $professional->languages as $raw) {
+            if (! is_string($raw)) {
+                continue;
+            }
+
+            foreach (preg_split('/\s*,\s*/', $raw) ?: [] as $piece) {
+                $code = Locales::canonical($piece);
+                if ($code === null || isset($resolved[$code])) {
+                    continue;
+                }
+
+                $resolved[$code] = Locales::isSupported($code)
+                    ? Locales::label($code)
+                    : mb_convert_case($code, MB_CASE_TITLE, 'UTF-8');
+            }
+        }
+
+        $codes = array_keys($resolved);
 
         $tags = $professional->specializations
             ->map(fn ($specialization) => (string) $specialization->name)
@@ -41,8 +56,8 @@ class DirectoryProfile
             'first' => (string) ($professional->first_name ?: $professional->name),
             'role' => (string) ($professional->professionalType?->name ?: $professional->title ?: ''),
             'tags' => $tags,
-            'formats' => [],
-            'languages' => array_map(fn (string $code) => Locales::label($code), $codes),
+            'formats' => ['written', 'audio'],
+            'languages' => array_values($resolved),
             'language_codes' => $codes,
             'bio' => (string) ($professional->bio ?? ''),
             'approach' => '',

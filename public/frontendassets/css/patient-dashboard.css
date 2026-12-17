@@ -101,15 +101,106 @@ body.oriel-dash .twin-panel__logo img {
     display: none;
   }
 
-  body.oriel-dash .dashboard-main,
-  body.oriel-dash.twin-collapsed .dashboard-main {
+  body.oriel-dash .dashboard-main {
     margin-inline-start: var(--ts-panel-w);
+  }
+
+  body.oriel-dash.twin-collapsed .dashboard-main {
+    margin-inline-start: 0;
+    margin-left: 0;
   }
 }
 
 body.oriel-dash .row > .user-grid-card {
   display: flex;
   flex-direction: column;
+}
+
+body.oriel-dash .patient-psych-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 16px;
+  row-gap: 10px;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+body.oriel-dash .patient-psych-grid > .user-grid-card,
+body.oriel-dash .patient-psych-grid > .user-grid-card > .patient-psych-card,
+body.oriel-dash .patient-psych-grid .patient-psych-body {
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+body.oriel-dash .patient-psych-grid > .user-grid-card,
+body.oriel-dash .patient-psych-grid > .user-grid-card > .patient-psych-card {
+  grid-row: span 13;
+}
+
+body.oriel-dash .patient-psych-grid .patient-psych-body {
+  grid-row: 2 / span 12;
+  align-content: start;
+}
+
+body.oriel-dash .patient-psych-grid > .user-grid-card {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+body.oriel-dash .patient-psych-grid > .col-12 {
+  grid-column: 1 / -1;
+}
+
+body.oriel-dash .patient-psych-grid .patient-psych-cover {
+  grid-row: 1;
+}
+
+body.oriel-dash .patient-psych-grid .dropdown,
+body.oriel-dash .patient-psych-grid .patient-psych-dialog {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+body.oriel-dash .patient-psych-grid .patient-psych-facts {
+  display: grid;
+  gap: 4px;
+}
+
+body.oriel-dash .patient-psych-grid .patient-psych-body > :not(.patient-psych-dialog) {
+  align-self: start;
+  min-width: 0;
+  margin-top: 0;
+}
+
+body.oriel-dash .patient-psych-grid .patient-psych-name,
+body.oriel-dash .patient-psych-grid .patient-psych-role,
+body.oriel-dash .patient-psych-grid .patient-psych-days,
+body.oriel-dash .patient-psych-grid .patient-psych-off {
+  line-height: 1.35;
+}
+
+body.oriel-dash .patient-psych-grid .patient-psych-actions {
+  align-self: stretch;
+  margin-top: 0 !important;
+  width: 100%;
+}
+
+body.oriel-dash .patient-psych-grid .patient-psych-spacer {
+  height: 14px;
+}
+
+@media (min-width: 768px) {
+  body.oriel-dash .patient-psych-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1400px) {
+  body.oriel-dash .patient-psych-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 body.oriel-dash .patient-psych-card,
@@ -323,6 +414,166 @@ body.oriel-dash .fe-profile-specialty,
 body.oriel-dash .fe-profile-section > h2 i,
 body.oriel-dash .fe-profile-side-card > h2 i {
   color: var(--oriel-green);
+}
+
+body.oriel-dash .fe-profile-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+body.oriel-dash .fe-profile-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  background: var(--oriel-cream);
+  border-radius: 14px;
+}
+
+body.oriel-dash .fe-profile-gallery img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+
+body.oriel-dash .fe-profile-gallery figcaption {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px 10px;
+}
+
+body.oriel-dash .fe-profile-gallery figcaption strong {
+  color: var(--oriel-ink);
+  font-size: 0.85rem;
+}
+
+body.oriel-dash .fe-profile-gallery figcaption span {
+  color: var(--oriel-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+body.oriel-dash .fe-profile-gallery__open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+body.oriel-dash .fe-profile-gallery__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 56, 47, 0.32);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+body.oriel-dash .fe-profile-gallery__view {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--oriel-green);
+  font-size: 1.25rem;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  box-shadow: 0 8px 20px rgba(16, 40, 34, 0.22);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+body.oriel-dash .fe-profile-gallery__open:hover::after,
+body.oriel-dash .fe-profile-gallery__open:focus-visible::after,
+body.oriel-dash .fe-profile-gallery__open:hover .fe-profile-gallery__view,
+body.oriel-dash .fe-profile-gallery__open:focus-visible .fe-profile-gallery__view {
+  opacity: 1;
+}
+
+body.oriel-dash .fe-profile-gallery__open:hover .fe-profile-gallery__view,
+body.oriel-dash .fe-profile-gallery__open:focus-visible .fe-profile-gallery__view {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+body.oriel-dash .fe-gallery-lightbox {
+  width: min(960px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+body.oriel-dash .fe-gallery-lightbox::backdrop {
+  background: rgba(12, 28, 24, 0.86);
+}
+
+body.oriel-dash .fe-gallery-lightbox__frame {
+  position: relative;
+}
+
+body.oriel-dash .fe-gallery-lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(78vh, 760px);
+  object-fit: contain;
+  background: #10241f;
+  border-radius: 16px;
+}
+
+body.oriel-dash .fe-gallery-lightbox p {
+  margin: 12px 0 0;
+  color: #fff;
+  text-align: center;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+body.oriel-dash .fe-gallery-lightbox__close,
+body.oriel-dash .fe-gallery-lightbox__nav {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--oriel-ink);
+  cursor: pointer;
+}
+
+body.oriel-dash .fe-gallery-lightbox__close {
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+body.oriel-dash .fe-gallery-lightbox__nav {
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+}
+
+body.oriel-dash .fe-gallery-lightbox__nav.is-prev { left: 12px; }
+body.oriel-dash .fe-gallery-lightbox__nav.is-next { right: 12px; }
+
+body.oriel-dash .fe-gallery-lightbox.is-single .fe-gallery-lightbox__nav {
+  display: none;
 }
 
 body.oriel-dash .fe-profile-sidebar {
@@ -808,6 +1059,99 @@ body.oriel-dash .dash-profile__icon {
   color: var(--oriel-green-deep);
   text-decoration: none;
   font-size: 1.05rem;
+}
+
+body.oriel-dash .appt-hours {
+  margin: 1.15rem 0 1.35rem;
+}
+
+body.oriel-dash .appt-hours h2 {
+  margin: 0 0 0.7rem;
+  color: var(--oriel-green);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+body.oriel-dash .appt-hours__wrap {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--oriel-mint-2);
+  border-radius: 16px;
+}
+
+body.oriel-dash .appt-hours__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body.oriel-dash .appt-hours__table th {
+  background: var(--oriel-green);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  padding: 0.8rem 1rem;
+}
+
+body.oriel-dash .appt-hours__table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--oriel-line);
+  color: var(--oriel-ink);
+  font-weight: 600;
+}
+
+body.oriel-dash .appt-hours__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+body.oriel-dash .appt-hours__table tbody tr:nth-child(even) {
+  background: #f4faf6;
+}
+
+body.oriel-dash .appt-hours__table td:first-child {
+  font-weight: 800;
+}
+
+body.oriel-dash .fe-chat-closed {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  width: auto;
+  margin: 12px 16px 16px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--oriel-mint-2);
+  border-radius: 16px;
+}
+
+body.oriel-dash .fe-chat-closed__icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--oriel-green);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+body.oriel-dash .fe-chat-closed p {
+  margin: 0;
+  max-width: none;
+  text-align: left;
+  color: var(--oriel-ink);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 body.oriel-dash .dash-profile .fe-verify-banner {

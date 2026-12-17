@@ -237,7 +237,8 @@
               <i class="ph ph-crown"></i><span>{{ __('frontend.subscription.current_plan') }}</span>
             </a>
           </li>
-          <li @class(['active' => request()->routeIs('frontend.patient.subscription.plans')])>
+          {{-- Hidden for now. Remove style="display:none" to show All Plans again. --}}
+          <li style="display:none" @class(['active' => request()->routeIs('frontend.patient.subscription.plans')])>
             <a href="{{ route('frontend.patient.subscription.plans') }}">
               <i class="ph ph-package"></i><span>{{ __('frontend.subscription.all_plans') }}</span>
             </a>

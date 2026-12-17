@@ -7702,7 +7702,7 @@ h6, .h6 {
   width: 1px;
   height: calc(100% - 9px);
   background-color: var(--neutral-300);
-  left: 47%;
+  left: 46%;
   transform: translateX(-50%);
 }
 
@@ -17968,4 +17968,7 @@ span.time-date {
 }
 nav .d-none.flex-sm-fill.d-sm-flex.align-items-sm-center.justify-content-sm-between {
   gap: 12px;
+}
+.oriel-dash .pricing-plan.featured-item span.rounded-circle {
+  color: #1b6b56 !important;
 }
