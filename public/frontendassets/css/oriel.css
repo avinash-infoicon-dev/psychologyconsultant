@@ -783,6 +783,7 @@ body.oriel-site .oriel-header__burger i {
 
 .oriel-platform__card h3 {
   margin: 12px 0 8px;
+  min-height: calc(1.15em * 2);
   font-size: 22px;
   font-weight: 800;
   line-height: 1.15;
@@ -850,8 +851,7 @@ body.oriel-site .oriel-header__burger i {
 }
 
 .oriel-platform__card--mint h3 {
-  font-size: 21px;
-  white-space: nowrap;
+  font-size: 22px;
 }
 
 .oriel-platform__badge {
@@ -869,8 +869,8 @@ body.oriel-site .oriel-header__burger i {
 }
 
 .oriel-platform__badge--cap {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   background: transparent;
 }
 
@@ -1102,11 +1102,28 @@ body.oriel-site .oriel-header__burger i {
   border-right: 2px solid var(--oriel-ink);
   border-bottom: 2px solid var(--oriel-ink);
   transform: rotate(45deg);
+  transition: transform 0.28s ease, top 0.28s ease;
 }
 
 .oriel-faq details[open] summary:after {
   transform: rotate(225deg);
   top: 26px;
+}
+
+.oriel-faq__answer {
+  overflow: hidden;
+  transition: height 0.32s ease;
+}
+
+.oriel-faq details:not([open]) > .oriel-faq__answer {
+  height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oriel-faq summary:after,
+  .oriel-faq__answer {
+    transition: none;
+  }
 }
 
 .oriel-faq details p {

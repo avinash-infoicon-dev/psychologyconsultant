@@ -125,16 +125,102 @@
   @stack('scripts')
   <script>
     document.querySelectorAll('.oriel-faq').forEach(function (group) {
-      group.querySelectorAll('details').forEach(function (item) {
-        item.addEventListener('toggle', function () {
-          if (!item.open) {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = group.querySelectorAll('details');
+
+      var answerOf = function (item) {
+        return item.querySelector('.oriel-faq__answer');
+      };
+
+      var setHeight = function (answer, height) {
+        answer.style.height = height;
+      };
+
+      var animateHeight = function (item, answer, from, to, done) {
+        var start = performance.now();
+        var duration = 320;
+        answer.style.transition = 'none';
+        setHeight(answer, from + 'px');
+        var timer = window.setInterval(function () {
+          var progress = Math.min(1, (performance.now() - start) / duration);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          setHeight(answer, (from + (to - from) * eased) + 'px');
+          if (progress < 1) {
             return;
           }
-          group.querySelectorAll('details[open]').forEach(function (other) {
-            if (other !== item) {
-              other.open = false;
+          window.clearInterval(timer);
+          answer.style.transition = '';
+          done();
+          item.dataset.animating = '0';
+        }, 16);
+      };
+
+      var closeItem = function (item) {
+        var answer = answerOf(item);
+        if (!answer || !item.open) {
+          return;
+        }
+        if (reduceMotion) {
+          item.open = false;
+          setHeight(answer, '0px');
+          return;
+        }
+        item.dataset.animating = '1';
+        animateHeight(item, answer, answer.scrollHeight, 0, function () {
+          setHeight(answer, '0px');
+          item.open = false;
+        });
+      };
+
+      var openItem = function (item) {
+        var answer = answerOf(item);
+        if (!answer) {
+          item.open = true;
+          return;
+        }
+        item.open = true;
+        if (reduceMotion) {
+          setHeight(answer, 'auto');
+          return;
+        }
+        item.dataset.animating = '1';
+        animateHeight(item, answer, 0, answer.scrollHeight, function () {
+          if (item.open) {
+            setHeight(answer, 'auto');
+          }
+        });
+      };
+
+      items.forEach(function (item) {
+        var summary = item.querySelector('summary');
+        if (!summary || answerOf(item)) {
+          return;
+        }
+
+        var answer = document.createElement('div');
+        answer.className = 'oriel-faq__answer';
+        while (summary.nextSibling) {
+          answer.appendChild(summary.nextSibling);
+        }
+        item.appendChild(answer);
+        item.removeAttribute('name');
+        setHeight(answer, item.open ? 'auto' : '0px');
+
+        summary.addEventListener('click', function (event) {
+          event.preventDefault();
+          if (item.dataset.animating === '1') {
+            return;
+          }
+          if (item.open) {
+            closeItem(item);
+            return;
+          }
+          items.forEach(function (other) {
+            if (other !== item && other.open) {
+              closeItem(other);
             }
           });
+          openItem(item);
         });
       });
     });
