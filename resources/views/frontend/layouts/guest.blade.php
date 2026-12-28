@@ -83,6 +83,8 @@
     </div>
   </div>
 
+  @stack('modals')
+
   @include('frontend.partials.broadcast-scripts')
   {{-- Previous cache-bust (fails on servers where this file is not uploaded / skipped when missing):
   <script src="{{ asset('frontendassets/js/app.js') }}?v={{ filemtime(public_path('frontendassets/js/app.js')) }}"></script>

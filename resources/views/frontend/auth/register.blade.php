@@ -134,8 +134,11 @@
     </section>
 </main>
 @endif
-@include('frontend.auth._consent-modal')
 @endsection
+
+@push('modals')
+@include('frontend.auth._consent-modal')
+@endpush
 
 @push('scripts')
 <script src="{{ asset('frontendassets/js/language-picker.js') }}"></script>

@@ -18,9 +18,9 @@
 </div>
 <template id="orielConsentTerms">
     <h3>{{ $termsPage?->title ?: __('frontend.auth.accept_terms') }}</h3>
-    <div class="oriel-legal__body">{!! nl2br(e($termsPage?->content ?: '')) !!}</div>
+    <div class="oriel-legal__body">{!! nl2br(e($termsPage?->displayContent() ?: '')) !!}</div>
 </template>
 <template id="orielConsentPrivacy">
     <h3>{{ $privacyPage?->title ?: __('frontend.auth.accept_privacy') }}</h3>
-    <div class="oriel-legal__body">{!! nl2br(e($privacyPage?->content ?: '')) !!}</div>
+    <div class="oriel-legal__body">{!! nl2br(e($privacyPage?->displayContent() ?: '')) !!}</div>
 </template>

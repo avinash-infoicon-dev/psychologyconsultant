@@ -983,6 +983,6 @@ class CmsSeeder extends Seeder
             ]),
         };
 
-        return $title."\n\n".$body."\n\n".$updated;
+        return $body."\n\n".$updated;
     }
 }

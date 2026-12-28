@@ -16,10 +16,9 @@
         return route('frontend.services.show', $profile['slug']);
     };
     $showJoin = $showJoin ?? true;
-    $accountLayout = $accountLayout ?? false;
 @endphp
 
-<div class="oriel-home oriel-psychs{{ $accountLayout ? ' oriel-psychs--account' : '' }}">
+<div class="oriel-home oriel-psychs">
     <div class="oriel-psychs__filters" data-directory>
         <button type="button" class="oriel-psychs__all is-on" data-clear>
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="2.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.2" y="9.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="9.2" y="9.2" width="4.6" height="4.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>

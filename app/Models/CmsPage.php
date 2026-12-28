@@ -105,6 +105,30 @@ class CmsPage extends Model
         return $this->translate()?->content;
     }
 
+    public function displayContent(): string
+    {
+        $content = trim((string) $this->content);
+        $title = trim((string) $this->title);
+
+        if ($title !== '' && str_starts_with($content, $title)) {
+            $content = trim(mb_substr($content, mb_strlen($title)));
+        }
+
+        return $content;
+    }
+
+    public function displayLead(): ?string
+    {
+        $lead = trim((string) $this->meta_description);
+        $title = trim((string) $this->title);
+
+        if ($lead === '' || strcasecmp($lead, $title) === 0) {
+            return null;
+        }
+
+        return $lead;
+    }
+
     public function getMetaTitleAttribute(): ?string
     {
         return $this->translate()?->meta_title;

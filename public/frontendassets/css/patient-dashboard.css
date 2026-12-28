@@ -1159,3 +1159,28 @@ body.oriel-dash .dash-profile .fe-verify-banner {
   text-align: left;
   border-radius: 14px;
 }
+
+body.oriel-dash .oriel-psychs--dashboard,
+body.oriel-dash .oriel-profile--dashboard {
+  width: 100%;
+}
+
+body.oriel-dash .oriel-psychs--dashboard .oriel-wrap,
+body.oriel-dash .oriel-profile--dashboard .oriel-wrap {
+  width: 100%;
+}
+
+body.oriel-dash .oriel-psychs--dashboard .oriel-psychs__hero {
+  margin: 0 0 8px;
+  padding: 28px 24px 72px;
+  border-radius: 22px;
+  background: #f3efe6;
+}
+
+body.oriel-dash .oriel-psychs--dashboard .oriel-section--tight {
+  padding: 0;
+}
+
+body.oriel-dash .oriel-profile--dashboard {
+  padding-top: 4px;
+}

@@ -33,10 +33,10 @@
             {{ $isLegal ? ($legal[$page->slug] ?? $page->title) : $page->title }}
           </p>
           <h1>{{ $page->title }}</h1>
-          @if ($page->meta_description)
-            <p class="oriel-legal__lead">{{ $page->meta_description }}</p>
+          @if ($page->displayLead())
+            <p class="oriel-legal__lead">{{ $page->displayLead() }}</p>
           @endif
-          <div class="oriel-legal__body">{!! nl2br(e($page->content)) !!}</div>
+          <div class="oriel-legal__body">{!! nl2br(e($page->displayContent())) !!}</div>
         </article>
       </div>
     </section>

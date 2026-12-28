@@ -10,12 +10,11 @@
         'drive' => $profile['drive'] ?? '',
     ]);
     $backUrl = $backUrl ?? route('frontend.services');
-    $accountLayout = $accountLayout ?? false;
     $ctaUrl = $ctaUrl ?? route('frontend.auth.register');
     $ctaLabel = $ctaLabel ?? $directory->line('directory_exchange');
 @endphp
 
-<div class="oriel-home oriel-profile{{ $accountLayout ? ' oriel-profile--account' : '' }}">
+<div class="oriel-home oriel-profile">
     <a class="oriel-profile__back" href="{{ $backUrl }}">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         {{ $directory->line('directory_back') }}

@@ -3798,7 +3798,7 @@ body.oriel-consent-open {
 .oriel-consent__dialog {
   position: relative;
   width: min(720px, 100%);
-  max-height: min(82vh, 760px);
+  max-height: min(calc(100vh - 40px), 760px);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   background: #fff;
