@@ -205,14 +205,27 @@ class ProfessionalSeeder extends Seeder
         $specializationIds = collect($specializations)
             ->filter()
             ->map(function (string $name): int {
-                return Specialization::query()->updateOrCreate(
+                $specialization = Specialization::query()->updateOrCreate(
                     ['slug' => str($name)->slug()],
                     [
                         'name' => $name,
                         'description' => $name.' consultation and therapeutic support.',
                         'status' => true,
                     ]
-                )->id;
+                );
+
+                $specialization->syncTranslations([
+                    'en' => [
+                        'name' => $name,
+                        'description' => $name.' consultation and therapeutic support.',
+                    ],
+                    'fr_CH' => [
+                        'name' => $this->frenchSpecializationName($name),
+                        'description' => $this->frenchSpecializationName($name).' : consultation et accompagnement thérapeutique.',
+                    ],
+                ]);
+
+                return $specialization->id;
             });
 
         $professional->specializations()->sync($specializationIds);
@@ -336,5 +349,23 @@ class ProfessionalSeeder extends Seeder
             'rating' => round((float) $approvedReviews->average('rating'), 2),
             'total_reviews' => $approvedReviews->count(),
         ]);
+    }
+
+    private function frenchSpecializationName(string $name): string
+    {
+        return match ($name) {
+            'Relationship Counseling' => 'Accompagnement relationnel',
+            'Family Therapy' => 'Thérapie familiale',
+            'Adolescent Psychology' => 'Psychologie de l’adolescent',
+            'Anxiety' => 'Anxiété',
+            'Stress Management' => 'Gestion du stress',
+            'Depression' => 'Dépression',
+            'Cognitive Behavioral Therapy' => 'Thérapie cognitivo-comportementale',
+            'OCD' => 'TOC',
+            'Trauma & PTSD' => 'Traumatisme et TSPT',
+            'Grief Counseling' => 'Accompagnement du deuil',
+            'Family & Relationship Counseling' => 'Accompagnement familial et relationnel',
+            default => $name,
+        };
     }
 }

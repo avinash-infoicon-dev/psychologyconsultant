@@ -55,11 +55,20 @@ class ProfileSocialLinkController extends Controller
 
     protected function validated(Request $request, int $professionalId, ?int $ignoreId = null): array
     {
+        $allowedPlatforms = \App\Support\SocialPlatforms::values();
+        if ($ignoreId) {
+            $existing = ProfessionalSocialLink::query()->whereKey($ignoreId)->value('platform');
+            if (is_string($existing) && $existing !== '') {
+                $allowedPlatforms[] = $existing;
+            }
+        }
+
         return $request->validate([
             'platform' => [
                 'required',
                 'string',
                 'max:100',
+                Rule::in(array_values(array_unique($allowedPlatforms))),
                 Rule::unique('professional_social_links', 'platform')
                     ->where(fn ($q) => $q->where('professional_id', $professionalId))
                     ->ignore($ignoreId),

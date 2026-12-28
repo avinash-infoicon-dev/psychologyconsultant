@@ -14,7 +14,7 @@ class Patient extends Model
 
     protected $fillable = [
         'user_id', 'psychologist_id', 'date_of_birth', 'gender', 'address',
-        'city', 'country', 'emergency_contact_name', 'emergency_contact_phone',
+        'city', 'postal_code', 'country', 'emergency_contact_name', 'emergency_contact_phone',
         'preferences',
     ];
 

@@ -70,8 +70,15 @@
         <div class="fe-form-grid">
           <div class="fe-form-group">
             <label>{{ __('frontend.psych_profile.fields.platform') }}</label>
-            <input type="text" name="platform" class="fe-input" required
-              value="{{ $openEdit ? old('platform') : $link->platform }}">
+            <select name="platform" class="fe-input" required>
+              <option value="">{{ __('frontend.auth.psych_wizard.social_platform_placeholder') }}</option>
+              @foreach (\App\Support\SocialPlatforms::options() as $value => $label)
+                <option value="{{ $value }}" @selected(($openEdit ? old('platform') : $link->platform) === $value)>{{ $label }}</option>
+              @endforeach
+              @if (! array_key_exists($openEdit ? (string) old('platform') : (string) $link->platform, \App\Support\SocialPlatforms::options()) && filled($openEdit ? old('platform') : $link->platform))
+                <option value="{{ $openEdit ? old('platform') : $link->platform }}" selected>{{ $openEdit ? old('platform') : $link->platform }}</option>
+              @endif
+            </select>
           </div>
           <div class="fe-form-group">
             <label>{{ __('frontend.psych_profile.fields.url') }}</label>
@@ -107,8 +114,12 @@
       <div class="fe-form-grid">
         <div class="fe-form-group">
           <label for="social_platform">{{ __('frontend.psych_profile.fields.platform') }}</label>
-          <input type="text" name="platform" id="social_platform" class="fe-input" required
-            value="{{ $openAdd ? old('platform') : '' }}" placeholder="LinkedIn, Website…">
+          <select name="platform" id="social_platform" class="fe-input" required>
+            <option value="">{{ __('frontend.auth.psych_wizard.social_platform_placeholder') }}</option>
+            @foreach (\App\Support\SocialPlatforms::options() as $value => $label)
+              <option value="{{ $value }}" @selected($openAdd && old('platform') === $value)>{{ $label }}</option>
+            @endforeach
+          </select>
         </div>
         <div class="fe-form-group">
           <label for="social_url">{{ __('frontend.psych_profile.fields.url') }}</label>

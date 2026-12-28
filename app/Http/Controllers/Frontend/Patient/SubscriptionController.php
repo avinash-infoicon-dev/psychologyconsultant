@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Frontend\Patient;
 
 use App\Http\Controllers\Controller;
+use App\Models\CmsPage;
 use App\Models\Plan;
 use App\Services\Messaging\ExchangeQuotaService;
 use App\Services\Payment\PlanPurchaseService;
 use App\Services\Payment\SubscriptionService;
+use App\Support\RatesPageCopy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -126,6 +128,8 @@ class SubscriptionController extends Controller
             'creditBalance' => (int) ($patient?->creditBalance() ?? 0),
             'exchangeBalance' => $this->quota->balanceForPatient($patient),
             'plans' => $catalogue,
+            'ratesPlans' => $plans,
+            'copy' => $this->ratesCopy($plans),
             'changePlans' => $changePlans,
             'addonPlans' => $addonPlans,
             'quotaExceeded' => $request->boolean('quota'),
@@ -200,10 +204,23 @@ class SubscriptionController extends Controller
             'subscription' => $subscription,
             'activeSubscription' => $active,
             'plans' => $catalogue,
+            'ratesPlans' => $plans,
+            'copy' => $this->ratesCopy($plans),
             'changePlans' => $changePlans,
             'addonPlans' => $addonPlans,
             'quotaExceeded' => $request->boolean('quota'),
         ]);
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<int, Plan>  $plans
+     */
+    protected function ratesCopy($plans): RatesPageCopy
+    {
+        $ratesPage = CmsPage::query()->where('slug', 'rates')->with('translations')->first();
+        $homePage = CmsPage::query()->where('slug', 'home')->with('translations')->first();
+
+        return new RatesPageCopy($ratesPage, $plans, $homePage);
     }
 
     /** Subscription History page (with pagination). */

@@ -12,6 +12,25 @@ class UpdateProfileRequest extends ProfileApiRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $gender = strtolower(trim((string) $this->input('gender')));
+        $map = [
+            'male' => 'male',
+            'homme' => 'male',
+            'female' => 'female',
+            'femme' => 'female',
+            'other' => 'other',
+            'autre' => 'other',
+        ];
+
+        if ($this->exists('gender')) {
+            $this->merge([
+                'gender' => $map[$gender] ?? ($gender === '' ? null : $gender),
+            ]);
+        }
+    }
+
     public function rules(): array
     {
         $user = $this->user();
@@ -26,12 +45,10 @@ class UpdateProfileRequest extends ProfileApiRequest
             return array_merge($common, [
                 'avatar_image' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
                 'date_of_birth' => ['sometimes', 'date', 'before:-18 years'],
-                'gender' => ['sometimes', 'nullable', 'string', 'max:50'],
+                'gender' => ['sometimes', 'nullable', 'string', 'in:male,female,other'],
                 'address' => ['sometimes', 'nullable', 'string', 'max:255'],
+                'postal_code' => ['sometimes', 'nullable', 'string', 'max:20'],
                 'city' => ['sometimes', 'nullable', 'string', 'max:255'],
-                'country' => ['sometimes', 'string', 'size:2'],
-                'emergency_contact_name' => ['sometimes', 'nullable', 'string', 'max:255'],
-                'emergency_contact_phone' => ['sometimes', 'nullable', 'string', 'max:30'],
             ]);
         }
 

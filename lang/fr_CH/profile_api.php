@@ -20,6 +20,7 @@ return [
             'gender' => 'genre',
             'address' => 'adresse',
             'city' => 'ville',
+            'postal_code' => 'NPA',
             'country' => 'pays',
             'emergency_contact_name' => 'nom du contact d\'urgence',
             'emergency_contact_phone' => 'téléphone du contact d\'urgence',

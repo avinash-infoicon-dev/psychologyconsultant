@@ -17,6 +17,7 @@ return [
             'gender' => 'genere',
             'address' => 'indirizzo',
             'city' => 'città',
+            'postal_code' => 'NPA',
             'country' => 'paese',
             'emergency_contact_name' => 'nome contatto di emergenza',
             'emergency_contact_phone' => 'telefono contatto di emergenza',

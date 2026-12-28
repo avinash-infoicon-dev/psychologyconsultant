@@ -35,5 +35,7 @@
     </div>
   </div>
 
+  @include('backend.psychologists._verification_specializations')
+
   @include('backend.psychologists._verification_card')
 @endsection

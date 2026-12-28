@@ -60,7 +60,7 @@
         </ul>
       @endif
       <div class="text-muted small">
-        &copy; {{ date('Y') }} {{ config('app.name') }}
+        &copy; {{ date('Y') }} {{ __('frontend.brand') }}
       </div>
     </div>
   </footer>

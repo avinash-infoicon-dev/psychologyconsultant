@@ -42,3 +42,7 @@
     </div>
   </div>
 @endsection
+
+@push('scripts')
+  <script src="{{ asset('frontendassets/js/language-picker.js') }}"></script>
+@endpush

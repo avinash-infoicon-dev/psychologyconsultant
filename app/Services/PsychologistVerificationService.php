@@ -62,6 +62,13 @@ class PsychologistVerificationService
     {
         $professional = $this->professionalFrom($profile);
         $this->assertStatus($professional, Professional::VERIFICATION_UNDER_REVIEW);
+        $professional->loadMissing('specializations');
+
+        if ($professional->specializations->isEmpty()) {
+            throw ValidationException::withMessages([
+                'specialization_ids' => __('backend.psychologists.specializations_required'),
+            ]);
+        }
 
         return DB::transaction(function () use ($professional) {
             $this->applyStatus($professional, Professional::VERIFICATION_VERIFIED);
@@ -150,17 +157,14 @@ class PsychologistVerificationService
 
     public function assertReadyToSubmit(Professional $professional): void
     {
-        $professional->loadMissing(['user', 'specializations', 'educations']);
+        $professional->loadMissing(['user', 'specializations', 'educations', 'documents']);
 
         $identity = trim(($professional->first_name ?? '').' '.($professional->last_name ?? ''));
         if ($identity === '') {
             $identity = trim((string) $professional->user?->name);
         }
 
-        $hasSpecializations = $professional->specializations->isNotEmpty()
-            || filled($professional->specialization);
-
-        if ($identity === '' || ! $hasSpecializations || $professional->educations->isEmpty()) {
+        if ($identity === '' || $professional->educations->isEmpty() || $professional->documents->isEmpty()) {
             throw ValidationException::withMessages([
                 'profile' => __('frontend.psych_profile.verification_incomplete'),
             ]);

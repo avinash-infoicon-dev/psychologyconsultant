@@ -36,6 +36,7 @@
             <th>{{ __('backend.cms.faqs.question') }}</th>
             <th>{{ __('backend.cms.faqs.answer') }}</th>
             <th>{{ __('backend.cms.sort_order') }}</th>
+            <th>{{ __('backend.cms.faqs.show_on_home') }}</th>
             <th>{{ __('backend.status') }}</th>
             <th>{{ __('backend.actions') }}</th>
           </tr>
@@ -46,6 +47,13 @@
               <td class="fw-semibold">{{ $item->question }}</td>
               <td>{{ \Illuminate\Support\Str::limit($item->answer, 90) }}</td>
               <td>{{ $item->sort_order }}</td>
+              <td>
+                @if ($item->show_on_home)
+                  <span class="badge text-bg-success">{{ __('backend.yes') }}</span>
+                @else
+                  <span class="badge text-bg-secondary">{{ __('backend.no') }}</span>
+                @endif
+              </td>
               <td>
                 @if ($item->is_active)
                   <span class="badge text-bg-success">{{ __('backend.active') }}</span>
@@ -67,7 +75,7 @@
               </td>
             </tr>
           @empty
-            <tr><td colspan="5" class="text-center py-4">{{ __('backend.no_records') }}</td></tr>
+            <tr><td colspan="6" class="text-center py-4">{{ __('backend.no_records') }}</td></tr>
           @endforelse
         </tbody>
       </table>

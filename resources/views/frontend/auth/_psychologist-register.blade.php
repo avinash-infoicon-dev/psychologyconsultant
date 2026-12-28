@@ -3,12 +3,16 @@
   $psychLine = fn (string $key) => $site->psychWizardCopy($key, __('oriel.psych_reg.'.$key));
   $f = fn (string $key) => __('frontend.psych_profile.fields.'.$key);
   $eduRows = old('education', [[]]);
-  $expRows = old('experience', [[]]);
   $socialRows = old('social', [[]]);
-  $galleryRows = old('gallery', [[]]);
-  $docRows = old('documents', [[]]);
-  $awardRows = old('awards', [[]]);
+  $socialPlatforms = \App\Support\SocialPlatforms::options();
   $isPsych = ($registerRole ?? old('role')) === 'psychologist';
+  $wizardSteps = [
+      ['step' => 'step_1', 'title' => 'panel_1_title', 'text' => 'panel_1_text'],
+      ['step' => 'step_6', 'title' => 'panel_6_title', 'text' => 'panel_6_text'],
+      ['step' => 'step_2', 'title' => 'panel_2_title', 'text' => 'panel_2_text'],
+      ['step' => 'step_4', 'title' => 'panel_4_title', 'text' => 'panel_4_text'],
+      ['step' => 'step_consent', 'title' => 'panel_consent_title', 'text' => 'panel_consent_text'],
+  ];
 @endphp
 <style>
   .form-group.spec-picker input[type="checkbox"] {
@@ -26,24 +30,26 @@
 </style>
 
 <form class="reg-body fe-role-fields @if($isPsych) active @endif" id="professionalRegister" data-fe-role-form="psychologist"
-      method="post" action="{{ route('frontend.auth.register') }}" enctype="multipart/form-data"
+      method="post" action="{{ route('frontend.auth.register') }}" enctype="multipart/form-data" novalidate
       data-email-check="{{ route('frontend.auth.register.email') }}"
-      data-login-url="{{ route('frontend.auth.login') }}">
+      data-login-url="{{ route('frontend.auth.login') }}"
+      data-error-keys='@json($errors->keys())'>
     @csrf
     <input type="hidden" name="role" value="psychologist">
     <input type="hidden" name="intent" id="psych_intent" value="{{ old('intent', 'draft') }}">
+    <div id="psychFormHint" class="oriel-rates__notice" hidden></div>
 
     <div class="steps" id="regSteps">
-        @foreach (range(1, 7) as $n)
-          <div class="step {{ $n === 1 ? 'active' : '' }}">
-            <div class="step-num">{{ $n }}</div><span>{{ $w('step_'.$n) }}</span>
+        @foreach ($wizardSteps as $i => $wizardStep)
+          <div class="step {{ $i === 0 ? 'active' : '' }}">
+            <div class="step-num">{{ $i + 1 }}</div><span>{{ $w($wizardStep['step']) }}</span>
           </div>
         @endforeach
     </div>
 
     <div class="oriel-psych__layout">
         <aside class="oriel-psych__aside is-first">
-            <p class="oriel-psych__stepno">{{ __('oriel.psych_reg.step', ['current' => 1, 'total' => 7]) }}</p>
+            <p class="oriel-psych__stepno">{{ __('oriel.psych_reg.step', ['current' => 1, 'total' => 5]) }}</p>
             <h2 id="psychStepTitle">{{ $w('panel_1_title') }}</h2>
             <p id="psychStepText">{{ $psychLine('intro') }}</p>
             <ul class="oriel-psych__perks">
@@ -119,35 +125,28 @@
                 </select>
             </div>
             <div class="form-group" data-icon="calendar"><label>{{ $f('date_of_birth') }} <i>*</i></label><input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}"></div>
-            <div class="form-group" data-icon="link"><label>{{ $f('website') }}</label><input type="url" name="website" value="{{ old('website') }}" placeholder="{{ $psychLine('ph_website') }}"></div>
+            <div class="form-group" data-icon="link"><label>{{ $f('website') }}</label><input type="text" inputmode="url" autocomplete="url" name="website" value="{{ old('website') }}" placeholder="{{ $psychLine('ph_website') }}"></div>
             <div class="form-group" data-icon="building"><label>{{ $f('organization') }}</label><input name="organization" value="{{ old('organization') }}" placeholder="{{ $psychLine('ph_org') }}"></div>
-            <div class="form-group" data-icon="id"><label>{{ __('frontend.auth.license_number') }}</label><input name="license_number" value="{{ old('license_number') }}" placeholder="{{ $psychLine('ph_license') }}"></div>
-            {{-- Legacy free-text specialty:
-            <div class="form-group"><label>{{ $f('specialization_text') }}</label><input name="specialization" value="{{ old('specialization') }}"></div>
-            --}}
-            <div class="form-group full spec-picker">
-                <label>{{ $f('specializations') }}</label>
-                @php
-                  $specializations = $specializations ?? collect();
-                  $selectedSpecIds = collect(old('specialization_ids', []))->map(fn ($id) => (int) $id)->all();
-                @endphp
-                @if ($specializations->isNotEmpty())
-                  <div class="fe-checkbox-grid" style="margin-top:8px;">
-                    @foreach ($specializations as $spec)
-                      <label class="fe-check" style="align-items:center;">
-                        <input type="checkbox" name="specialization_ids[]" value="{{ $spec->id }}"
-                          @checked(in_array((int) $spec->id, $selectedSpecIds, true))>
-                        <span>{{ $spec->name }}</span>
-                      </label>
-                    @endforeach
-                  </div>
-                @else
-                  <p class="fe-muted" style="margin:8px 0 0;">{{ __('frontend.auth.no_specializations') }}</p>
-                @endif
+            <div class="form-group" data-icon="id">
+                <label>{{ __('frontend.auth.license_number') }} <i>*</i></label>
+                <input name="license_number" id="psych_gln" value="{{ old('license_number') }}" placeholder="{{ $psychLine('ph_license') }}" inputmode="numeric" maxlength="13" pattern="[0-9]{13}" autocomplete="off">
+                <p id="psychGlnHint" class="fe-field-hint" hidden></p>
             </div>
-            <div class="form-group" data-icon="calendar"><label>{{ $f('experience_years') }}</label><input type="number" min="0" max="70" name="years_experience" value="{{ old('years_experience') }}" placeholder="{{ $psychLine('ph_years') }}"></div>
-            <div class="form-group" data-icon="fee"><label>{{ $f('consultation_fee') }}</label><input name="consultation_fee" value="{{ old('consultation_fee') }}" placeholder="{{ $psychLine('ph_fee') }}"></div>
-            <div class="form-group full"><label>{{ $f('languages') }} <i>*</i></label><input name="languages" value="{{ old('languages') }}" placeholder="{{ $psychLine('ph_languages') }}"></div>
+            <div class="form-group" data-icon="calendar">
+                <label>{{ $f('experience_years') }}</label>
+                <input type="number" min="0" max="70" name="years_experience" value="{{ old('years_experience') }}" placeholder="{{ $psychLine('ph_years') }}">
+                <p class="fe-field-hint" id="psychYearsHint" hidden></p>
+                <small>{{ __('frontend.auth.psych_wizard.years_hint') }}</small>
+            </div>
+            <div class="form-group full">
+                <label>{{ $f('languages') }} <i>*</i></label>
+                @include('frontend.partials.language-picker', [
+                    'inputId' => 'psych_languages',
+                    'inputName' => 'languages',
+                    'value' => old('languages'),
+                    'placeholder' => $psychLine('ph_languages'),
+                ])
+            </div>
             <div class="form-group full" data-icon="pin"><label>{{ $f('address') }} <i>*</i></label><input name="address" value="{{ old('address') }}" placeholder="{{ $psychLine('ph_address') }}"></div>
             <div class="form-group full oriel-address">
                 <div class="form-group"><label>{{ $f('city') }}</label><input name="city" value="{{ old('city') }}" placeholder="{{ $psychLine('ph_city') }}"></div>
@@ -167,6 +166,27 @@
     </div>
 
     <div class="reg-panel" data-reg-panel="1">
+        <div class="panel-title"><h3>{{ $w('panel_6_title') }}</h3><p>{{ $w('panel_6_text') }}</p></div>
+        <div class="form-group oriel-upload oriel-upload--docs">
+            <label>{{ $w('documents_upload') }} <i>*</i></label>
+            <label class="oriel-upload__box">
+                <input type="file" name="documents[]" id="psych_documents" accept="application/pdf,.pdf" class="file-input" multiple>
+                <span class="oriel-upload__mark" aria-hidden="true"></span>
+                <span class="oriel-upload__btn">{{ $psychLine('file_choose') }}</span>
+                <span class="oriel-upload__name" data-empty="{{ $psychLine('file_empty') }}">{{ $psychLine('file_empty') }}</span>
+                <small>{{ $psychLine('file_hint_docs') }}</small>
+            </label>
+            <p id="psychDocsHint" class="fe-field-hint" hidden></p>
+            @error('documents')
+              <p class="fe-field-hint">{{ $message }}</p>
+            @enderror
+            @error('documents.*')
+              <p class="fe-field-hint">{{ $message }}</p>
+            @enderror
+        </div>
+    </div>
+
+    <div class="reg-panel" data-reg-panel="2">
         <div class="panel-title"><h3>{{ $w('panel_2_title') }}</h3><p>{{ $w('panel_2_text') }}</p></div>
         <div id="educationList">
             @foreach ($eduRows as $i => $row)
@@ -185,26 +205,6 @@
         <button type="button" class="add-btn" data-add-repeat="education">{{ $w('add_education') }}</button>
     </div>
 
-    <div class="reg-panel" data-reg-panel="2">
-        <div class="panel-title"><h3>{{ $w('panel_3_title') }}</h3><p>{{ $w('panel_3_text') }}</p></div>
-        <div id="experienceList">
-            @foreach ($expRows as $i => $row)
-              <div class="repeat-card">
-                @if ($i > 0)<button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button>@endif
-                <div class="form-grid">
-                    <div class="form-group"><label>{{ $f('designation') }}</label><input name="experience[{{ $i }}][role]" value="{{ $row['role'] ?? '' }}"></div>
-                    <div class="form-group"><label>{{ $f('organization') }}</label><input name="experience[{{ $i }}][organization]" value="{{ $row['organization'] ?? '' }}"></div>
-                    <div class="form-group"><label>{{ $f('start_date') }}</label><input type="date" name="experience[{{ $i }}][start_date]" value="{{ $row['start_date'] ?? '' }}"></div>
-                    <div class="form-group"><label>{{ $f('end_date') }}</label><input type="date" name="experience[{{ $i }}][end_date]" value="{{ $row['end_date'] ?? '' }}"></div>
-                    <div class="form-group full"><label><input type="checkbox" name="experience[{{ $i }}][current]" value="1" @checked(!empty($row['current']))> {{ $f('currently_working') }}</label></div>
-                    <div class="form-group full"><label>{{ $f('description') }}</label><textarea name="experience[{{ $i }}][description]">{{ $row['description'] ?? '' }}</textarea></div>
-                </div>
-              </div>
-            @endforeach
-        </div>
-        <button type="button" class="add-btn" data-add-repeat="experience">{{ $w('add_experience') }}</button>
-    </div>
-
     <div class="reg-panel" data-reg-panel="3">
         <div class="panel-title"><h3>{{ $w('panel_4_title') }}</h3><p>{{ $w('panel_4_text') }}</p></div>
         <div id="socialList">
@@ -212,8 +212,15 @@
               <div class="repeat-card">
                 @if ($i > 0)<button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button>@endif
                 <div class="form-grid">
-                    <div class="form-group"><label>{{ $f('platform') }}</label><input name="social[{{ $i }}][platform]" value="{{ $row['platform'] ?? '' }}"></div>
-                    <div class="form-group"><label>{{ $f('url') }}</label><input type="url" name="social[{{ $i }}][url]" value="{{ $row['url'] ?? '' }}"></div>
+                    <div class="form-group"><label>{{ $f('platform') }}</label>
+                      <select name="social[{{ $i }}][platform]">
+                        <option value="">{{ $w('social_platform_placeholder') }}</option>
+                        @foreach ($socialPlatforms as $value => $label)
+                          <option value="{{ $value }}" @selected(($row['platform'] ?? '') === $value)>{{ $label }}</option>
+                        @endforeach
+                      </select>
+                    </div>
+                    <div class="form-group"><label>{{ $f('url') }}</label><input type="text" inputmode="url" name="social[{{ $i }}][url]" value="{{ $row['url'] ?? '' }}" placeholder="https://"></div>
                 </div>
               </div>
             @endforeach
@@ -222,76 +229,14 @@
     </div>
 
     <div class="reg-panel" data-reg-panel="4">
-        <div class="panel-title"><h3>{{ $w('panel_5_title') }}</h3><p>{{ $w('panel_5_text') }}</p></div>
-        <div id="galleryList">
-            @foreach ($galleryRows as $i => $row)
-              <div class="repeat-card">
-                @if ($i > 0)<button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button>@endif
-                <div class="form-grid">
-                    <div class="form-group"><label>{{ __('frontend.psych_profile.fields.name') }}</label>
-                      <input name="gallery[{{ $i }}][title]" value="{{ $row['title'] ?? '' }}">
-                    </div>
-                    <div class="form-group"><label>{{ $f('sort_order') }}</label><input type="number" name="gallery[{{ $i }}][sort_order]" value="{{ $row['sort_order'] ?? $i + 1 }}"></div>
-                    <div class="form-group"><label>{{ $f('image') }}</label><input type="file" name="gallery[{{ $i }}][image]" accept="image/*" class="file-input"></div>
-                    <div class="form-group full"><label>{{ $f('description') }}</label><textarea name="gallery[{{ $i }}][description]">{{ $row['description'] ?? '' }}</textarea></div>
-                </div>
-              </div>
-            @endforeach
-        </div>
-        <button type="button" class="add-btn" data-add-repeat="gallery">{{ $w('add_gallery') }}</button>
-    </div>
-
-    <div class="reg-panel" data-reg-panel="5">
-        <div class="panel-title"><h3>{{ $w('panel_6_title') }}</h3><p>{{ $w('panel_6_text') }}</p></div>
-        <div id="documentList">
-            @foreach ($docRows as $i => $row)
-              <div class="repeat-card">
-                @if ($i > 0)<button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button>@endif
-                <div class="form-grid">
-                    <div class="form-group"><label>{{ __('frontend.psych_profile.fields.name') }}</label>
-                      <input name="documents[{{ $i }}][title]" value="{{ $row['title'] ?? '' }}">
-                    </div>
-                    <div class="form-group">
-                        <label>{{ $f('document_type') }}</label>
-                        <select name="documents[{{ $i }}][type]">
-                            <option value="License" @selected(($row['type'] ?? '') === 'License')>{{ __('frontend.auth.doc_license') }}</option>
-                            <option value="Certificate" @selected(($row['type'] ?? '') === 'Certificate')>{{ __('frontend.auth.doc_certificate') }}</option>
-                            <option value="Qualification" @selected(($row['type'] ?? '') === 'Qualification')>{{ __('frontend.auth.doc_qualification') }}</option>
-                            <option value="Other" @selected(($row['type'] ?? '') === 'Other')>{{ __('frontend.auth.doc_other') }}</option>
-                        </select>
-                    </div>
-                    <div class="form-group full"><label>{{ $f('document') }}</label><input type="file" name="documents[{{ $i }}][file]" class="file-input"></div>
-                </div>
-              </div>
-            @endforeach
-        </div>
-        <button type="button" class="add-btn" data-add-repeat="document">{{ $w('add_document') }}</button>
-    </div>
-
-    <div class="reg-panel" data-reg-panel="6">
-        <div class="panel-title"><h3>{{ $w('panel_7_title') }}</h3><p>{{ $w('panel_7_text') }}</p></div>
-        <div id="awardList">
-            @foreach ($awardRows as $i => $row)
-              <div class="repeat-card">
-                @if ($i > 0)<button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button>@endif
-                <div class="form-grid">
-                    <div class="form-group"><label>{{ __('frontend.psych_profile.fields.name') }}</label><input name="awards[{{ $i }}][title]" value="{{ $row['title'] ?? '' }}"></div>
-                    <div class="form-group"><label>{{ $f('organization') }}</label><input name="awards[{{ $i }}][organization]" value="{{ $row['organization'] ?? '' }}"></div>
-                    <div class="form-group"><label>{{ $f('year') }}</label><input type="number" name="awards[{{ $i }}][year]" value="{{ $row['year'] ?? '' }}"></div>
-                    <div class="form-group full"><label>{{ $f('description') }}</label><textarea name="awards[{{ $i }}][description]">{{ $row['description'] ?? '' }}</textarea></div>
-                </div>
-              </div>
-            @endforeach
-        </div>
-        <button type="button" class="add-btn" data-add-repeat="award">{{ $w('add_award') }}</button>
-
-        <div style="margin-top:28px;">
+        <div class="panel-title"><h3>{{ $w('panel_consent_title') }}</h3><p>{{ $w('panel_consent_text') }}</p></div>
+        <div style="margin-top:8px;">
             <label class="fe-check">
-                <input type="checkbox" name="accept_terms" value="1" @checked(old('accept_terms'))>
+                <input type="checkbox" name="accept_terms" value="1" data-consent="terms" @checked(old('accept_terms'))>
                 <span>{{ __('frontend.auth.accept_terms') }}</span>
             </label>
             <label class="fe-check" style="margin-top:0.5rem;">
-                <input type="checkbox" name="accept_privacy_policy" value="1" @checked(old('accept_privacy_policy'))>
+                <input type="checkbox" name="accept_privacy_policy" value="1" data-consent="privacy" @checked(old('accept_privacy_policy'))>
                 <span>{{ __('frontend.auth.accept_privacy') }}</span>
             </label>
         </div>
@@ -312,18 +257,6 @@
 <template id="tpl-education">
   <div class="repeat-card"><button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button><div class="form-grid"><div class="form-group"><label>{{ $f('degree') }}</label><input name="education[__i__][degree]"></div><div class="form-group"><label>{{ $f('institution') }}</label><input name="education[__i__][institution]"></div><div class="form-group"><label>{{ $f('field_of_study') }}</label><input name="education[__i__][field_of_study]"></div><div class="form-group"><label>{{ $f('year') }}</label><input type="number" name="education[__i__][year]"></div><div class="form-group full"><label>{{ $f('description') }}</label><textarea name="education[__i__][description]"></textarea></div></div></div>
 </template>
-<template id="tpl-experience">
-  <div class="repeat-card"><button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button><div class="form-grid"><div class="form-group"><label>{{ $f('designation') }}</label><input name="experience[__i__][role]"></div><div class="form-group"><label>{{ $f('organization') }}</label><input name="experience[__i__][organization]"></div><div class="form-group"><label>{{ $f('start_date') }}</label><input type="date" name="experience[__i__][start_date]"></div><div class="form-group"><label>{{ $f('end_date') }}</label><input type="date" name="experience[__i__][end_date]"></div><div class="form-group full"><label><input type="checkbox" name="experience[__i__][current]" value="1"> {{ $f('currently_working') }}</label></div><div class="form-group full"><label>{{ $f('description') }}</label><textarea name="experience[__i__][description]"></textarea></div></div></div>
-</template>
 <template id="tpl-social">
-  <div class="repeat-card"><button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button><div class="form-grid"><div class="form-group"><label>{{ $f('platform') }}</label><input name="social[__i__][platform]"></div><div class="form-group"><label>{{ $f('url') }}</label><input type="url" name="social[__i__][url]"></div></div></div>
-</template>
-<template id="tpl-gallery">
-  <div class="repeat-card"><button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button><div class="form-grid"><div class="form-group"><label>{{ __('frontend.psych_profile.fields.name') }}</label><input name="gallery[__i__][title]"></div><div class="form-group"><label>{{ $f('sort_order') }}</label><input type="number" name="gallery[__i__][sort_order]"></div><div class="form-group"><label>{{ $f('image') }}</label><input type="file" name="gallery[__i__][image]" accept="image/*" class="file-input"></div><div class="form-group full"><label>{{ $f('description') }}</label><textarea name="gallery[__i__][description]"></textarea></div></div></div>
-</template>
-<template id="tpl-document">
-  <div class="repeat-card"><button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button><div class="form-grid"><div class="form-group"><label>{{ __('frontend.psych_profile.fields.name') }}</label><input name="documents[__i__][title]"></div><div class="form-group"><label>{{ $f('document_type') }}</label><select name="documents[__i__][type]"><option value="License">{{ __('frontend.auth.doc_license') }}</option><option value="Certificate">{{ __('frontend.auth.doc_certificate') }}</option><option value="Qualification">{{ __('frontend.auth.doc_qualification') }}</option><option value="Other">{{ __('frontend.auth.doc_other') }}</option></select></div><div class="form-group full"><label>{{ $f('document') }}</label><input type="file" name="documents[__i__][file]" class="file-input"></div></div></div>
-</template>
-<template id="tpl-award">
-  <div class="repeat-card"><button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button><div class="form-grid"><div class="form-group"><label>{{ __('frontend.psych_profile.fields.name') }}</label><input name="awards[__i__][title]"></div><div class="form-group"><label>{{ $f('organization') }}</label><input name="awards[__i__][organization]"></div><div class="form-group"><label>{{ $f('year') }}</label><input type="number" name="awards[__i__][year]"></div><div class="form-group full"><label>{{ $f('description') }}</label><textarea name="awards[__i__][description]"></textarea></div></div></div>
+  <div class="repeat-card"><button type="button" class="remove-item" onclick="this.parentElement.remove()">{{ $w('btn_remove') }}</button><div class="form-grid"><div class="form-group"><label>{{ $f('platform') }}</label><select name="social[__i__][platform]"><option value="">{{ $w('social_platform_placeholder') }}</option>@foreach ($socialPlatforms as $value => $label)<option value="{{ $value }}">{{ $label }}</option>@endforeach</select></div><div class="form-group"><label>{{ $f('url') }}</label><input type="text" inputmode="url" name="social[__i__][url]" placeholder="https://"></div></div></div>
 </template>

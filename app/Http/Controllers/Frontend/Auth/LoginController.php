@@ -90,11 +90,26 @@ class LoginController extends Controller
         $default = $this->dashboardRouteFor($user);
         $intended = $request->session()->pull('url.intended');
 
+        if ($user->isPatient() && $this->patientNeedsPlanChoice($user)) {
+            return redirect()->to($default);
+        }
+
         if (is_string($intended) && $this->intendedMatchesRole($intended, $user)) {
             return redirect()->to($intended);
         }
 
         return redirect()->to($default);
+    }
+
+    protected function patientNeedsPlanChoice($user): bool
+    {
+        $patient = $user->patient;
+
+        if (! $patient) {
+            return true;
+        }
+
+        return ! $patient->subscriptions()->exists() && $patient->creditBalance() <= 0;
     }
 
     protected function dashboardRouteFor($user): string
@@ -104,6 +119,10 @@ class LoginController extends Controller
         }
 
         if ($user->isPatient()) {
+            if ($this->patientNeedsPlanChoice($user)) {
+                return route('frontend.patient.subscription.index');
+            }
+
             return route('frontend.patient.dashboard');
         }
 

@@ -65,6 +65,8 @@ class DirectoryProfile
             'drive' => '',
             'verified' => $professional->is_verified ? __('oriel.directory.verified') : '',
             'photo_url' => $professional->profile_image_url,
+            'slug' => (string) $professional->slug,
+            'uuid' => (string) $professional->uuid,
         ];
     }
 }

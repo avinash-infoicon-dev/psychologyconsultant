@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Frontend\Patient;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\PsychologistDirectory\ListPsychologistsRequest;
+use App\Models\CmsPage;
 use App\Models\Professional;
 use App\Services\PsychologistDirectoryService;
+use App\Support\DirectoryPageCopy;
+use App\Support\DirectoryProfile;
 use Illuminate\View\View;
 use App\Models\PatientPsychologistRelationship;
 
@@ -13,20 +15,32 @@ class PsychologistDirectoryController extends Controller
 {
     public function __construct(protected PsychologistDirectoryService $directory) {}
 
-    public function index(ListPsychologistsRequest $request): View
+    public function index(): View
     {
-        // Legacy variable:
-        // $psychologists = $this->directory->paginate($request->validated());
-        $professionals = $this->directory->paginate($request->validated());
+        $professionals = Professional::query()
+            ->psychologists()
+            ->listedForPatients()
+            ->with(['user', 'specializations.translations', 'professionalType'])
+            ->orderByDesc('is_featured')
+            ->orderBy('first_name')
+            ->orderBy('last_name')
+            ->get();
 
-        // dd(compact('professionals'));
+        $page = CmsPage::query()
+            ->where('slug', 'services')
+            ->with('translations')
+            ->first();
 
-        return view('frontend.patient.psychologists.index', compact('professionals'));
+        return view('frontend.patient.psychologists.index', [
+            'cards' => $professionals->map(
+                fn (Professional $professional) => DirectoryProfile::fromProfessional($professional)
+            ),
+            'copy' => new DirectoryPageCopy($page),
+        ]);
     }
 
     public function show(Professional $professional): View
     {
-        // Legacy: $professional = $this->directory->findForDirectory($professional);
         $patient = request()->user()?->patient;
         $view = $this->directory->viewForPatient($professional, $patient);
         $professional = $view['professional'];
@@ -42,11 +56,18 @@ class PsychologistDirectoryController extends Controller
                 ->first();
         }
 
-        return view('frontend.patient.psychologists.show', compact(
-            'professional',
-            'relationship',
-            'careStatus',
-            'profileMode',
-        ));
+        $page = CmsPage::query()
+            ->where('slug', 'services')
+            ->with('translations')
+            ->first();
+
+        return view('frontend.patient.psychologists.show', [
+            'professional' => $professional,
+            'relationship' => $relationship,
+            'careStatus' => $careStatus,
+            'profileMode' => $profileMode,
+            'profile' => DirectoryProfile::fromProfessional($professional),
+            'copy' => new DirectoryPageCopy($page),
+        ]);
     }
 }

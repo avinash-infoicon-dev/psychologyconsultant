@@ -139,7 +139,7 @@
       @endphp
       <div class="row align-items-center justify-content-between">
         <div class="col-auto">
-          <p class="mb-0">&copy; {{ date('Y') }} <span class="fw-bold text-primary-600">{{ config('app.name') }}</span>. {{ __('frontend.brand') }}.</p>
+          <p class="mb-0">&copy; {{ date('Y') }} <span class="fw-bold text-primary-600">{{ __('frontend.brand') }}</span>. {{ __('oriel.footer.rights') }}</p>
         </div>
         <div class="col-auto">
           <div class="d-flex align-items-center gap-24 flex-wrap">

@@ -48,6 +48,7 @@ class FaqController extends Controller
         DB::transaction(function () use ($data) {
             $item = CmsFaq::query()->create([
                 'is_active' => $data['is_active'],
+                'show_on_home' => $data['show_on_home'],
                 'sort_order' => $data['sort_order'],
             ]);
             $item->syncTranslations($data['translations']);
@@ -74,6 +75,7 @@ class FaqController extends Controller
         DB::transaction(function () use ($faq, $data) {
             $faq->update([
                 'is_active' => $data['is_active'],
+                'show_on_home' => $data['show_on_home'],
                 'sort_order' => $data['sort_order'],
             ]);
             $faq->syncTranslations($data['translations']);
@@ -101,12 +103,14 @@ class FaqController extends Controller
 
         $data = $request->validate(array_merge([
             'is_active' => ['nullable', 'boolean'],
+            'show_on_home' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'translations' => ['required', 'array'],
         ], $localeRules));
 
         return [
             'is_active' => $request->boolean('is_active'),
+            'show_on_home' => $request->boolean('show_on_home'),
             'sort_order' => $data['sort_order'] ?? 0,
             'translations' => $data['translations'],
         ];

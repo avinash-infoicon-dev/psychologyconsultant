@@ -13,6 +13,7 @@ class CmsFaq extends Model
 
     protected $fillable = [
         'is_active',
+        'show_on_home',
         'sort_order',
     ];
 
@@ -20,6 +21,7 @@ class CmsFaq extends Model
     {
         return [
             'is_active' => 'boolean',
+            'show_on_home' => 'boolean',
             'sort_order' => 'integer',
         ];
     }
@@ -32,6 +34,11 @@ class CmsFaq extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    public function scopeShownOnHome(Builder $query): Builder
+    {
+        return $query->where('show_on_home', true);
     }
 
     public function getQuestionAttribute(): ?string

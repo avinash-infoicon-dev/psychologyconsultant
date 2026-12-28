@@ -2,12 +2,9 @@
 
 namespace App\Services;
 
-use App\Models\Award;
 use App\Models\Education;
-use App\Models\Experience;
 use App\Models\Professional;
 use App\Models\ProfessionalDocument;
-use App\Models\ProfessionalGallery;
 use App\Models\ProfessionalSocialLink;
 use App\Models\Specialization;
 use Illuminate\Http\UploadedFile;
@@ -18,13 +15,9 @@ class PsychologistRegistrationService
 
     public function attachRelated(Professional $professional, array $data): void
     {
-        $this->storeSpecializations($professional, $data['specialization_ids'] ?? []);
         $this->storeEducations($professional, $data['education'] ?? []);
-        $this->storeExperiences($professional, $data['experience'] ?? []);
         $this->storeSocial($professional, $data['social'] ?? []);
-        $this->storeGallery($professional, $data['gallery'] ?? []);
         $this->storeDocuments($professional, $data['documents'] ?? []);
-        $this->storeAwards($professional, $data['awards'] ?? []);
         $this->storeImages($professional, $data);
     }
 
@@ -53,7 +46,7 @@ class PsychologistRegistrationService
             'license_number' => $data['license_number'] ?? null,
             'specialization' => null,
             'experience_years' => (int) ($data['years_experience'] ?? 0),
-            'consultation_fee' => $data['consultation_fee'] ?? null,
+            'consultation_fee' => null,
             'bio' => $data['bio'] ?? null,
             'languages' => $languages ?: null,
             'credentials' => $credentials,
@@ -124,29 +117,6 @@ class PsychologistRegistrationService
         }
     }
 
-    protected function storeExperiences(Professional $professional, array $rows): void
-    {
-        foreach ($rows as $row) {
-            if (
-                ! is_array($row)
-                || ! filled($row['organization'] ?? null)
-                || ! filled($row['role'] ?? ($row['designation'] ?? null))
-            ) {
-                continue;
-            }
-            $current = ! empty($row['current']) || ! empty($row['currently_working']);
-            Experience::query()->create([
-                'professional_id' => $professional->id,
-                'designation' => $row['role'] ?? ($row['designation'] ?? null),
-                'organization' => $row['organization'] ?? null,
-                'start_date' => $row['start_date'] ?: null,
-                'end_date' => $current ? null : ($row['end_date'] ?: null),
-                'currently_working' => $current,
-                'description' => $row['description'] ?? null,
-            ]);
-        }
-    }
-
     protected function storeSocial(Professional $professional, array $rows): void
     {
         foreach ($rows as $row) {
@@ -162,63 +132,22 @@ class PsychologistRegistrationService
         }
     }
 
-    protected function storeGallery(Professional $professional, array $rows): void
-    {
-        foreach ($rows as $index => $row) {
-            if (! is_array($row)) {
-                continue;
-            }
-            $image = $row['image'] ?? null;
-            if (! $image instanceof UploadedFile && ! $this->filledAny($row, ['title', 'description'])) {
-                continue;
-            }
-            if (! $image instanceof UploadedFile) {
-                continue;
-            }
-            ProfessionalGallery::query()->create([
-                'professional_id' => $professional->id,
-                'title' => $row['title'] ?? null,
-                'description' => $row['description'] ?? null,
-                'sort_order' => (int) ($row['sort_order'] ?? $index + 1),
-                'status' => true,
-                'image' => $this->media->storePublicImage($image, $professional->id, 'gallery'),
-            ]);
-        }
-    }
-
     protected function storeDocuments(Professional $professional, array $rows): void
     {
         foreach ($rows as $row) {
-            if (! is_array($row)) {
-                continue;
-            }
-            $file = $row['file'] ?? ($row['document'] ?? null);
+            $file = $row instanceof UploadedFile
+                ? $row
+                : (is_array($row) ? ($row['file'] ?? ($row['document'] ?? null)) : null);
             if (! $file instanceof UploadedFile) {
                 continue;
             }
             ProfessionalDocument::query()->create([
                 'professional_id' => $professional->id,
-                'title' => $row['title'] ?: $file->getClientOriginalName(),
-                'document_type' => $row['type'] ?? ($row['document_type'] ?? null),
+                'title' => (is_array($row) ? ($row['title'] ?? null) : null) ?: $file->getClientOriginalName(),
+                'document_type' => is_array($row) ? ($row['type'] ?? ($row['document_type'] ?? null)) : null,
                 'document' => $this->media->storePrivateDocument($file, $professional->id),
                 'is_verified' => false,
                 'status' => true,
-            ]);
-        }
-    }
-
-    protected function storeAwards(Professional $professional, array $rows): void
-    {
-        foreach ($rows as $row) {
-            if (! is_array($row) || ! filled($row['title'] ?? null)) {
-                continue;
-            }
-            Award::query()->create([
-                'professional_id' => $professional->id,
-                'title' => $row['title'] ?? null,
-                'organization' => $row['organization'] ?? null,
-                'year' => $row['year'] ?: null,
-                'description' => $row['description'] ?? null,
             ]);
         }
     }
@@ -235,19 +164,5 @@ class PsychologistRegistrationService
             'other' => 'Other',
             default => null,
         };
-    }
-
-    protected function filledAny(array $row, array $keys): bool
-    {
-        foreach ($keys as $key) {
-            if (isset($row[$key]) && is_string($row[$key]) && trim($row[$key]) !== '') {
-                return true;
-            }
-            if (isset($row[$key]) && is_numeric($row[$key])) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

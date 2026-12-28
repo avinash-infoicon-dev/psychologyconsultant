@@ -80,7 +80,6 @@
               <tr><th>{{ __('backend.psychologists.gender') }}</th><td>{{ $professional->gender ?: '—' }}</td></tr>
               <tr><th>{{ __('backend.psychologists.date_of_birth') }}</th><td>{{ $professional->date_of_birth ? \Illuminate\Support\Carbon::parse($professional->date_of_birth)->format('Y-m-d') : '—' }}</td></tr>
               <tr><th>{{ __('backend.psychologists.experience_years') }}</th><td>{{ $professional->experience_years ?: '—' }}</td></tr>
-              <tr><th>{{ __('backend.psychologists.consultation_fee') }}</th><td>{{ $professional->consultation_fee !== null ? number_format((float) $professional->consultation_fee, 2) : '—' }}</td></tr>
               <tr><th>{{ __('backend.psychologists.rating') }}</th><td>{{ number_format((float) $professional->rating, 1) }} ({{ $professional->total_reviews }})</td></tr>
               <tr><th>{{ __('backend.psychologists.max_patients') }}</th><td>{{ $professional->max_active_patients ?: '—' }}</td></tr>
               <tr>

@@ -67,6 +67,11 @@ class RatesPageCopy
         return $this->onDemand()?->id;
     }
 
+    public function extraPlanId(): ?int
+    {
+        return $this->sellable()->first(fn (Plan $plan) => $plan->plan_type === Plan::TYPE_ADDON)?->id;
+    }
+
     public function onceCount(): string
     {
         $custom = $this->stored('once_count');

@@ -23,9 +23,8 @@ class ProfileService
         'gender',
         'address',
         'city',
+        'postal_code',
         'country',
-        'emergency_contact_name',
-        'emergency_contact_phone',
     ];
 
     public function patientProfile(User $user): Patient
@@ -58,7 +57,9 @@ class ProfileService
             $user->update(['avatar_path' => $newAvatarPath]);
         }
 
-        $patient->update(array_intersect_key($data, array_flip($this->patientFields)));
+        $patientData = array_intersect_key($data, array_flip($this->patientFields));
+        $patientData['country'] = 'CH';
+        $patient->update($patientData);
 
         $managedPrefix = 'storage/patients/'.$user->id.'/profile/';
         if (

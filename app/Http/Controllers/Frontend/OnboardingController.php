@@ -22,7 +22,7 @@ class OnboardingController extends Controller
     public function plans(): View|RedirectResponse
     {
         if (auth()->user()?->isPatient()) {
-            return redirect()->route('frontend.patient.subscription.plans');
+            return redirect()->route('frontend.patient.subscription.index');
         }
 
         $plans = Plan::query()
@@ -34,6 +34,7 @@ class OnboardingController extends Controller
 
         $faqs = CmsFaq::query()
             ->active()
+            ->shownOnHome()
             ->with('translations')
             ->orderBy('sort_order')
             ->get();
@@ -66,7 +67,7 @@ class OnboardingController extends Controller
         $user = auth()->user();
 
         if ($user?->isPatient()) {
-            return redirect()->route('frontend.patient.subscription.plans');
+            return redirect()->route('frontend.patient.subscription.index');
         }
 
         if ($user?->isPsychologist()) {
@@ -81,10 +82,7 @@ class OnboardingController extends Controller
                 ->with('onboarding_notice', __('frontend.onboarding.patient_account_required'));
         }
 
-        session()->put('url.intended', route('frontend.patient.subscription.checkout', [
-            'plan' => $plan,
-            'intent' => $plan->isPerExchange() ? 'addon' : 'subscribe',
-        ]));
+        session()->put('url.intended', route('frontend.patient.subscription.index'));
 
         return redirect()->route('frontend.auth.register');
 
@@ -114,6 +112,8 @@ class OnboardingController extends Controller
         $password = config('security.password');
         $allowedCountryCodes = CountryRestriction::allowedOptions()->keys()->all();
 
+        $request->merge(['country' => 'CH']);
+
         $data = $request->validate([
             'last_name' => ['required', 'string', 'max:255'],
             'first_name' => ['required', 'string', 'max:255'],
@@ -129,7 +129,8 @@ class OnboardingController extends Controller
                 ($password['require_symbol'] ?? false) ? 'regex:/[^A-Za-z0-9]/' : null,
             ]),
             'date_of_birth' => ['required', 'date', 'before:-18 years'],
-            'country' => ['required', 'string', 'size:2', Rule::in($allowedCountryCodes)],
+            'country' => ['required', 'string', 'in:CH'],
+            'resides_in_switzerland' => ['accepted'],
             'accept_terms' => ['accepted'],
             'accept_privacy_policy' => ['accepted'],
         ]);
@@ -145,10 +146,7 @@ class OnboardingController extends Controller
             return back()->withInput()->withErrors(['email' => $e->getMessage()]);
         }
 
-        $request->session()->put('url.intended', route('frontend.patient.subscription.checkout', [
-            'plan' => $plan,
-            'intent' => $plan->isPerExchange() ? 'addon' : 'subscribe',
-        ]));
+        $request->session()->put('url.intended', route('frontend.patient.subscription.index'));
 
         return redirect()
             ->route('frontend.auth.verify-email', ['email' => $user->email])

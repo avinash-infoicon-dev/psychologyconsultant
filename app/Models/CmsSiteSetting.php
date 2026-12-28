@@ -122,7 +122,7 @@ class CmsSiteSetting extends Model
     public function copyrightText(): string
     {
         $raw = $this->translate()?->copyright
-            ?: '© :year '.config('app.name').'. :brand.';
+            ?: '© :year :brand.';
 
         return strtr($raw, [
             ':year' => (string) date('Y'),

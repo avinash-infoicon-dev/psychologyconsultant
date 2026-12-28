@@ -33,7 +33,7 @@ class CmsSiteSettingSeeder extends Seeder
                 'help_email_label' => 'Need live support?',
                 'newsletter_title' => 'Keep in touch with us',
                 'newsletter_text' => 'Subscribe our newsletter to get the latest news and updates!',
-                'copyright' => '© :year PsychologyConsultation. :brand. Developed by Infoicon',
+                'copyright' => '© :year :brand. All rights reserved.',
             ],
             'fr_CH' => [
                 'brand' => 'MindCare',
@@ -46,7 +46,7 @@ class CmsSiteSettingSeeder extends Seeder
                 'help_email_label' => 'Besoin d’un support en direct ?',
                 'newsletter_title' => 'Restons en contact',
                 'newsletter_text' => 'Abonnez-vous à notre newsletter pour recevoir les dernières actualités !',
-                'copyright' => '© :year PsychologyConsultation. :brand. Développé par Infoicon',
+                'copyright' => '© :year :brand. Tous droits réservés.',
             ],
             /* Disabled locale (use FR/EN only) — kept for reference
             'de' => [
@@ -60,7 +60,7 @@ class CmsSiteSettingSeeder extends Seeder
                 'help_email_label' => 'Live-Support benötigt?',
                 'newsletter_title' => 'Bleiben Sie in Kontakt',
                 'newsletter_text' => 'Abonnieren Sie unseren Newsletter für aktuelle Nachrichten und Updates!',
-                'copyright' => '© :year PsychologyConsultation. :brand. Entwickelt von Infoicon',
+                'copyright' => '© :year :brand. Alle Rechte vorbehalten.',
             ],
             */
             /* Disabled locale (use FR/EN only) — kept for reference
@@ -75,7 +75,7 @@ class CmsSiteSettingSeeder extends Seeder
                 'help_email_label' => 'Serve supporto in tempo reale?',
                 'newsletter_title' => 'Restiamo in contatto',
                 'newsletter_text' => 'Iscriviti alla newsletter per ricevere le ultime novità e gli aggiornamenti!',
-                'copyright' => '© :year PsychologyConsultation. :brand. Sviluppato da Infoicon',
+                'copyright' => '© :year :brand. Tutti i diritti riservati.',
             ],
             */
         ]);

@@ -37,13 +37,47 @@ class RegisterRequest extends AuthApiRequest
             $gender = null;
         }
 
+        $licenseNumber = preg_replace('/\s+/', '', (string) $this->input('license_number'));
+
+        $social = collect($this->input('social', []))->map(function ($row) {
+            if (! is_array($row)) {
+                return $row;
+            }
+            $row['url'] = $this->normalizeUrl($row['url'] ?? null);
+
+            return $row;
+        })->all();
+
+        $documents = collect($this->file('documents', []))
+            ->filter(fn ($file) => $file instanceof \Illuminate\Http\UploadedFile && $file->isValid())
+            ->values()
+            ->all();
+        $this->files->set('documents', $documents);
+
         $this->merge([
             'role' => $role,
             'intent' => $role === 'psychologist' ? $intent : 'submit',
             'name' => $name !== '' ? $name : $this->input('name'),
             'locale' => $this->input('locale') ?: app()->getLocale(),
             'gender' => $gender,
+            'license_number' => $licenseNumber !== '' ? $licenseNumber : null,
+            'website' => $this->normalizeUrl($this->input('website')),
+            'social' => $social,
+            'country' => $role === 'patient' ? 'CH' : $this->input('country'),
         ]);
+    }
+
+    protected function normalizeUrl(mixed $value): ?string
+    {
+        $url = trim((string) $value);
+        if ($url === '') {
+            return null;
+        }
+        if (! preg_match('#^[a-z][a-z0-9+.-]*://#i', $url)) {
+            $url = 'https://'.ltrim($url, '/');
+        }
+
+        return $url;
     }
 
     public function rules(): array
@@ -56,7 +90,7 @@ class RegisterRequest extends AuthApiRequest
 
         $countryRules = ['nullable', 'string'];
         if ($isPatient) {
-            $countryRules = ['required', 'string', 'size:2', Rule::in($allowedCountryCodes)];
+            $countryRules = ['required', 'string', 'in:CH'];
         } elseif ($isPsychologist) {
             $countryRules = ['nullable', 'string', 'max:100'];
         }
@@ -81,14 +115,17 @@ class RegisterRequest extends AuthApiRequest
             'date_of_birth' => [$isPatient ? 'required' : 'nullable', 'date', 'before:-18 years'],
             'gender' => ['nullable', 'string', 'max:50'],
             'country' => $countryRules,
+            'resides_in_switzerland' => [$isPatient ? 'accepted' : 'sometimes'],
 
             // Legacy psychologist-only fields on the single-page form:
             // 'license_number' => ['required_if:role,psychologist', 'nullable', 'string', 'max:100'],
             // 'specialization' => [$isSubmit ? 'required' : 'nullable', 'string', 'max:255'],
-            'license_number' => [$isSubmit ? 'required' : 'nullable', 'string', 'max:100'],
+            'license_number' => [
+                $isSubmit ? 'required' : 'nullable',
+                'digits:13',
+                Rule::unique('professionals', 'license_number'),
+            ],
             'specialization' => ['nullable', 'string', 'max:255'],
-            'specialization_ids' => [$isSubmit ? 'required' : 'nullable', 'array', $isSubmit ? 'min:1' : 'nullable'],
-            'specialization_ids.*' => ['integer', 'exists:specializations,id'],
             'years_experience' => ['nullable', 'integer', 'min:0', 'max:70'],
 
             'first_name' => [$isPsychologist ? 'required' : 'nullable', 'string', 'max:255'],
@@ -96,8 +133,7 @@ class RegisterRequest extends AuthApiRequest
             'title' => [$isPsychologist ? 'required' : 'nullable', 'string', 'max:100'],
             'website' => ['nullable', 'string', 'max:255'],
             'organization' => ['nullable', 'string', 'max:255'],
-            'consultation_fee' => ['nullable', 'numeric', 'min:0'],
-            'languages' => ['nullable', 'string', 'max:255'],
+            'languages' => [$isSubmit ? 'required' : 'nullable', 'string', 'max:255'],
             'address' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:100'],
             'state' => ['nullable', 'string', 'max:100'],
@@ -114,34 +150,12 @@ class RegisterRequest extends AuthApiRequest
             'education.*.year' => ['nullable', 'integer', 'min:1900', 'max:2100'],
             'education.*.description' => ['nullable', 'string', 'max:2000'],
 
-            'experience' => ['nullable', 'array'],
-            'experience.*.role' => ['nullable', 'string', 'max:255'],
-            'experience.*.organization' => ['nullable', 'string', 'max:255'],
-            'experience.*.start_date' => ['nullable', 'date'],
-            'experience.*.end_date' => ['nullable', 'date'],
-            'experience.*.current' => ['nullable', 'boolean'],
-            'experience.*.description' => ['nullable', 'string', 'max:2000'],
-
             'social' => ['nullable', 'array'],
-            'social.*.platform' => ['nullable', 'string', 'max:100'],
+            'social.*.platform' => ['nullable', 'string', 'max:100', Rule::in(\App\Support\SocialPlatforms::values())],
             'social.*.url' => ['nullable', 'string', 'max:255'],
 
-            'gallery' => ['nullable', 'array'],
-            'gallery.*.title' => ['nullable', 'string', 'max:255'],
-            'gallery.*.sort_order' => ['nullable', 'integer', 'min:0'],
-            'gallery.*.description' => ['nullable', 'string', 'max:1000'],
-            'gallery.*.image' => ['nullable', 'image', 'max:6144'],
-
-            'documents' => ['nullable', 'array'],
-            'documents.*.title' => ['nullable', 'string', 'max:255'],
-            'documents.*.type' => ['nullable', 'string', 'max:100'],
-            'documents.*.file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,doc,docx', 'max:10240'],
-
-            'awards' => ['nullable', 'array'],
-            'awards.*.title' => ['nullable', 'string', 'max:255'],
-            'awards.*.organization' => ['nullable', 'string', 'max:255'],
-            'awards.*.year' => ['nullable', 'integer', 'min:1900', 'max:2100'],
-            'awards.*.description' => ['nullable', 'string', 'max:2000'],
+            'documents' => [$isSubmit ? 'required' : 'nullable', 'array', ...($isSubmit ? ['min:1'] : [])],
+            'documents.*' => ['file', 'mimes:pdf', 'max:10240'],
 
             'accept_terms' => [($isPatient || $isSubmit) ? 'accepted' : 'sometimes'],
             'accept_privacy_policy' => [($isPatient || $isSubmit) ? 'accepted' : 'sometimes'],
@@ -171,10 +185,16 @@ class RegisterRequest extends AuthApiRequest
                     && filled($row['institution'] ?? null);
             });
 
-            $hasSpecializations = collect($this->input('specialization_ids', []))->filter()->isNotEmpty();
-
-            if (! $hasEducation || ! $hasSpecializations) {
+            if (! $hasEducation) {
                 $validator->errors()->add('education', __('frontend.psych_profile.verification_incomplete'));
+            }
+
+            $hasDocument = collect($this->file('documents', []))->contains(function ($file) {
+                return $file instanceof \Illuminate\Http\UploadedFile && $file->isValid();
+            });
+
+            if (! $hasDocument) {
+                $validator->errors()->add('documents', __('frontend.auth.psych_wizard.documents_required'));
             }
         });
     }

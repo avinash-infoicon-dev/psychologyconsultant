@@ -18,7 +18,7 @@ class EmailVerificationController extends Controller
     public function show(Request $request): View
     {
         return view('frontend.auth.verify-email', [
-            'email' => $request->string('email'),
+            'email' => (string) $request->string('email'),
         ]);
     }
 

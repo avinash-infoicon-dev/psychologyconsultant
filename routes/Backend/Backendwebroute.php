@@ -99,6 +99,8 @@ Route::prefix($adminPrefix)->group(function () {
             Route::post('/psychologists/{psychologist}/start-review', [PsychologistController::class, 'startReview'])->name('admin.psychologists.start-review');
             Route::post('/psychologists/{psychologist}/verify', [PsychologistController::class, 'verify'])->name('admin.psychologists.verify');
             Route::post('/psychologists/{psychologist}/reject', [PsychologistController::class, 'reject'])->name('admin.psychologists.reject');
+            Route::post('/psychologists/{psychologist}/specializations', [PsychologistController::class, 'updateSpecializations'])->name('admin.psychologists.specializations.update');
+            Route::post('/psychologists/{psychologist}/specializations/create', [PsychologistController::class, 'storeSpecialization'])->name('admin.psychologists.specializations.store');
         });
         Route::middleware('permission:psychologists.suspend')->group(function () {
             Route::post('/psychologists/{psychologist}/suspend', [PsychologistController::class, 'suspend'])->name('admin.psychologists.suspend');

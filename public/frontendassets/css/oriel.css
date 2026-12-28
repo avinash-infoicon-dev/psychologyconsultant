@@ -1054,6 +1054,30 @@ body.oriel-site .oriel-header__burger i {
   margin-bottom: 0;
 }
 
+.oriel-rates--account .oriel-wrap {
+  width: 100%;
+}
+
+.oriel-rates--account .oriel-section {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.oriel-extra__buy {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+
+.oriel-psychs--account,
+.oriel-profile--account {
+  width: 100%;
+}
+
+.oriel-psychs--account .oriel-psychs__filters {
+  margin-top: 0;
+}
+
 .oriel-faq__panel {
   padding: 28px;
   background: #fbfaf6;
@@ -2743,6 +2767,10 @@ body.oriel-site .tp-offcanvas-area {
   border: 1px solid var(--oriel-line);
 }
 
+.oriel-upload--docs .oriel-upload__mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2.5h5.2L12 5.3V13.5H4z' fill='none' stroke='%231b6b56' stroke-width='1.3'/%3E%3Cpath d='M9.2 2.5V5.3H12' fill='none' stroke='%231b6b56' stroke-width='1.3'/%3E%3Cpath d='M6 8.2h4M6 10.4h4' fill='none' stroke='%231b6b56' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
 .oriel-upload--cover .oriel-upload__mark {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='3.2' width='12' height='9.6' rx='1.4' fill='none' stroke='%231b6b56' stroke-width='1.3'/%3E%3Ccircle cx='5.6' cy='6.4' r='1.1' fill='%231b6b56'/%3E%3Cpath d='M3.2 11.4 6.2 8.4l2 1.8 1.4-1.2 3.2 2.4' fill='none' stroke='%231b6b56' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -3742,4 +3770,322 @@ body.oriel-site .tp-offcanvas-area {
 .oriel-guide__steps > .oriel-guide__step h3,
 .oriel-guide__steps > .oriel-guide__step p {
   text-align: left;
+}
+
+body.oriel-consent-open {
+  overflow: hidden;
+}
+
+.oriel-consent[hidden] {
+  display: none;
+}
+
+.oriel-consent {
+  position: fixed;
+  inset: 0;
+  z-index: 10100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.oriel-consent__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 56, 47, 0.45);
+}
+
+.oriel-consent__dialog {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: min(82vh, 760px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(22, 56, 47, 0.18);
+  overflow: hidden;
+}
+
+.oriel-consent__head,
+.oriel-consent__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+}
+
+.oriel-consent__head {
+  border-bottom: 1px solid var(--oriel-line);
+}
+
+.oriel-consent__head h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.oriel-consent__close {
+  border: 0;
+  background: transparent;
+  color: var(--oriel-ink);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.oriel-consent__body {
+  overflow: auto;
+  padding: 18px 22px;
+}
+
+.oriel-consent__foot {
+  border-top: 1px solid var(--oriel-line);
+  justify-content: flex-end;
+}
+
+.oriel-lang-picker {
+  display: grid;
+  gap: 8px;
+}
+
+.oriel-lang-picker select,
+.oriel-lang-picker input {
+  width: 100%;
+}
+
+.fe-form-group .oriel-lang-picker select {
+  min-height: 42px;
+}
+
+.oriel-verify__section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 92px);
+  padding: 48px 20px 72px;
+  overflow: hidden;
+  background: var(--oriel-cream);
+}
+
+.oriel-verify__section:before,
+.oriel-verify__section:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: #e4efe6;
+}
+
+.oriel-verify__section:before {
+  top: -80px;
+  left: -120px;
+  width: 420px;
+  height: 280px;
+  border-radius: 0 0 70% 40%;
+  opacity: 0.85;
+}
+
+.oriel-verify__section:after {
+  right: -140px;
+  bottom: -90px;
+  width: 480px;
+  height: 260px;
+  border-radius: 60% 0 0 40%;
+  opacity: 0.8;
+}
+
+.oriel-verify__card {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100%);
+  padding: 36px 36px 28px;
+  border: 1px solid rgba(22, 56, 47, 0.06);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(22, 56, 47, 0.08);
+  text-align: center;
+}
+
+.oriel-verify__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+}
+
+.oriel-verify__icon svg {
+  width: 72px;
+  height: 72px;
+}
+
+.oriel-verify__card h1 {
+  margin: 0 0 10px;
+  color: var(--oriel-green-deep);
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.2;
+}
+
+.oriel-verify__lead {
+  margin: 0;
+  color: var(--oriel-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.oriel-verify__email {
+  margin: 8px 0 0;
+  color: var(--oriel-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.oriel-verify__change {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--oriel-green);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.oriel-verify__notice {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.oriel-verify__notice--success {
+  background: #e7f3ea;
+  color: var(--oriel-green-deep);
+}
+
+.oriel-verify__notice--error {
+  background: #fdecec;
+  color: #9b2c2c;
+}
+
+.oriel-verify__email-edit,
+.oriel-verify__code {
+  margin: 22px 0 0;
+  text-align: left;
+}
+
+.oriel-verify__email-edit label,
+.oriel-verify__code label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--oriel-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.oriel-verify__email-edit input[type="email"] {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 10px 14px;
+  line-height: 1.4;
+  border: 1px solid var(--oriel-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--oriel-ink);
+  font: inherit;
+}
+
+.oriel-verify__email-edit input[type="email"]:focus {
+  outline: none;
+  border-color: var(--oriel-green);
+}
+
+.oriel-otp {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oriel-verify input.oriel-otp__box[type="text"] {
+  width: 100%;
+  height: 52px;
+  padding: 0;
+  line-height: 52px;
+  border: 1.5px solid var(--oriel-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--oriel-ink);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.oriel-verify input.oriel-otp__box[type="text"]:focus {
+  outline: none;
+  border-color: var(--oriel-green);
+  box-shadow: 0 0 0 3px rgba(27, 107, 86, 0.12);
+}
+
+.oriel-verify__submit {
+  min-height: 48px;
+  margin-top: 22px;
+  border-radius: 12px;
+}
+
+.oriel-verify__resend {
+  margin: 16px 0 0;
+  color: var(--oriel-muted);
+  font-size: 14px;
+}
+
+.oriel-verify__resend button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--oriel-green);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.oriel-verify__divider {
+  height: 1px;
+  margin: 18px 0 14px;
+  background: var(--oriel-line);
+}
+
+.oriel-verify__back {
+  color: var(--oriel-muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.oriel-verify__back:hover {
+  color: var(--oriel-green);
+}
+
+@media (max-width: 560px) {
+  .oriel-verify__card {
+    padding: 28px 18px 22px;
+  }
+
+  .oriel-otp {
+    gap: 6px;
+  }
+
+  .oriel-verify input.oriel-otp__box[type="text"] {
+    height: 46px;
+    line-height: 46px;
+    font-size: 18px;
+  }
 }

@@ -28,7 +28,7 @@
     <section class="oriel-section oriel-section--tight">
         <div class="oriel-wrap">
             @if ($errors->any())
-              <div class="oriel-rates__notice">
+              <div class="oriel-rates__notice" id="psychServerErrors">
                 <ul>
                   @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -41,12 +41,6 @@
     </section>
 </main>
 @else
-@php
-    $selectedCountry = old(
-        'country',
-        $allowedCountries->has('CH') ? 'CH' : $allowedCountries->keys()->first()
-    );
-@endphp
 <main class="oriel-home oriel-login oriel-register">
     <section class="oriel-section">
         <div class="oriel-wrap oriel-login__grid">
@@ -110,23 +104,19 @@
                             <input type="password" name="password_confirmation" id="password_confirmation" required>
                             <button type="button" class="oriel-eye" aria-label="{{ __('oriel.psych_reg.show_password') }}"></button>
                         </div>
-                        <div class="form-group oriel-register__country">
-                            <label for="country">{{ __('frontend.auth.country') }}</label>
-                            <select name="country" id="country" required>
-                                <option value="" disabled @selected(! $selectedCountry)>{{ __('frontend.auth.country_placeholder') }}</option>
-                                @foreach ($allowedCountries as $code => $name)
-                                    <option value="{{ $code }}" @selected($selectedCountry === $code)>{{ $name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                        <input type="hidden" name="country" value="CH">
+                        <label class="oriel-login__check">
+                            <input type="checkbox" name="resides_in_switzerland" value="1" @checked(old('resides_in_switzerland')) required>
+                            {{ __('frontend.auth.resides_in_switzerland') }}
+                        </label>
                     </div>
                     <div class="oriel-register__checks">
                         <label class="oriel-login__check">
-                            <input type="checkbox" name="accept_terms" value="1" @checked(old('accept_terms')) required>
+                            <input type="checkbox" name="accept_terms" value="1" data-consent="terms" @checked(old('accept_terms')) required>
                             {{ __('frontend.auth.accept_terms') }}
                         </label>
                         <label class="oriel-login__check">
-                            <input type="checkbox" name="accept_privacy_policy" value="1" @checked(old('accept_privacy_policy')) required>
+                            <input type="checkbox" name="accept_privacy_policy" value="1" data-consent="privacy" @checked(old('accept_privacy_policy')) required>
                             {{ __('frontend.auth.accept_privacy') }}
                         </label>
                     </div>
@@ -144,11 +134,67 @@
     </section>
 </main>
 @endif
+@include('frontend.auth._consent-modal')
 @endsection
 
 @push('scripts')
+<script src="{{ asset('frontendassets/js/language-picker.js') }}"></script>
 <script>
 (function () {
+  const modal = document.getElementById('orielConsentModal');
+  const title = document.getElementById('orielConsentTitle');
+  const body = document.getElementById('orielConsentBody');
+  const accept = document.getElementById('orielConsentAccept');
+  const sources = {
+    terms: document.getElementById('orielConsentTerms'),
+    privacy: document.getElementById('orielConsentPrivacy')
+  };
+  let pendingBox = null;
+
+  function closeConsent() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('oriel-consent-open');
+    pendingBox = null;
+  }
+
+  function openConsent(box) {
+    const source = sources[box.getAttribute('data-consent')];
+    if (!modal || !source || !title || !body) return;
+    pendingBox = box;
+    const heading = source.content.querySelector('h3');
+    title.textContent = heading ? heading.textContent : '';
+    body.innerHTML = source.innerHTML;
+    const innerTitle = body.querySelector('h3');
+    if (innerTitle) innerTitle.remove();
+    modal.hidden = false;
+    document.body.classList.add('oriel-consent-open');
+    accept?.focus();
+  }
+
+  document.querySelectorAll('input[data-consent]').forEach((box) => {
+    box.addEventListener('click', function (event) {
+      if (box.checked) {
+        event.preventDefault();
+        box.checked = false;
+        openConsent(box);
+      }
+    });
+  });
+
+  modal?.querySelectorAll('[data-consent-close]').forEach((el) => {
+    el.addEventListener('click', closeConsent);
+  });
+
+  accept?.addEventListener('click', function () {
+    if (pendingBox) pendingBox.checked = true;
+    closeConsent();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && modal && !modal.hidden) closeConsent();
+  });
+
   document.querySelectorAll('.oriel-register .oriel-eye').forEach((button) => {
     button.addEventListener('click', function () {
       const input = button.parentElement.querySelector('input');
@@ -243,11 +289,165 @@
     }
   }
 
+  const glnInput = form.querySelector('#psych_gln');
+  const glnHint = document.getElementById('psychGlnHint');
+  const glnMessage = @json(__('auth_api.validation.messages')['license_number.digits']);
+  const glnRequired = @json(__('auth_api.validation.messages')['license_number.required']);
+
+  function setGlnHint(text) {
+    if (!glnHint) return;
+    glnHint.textContent = text || '';
+    glnHint.hidden = !text;
+  }
+
+  function glnIsValid(requireValue) {
+    if (!glnInput) return true;
+    const value = (glnInput.value || '').replace(/\s+/g, '');
+    glnInput.value = value;
+    if (!value) {
+      if (!requireValue) {
+        setGlnHint('');
+        return true;
+      }
+      setGlnHint(glnRequired);
+      glnInput.focus();
+      return false;
+    }
+    if (!/^\d{13}$/.test(value)) {
+      setGlnHint(glnMessage);
+      glnInput.focus();
+      return false;
+    }
+    setGlnHint('');
+    return true;
+  }
+
+  const docsInput = form.querySelector('#psych_documents');
+  const docsHint = document.getElementById('psychDocsHint');
+  const docsRequired = @json(__('frontend.auth.psych_wizard.documents_required'));
+  const docsPdfOnly = @json(__('frontend.auth.psych_wizard.documents_pdf_only'));
+
+  function setDocsHint(text) {
+    if (!docsHint) return;
+    docsHint.textContent = text || '';
+    docsHint.hidden = !text;
+  }
+
+  function documentsAreValid(requireValue) {
+    if (!docsInput) return true;
+    const files = docsInput.files ? Array.from(docsInput.files) : [];
+    if (!files.length) {
+      if (!requireValue) {
+        setDocsHint('');
+        return true;
+      }
+      setDocsHint(docsRequired);
+      docsInput.focus();
+      return false;
+    }
+    const invalid = files.some((file) => {
+      const name = (file.name || '').toLowerCase();
+      return file.type !== 'application/pdf' && !name.endsWith('.pdf');
+    });
+    if (invalid) {
+      setDocsHint(docsPdfOnly);
+      docsInput.focus();
+      return false;
+    }
+    setDocsHint('');
+    return true;
+  }
+
+  const formHint = document.getElementById('psychFormHint');
+  const languagesInput = form.querySelector('[name="languages"]');
+  const termsBox = form.querySelector('[name="accept_terms"]');
+  const privacyBox = form.querySelector('[name="accept_privacy_policy"]');
+  const languagesRequired = @json(__('frontend.auth.psych_wizard.languages_required'));
+  const educationRequired = @json(__('frontend.auth.psych_wizard.education_required'));
+  const consentRequired = @json(__('frontend.auth.psych_wizard.consent_required'));
+  const yearsInvalid = @json(__('frontend.auth.psych_wizard.years_invalid'));
+  const yearsInput = form.querySelector('[name="years_experience"]');
+  const yearsHint = document.getElementById('psychYearsHint');
+
+  function setFormHint(text) {
+    if (!formHint) return;
+    formHint.textContent = text || '';
+    formHint.hidden = !text;
+    if (text) formHint.scrollIntoView({ block: 'center' });
+  }
+
+  function revealField(field, message) {
+    if (!field) return;
+    const panel = field.closest('.reg-panel');
+    if (panel) {
+      const index = Array.prototype.indexOf.call(panels, panel);
+      if (index >= 0) show(index);
+    }
+    setFormHint(message || field.validationMessage || '');
+    try { field.focus(); } catch (e) {}
+  }
+
+  function firstInvalidField() {
+    return Array.from(form.elements).find((el) => el.willValidate && !el.disabled && !el.checkValidity());
+  }
+
+  function fieldErrorMessage(field) {
+    if (field?.name === 'years_experience') return yearsInvalid;
+    return field?.validationMessage || '';
+  }
+
+  function yearsAreValid() {
+    if (!yearsInput) return true;
+    if (yearsHint) {
+      yearsHint.hidden = true;
+      yearsHint.textContent = '';
+    }
+    if (yearsInput.checkValidity()) return true;
+    if (yearsHint) {
+      yearsHint.textContent = yearsInvalid;
+      yearsHint.hidden = false;
+    }
+    revealField(yearsInput, yearsInvalid);
+    return false;
+  }
+
+  function languagesAreValid(requireValue) {
+    if (!languagesInput) return true;
+    if ((languagesInput.value || '').trim()) return true;
+    if (!requireValue) return true;
+    revealField(languagesInput, languagesRequired);
+    return false;
+  }
+
+  function educationIsValid(requireValue) {
+    if (!requireValue) return true;
+    const rows = Array.from(document.querySelectorAll('#educationList .repeat-card'));
+    const complete = rows.find((card) => {
+      const degree = (card.querySelector('[name*="[degree]"]')?.value || '').trim();
+      const institution = (card.querySelector('[name*="[institution]"]')?.value || '').trim();
+      return degree && institution;
+    });
+    if (complete) return true;
+    const field = form.querySelector('[name="education[0][degree]"]') || rows[0];
+    revealField(field, educationRequired);
+    return false;
+  }
+
+  function consentIsValid(requireValue) {
+    if (!requireValue) return true;
+    if (termsBox?.checked && privacyBox?.checked) return true;
+    revealField(termsBox?.checked ? privacyBox : termsBox, consentRequired);
+    return false;
+  }
+
   next.addEventListener('click', async function () {
     if (current === 0) {
       const ok = await emailIsAvailable();
       if (!ok) return;
+      if (!glnIsValid(true)) return;
+      if (!yearsAreValid()) return;
     }
+    if (current === 1 && !documentsAreValid(true)) return;
     if (current < panels.length - 1) show(current + 1);
   });
   if (emailInput) {
@@ -262,17 +462,55 @@
   });
   draft.addEventListener('click', function () { intent.value = 'draft'; });
   submit.addEventListener('click', function () { intent.value = 'submit'; });
-  form.addEventListener('submit', function () {
+  form.addEventListener('invalid', function (event) {
+    const field = event.target;
+    const panel = field && field.closest ? field.closest('.reg-panel') : null;
+    if (!panel) return;
+    const index = Array.prototype.indexOf.call(panels, panel);
+    if (index >= 0 && index !== current) show(index);
+  }, true);
+  form.addEventListener('submit', function (event) {
+    const requireSubmit = intent.value === 'submit';
+    setFormHint('');
+    const invalidField = firstInvalidField();
+    if (invalidField) {
+      event.preventDefault();
+      revealField(invalidField, fieldErrorMessage(invalidField));
+      return;
+    }
+    if (!yearsAreValid()) {
+      event.preventDefault();
+      return;
+    }
+    if (!glnIsValid(requireSubmit)) {
+      event.preventDefault();
+      show(0);
+      return;
+    }
+    if (requireSubmit && !languagesAreValid(true)) {
+      event.preventDefault();
+      return;
+    }
+    if (requireSubmit && !documentsAreValid(true)) {
+      event.preventDefault();
+      show(1);
+      setFormHint(docsRequired);
+      return;
+    }
+    if (requireSubmit && !educationIsValid(true)) {
+      event.preventDefault();
+      return;
+    }
+    if (requireSubmit && !consentIsValid(true)) {
+      event.preventDefault();
+      return;
+    }
     form.querySelectorAll('input, select, textarea, button').forEach((el) => { el.disabled = false; });
   });
 
   const lists = {
     education: { list: 'educationList', tpl: 'tpl-education' },
-    experience: { list: 'experienceList', tpl: 'tpl-experience' },
-    social: { list: 'socialList', tpl: 'tpl-social' },
-    gallery: { list: 'galleryList', tpl: 'tpl-gallery' },
-    document: { list: 'documentList', tpl: 'tpl-document' },
-    award: { list: 'awardList', tpl: 'tpl-award' }
+    social: { list: 'socialList', tpl: 'tpl-social' }
   };
   form.querySelectorAll('[data-add-repeat]').forEach((btn) => {
     btn.addEventListener('click', function () {
@@ -299,7 +537,9 @@
   form.querySelectorAll('.oriel-upload__box input').forEach((input) => {
     input.addEventListener('change', function () {
       const name = input.parentElement.querySelector('.oriel-upload__name');
-      if (name) name.textContent = input.files && input.files[0] ? input.files[0].name : name.dataset.empty || name.textContent;
+      if (!name) return;
+      const files = input.files ? Array.from(input.files) : [];
+      name.textContent = files.length ? files.map((file) => file.name).join(', ') : (name.dataset.empty || name.textContent);
     });
   });
   const bio = document.getElementById('psych_bio');
@@ -310,7 +550,18 @@
     paint();
   }
 
-  show(0);
+  const errorKeys = (() => {
+    try { return JSON.parse(form.dataset.errorKeys || '[]'); } catch (e) { return []; }
+  })();
+  const errorStep = errorKeys.some((key) => String(key).startsWith('documents')) ? 1
+    : errorKeys.some((key) => String(key).startsWith('education')) ? 2
+    : errorKeys.some((key) => String(key).startsWith('social')) ? 3
+    : errorKeys.some((key) => key === 'accept_terms' || key === 'accept_privacy_policy') ? 4
+    : 0;
+  show(errorKeys.length ? errorStep : 0);
+  if (errorKeys.length) {
+    document.getElementById('psychServerErrors')?.scrollIntoView({ block: 'center' });
+  }
   if (form.classList.contains('active') === false) {
     form.querySelectorAll('input, select, textarea, button').forEach((el) => { el.disabled = true; });
   }

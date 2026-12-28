@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Frontend\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
+use App\Models\CmsPage;
 use App\Models\CountryRestriction;
 use App\Models\Professional;
-use App\Models\Specialization;
 use App\Models\User;
 use App\Services\AuthService;
 use Illuminate\Auth\AuthenticationException;
@@ -21,13 +21,17 @@ class RegisterController extends Controller
 
     public function create(): View
     {
+        $legalPages = CmsPage::query()
+            ->published()
+            ->whereIn('slug', ['terms-and-conditions', 'privacy-policy'])
+            ->with('translations')
+            ->get()
+            ->keyBy('slug');
+
         return view('frontend.auth.register', [
             'allowedCountries' => CountryRestriction::allowedOptions(),
-            'specializations' => Specialization::query()
-                ->with('translations')
-                ->selectable()
-                ->orderBy('name')
-                ->get(),
+            'termsPage' => $legalPages->get('terms-and-conditions'),
+            'privacyPage' => $legalPages->get('privacy-policy'),
         ]);
     }
 

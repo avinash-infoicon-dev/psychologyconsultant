@@ -1,10 +1,5 @@
 @php
-  $languagesValue = old('languages', is_array($professional->languages)
-    ? implode(', ', $professional->languages)
-    : (string) ($professional->languages ?? ''));
-  $selectedSpecs = collect(old('specialization_ids', $professional->specializations->pluck('id')->all()))
-    ->map(fn ($id) => (int) $id)
-    ->all();
+  $languagesValue = old('languages', \App\Support\SpokenLanguages::displayList($professional->languages));
 @endphp
 
 <form action="{{ route('frontend.psychologist.profile.update') }}" method="post" enctype="multipart/form-data">
@@ -84,12 +79,9 @@
     <div class="fe-form-group">
       <label for="license_number">{{ __('frontend.psych_profile.fields.license_number') }}</label>
       <input type="text" name="license_number" id="license_number" class="fe-input"
-        value="{{ old('license_number', $professional->license_number) }}">
-    </div>
-    <div class="fe-form-group">
-      <label for="specialization">{{ __('frontend.psych_profile.fields.specialization_text') }}</label>
-      <input type="text" name="specialization" id="specialization" class="fe-input"
-        value="{{ old('specialization', $professional->specialization) }}">
+        value="{{ old('license_number', $professional->license_number) }}"
+        inputmode="numeric" maxlength="13" pattern="[0-9]{13}"
+        placeholder="{{ __('oriel.psych_reg.ph_license') }}">
     </div>
     <div class="fe-form-group">
       <label for="experience_years">{{ __('frontend.psych_profile.fields.experience_years') }}</label>
@@ -97,14 +89,13 @@
         value="{{ old('experience_years', $professional->experience_years) }}">
     </div>
     <div class="fe-form-group">
-      <label for="consultation_fee">{{ __('frontend.psych_profile.fields.consultation_fee') }}</label>
-      <input type="number" step="0.01" min="0" name="consultation_fee" id="consultation_fee" class="fe-input"
-        value="{{ old('consultation_fee', $professional->consultation_fee) }}">
-    </div>
-    <div class="fe-form-group">
       <label for="languages">{{ __('frontend.psych_profile.fields.languages') }}</label>
-      <input type="text" name="languages" id="languages" class="fe-input"
-        value="{{ $languagesValue }}" placeholder="{{ __('frontend.psych_profile.fields.languages_hint') }}">
+      @include('frontend.partials.language-picker', [
+          'inputId' => 'languages',
+          'inputName' => 'languages',
+          'value' => $languagesValue,
+          'inputClass' => 'fe-input',
+      ])
     </div>
     <div class="fe-form-group">
       <label for="address">{{ __('frontend.psych_profile.fields.address') }}</label>
@@ -134,29 +125,13 @@
     <textarea name="bio" id="bio" class="fe-input" rows="5">{{ old('bio', $professional->bio) }}</textarea>
   </div>
 
-  @if ($specializations->isNotEmpty())
+  @if ($professional->specializations->isNotEmpty())
     <div class="fe-form-group" style="margin-top:1rem;">
       <label>{{ __('frontend.psych_profile.fields.specializations') }}</label>
-      <div class="fe-checkbox-grid">
-        @foreach ($specializations as $spec)
-          <label class="fe-checkbox-row">
-            @if ($spec->isSelectable())
-              <input type="checkbox" name="specialization_ids[]" value="{{ $spec->id }}"
-                @checked(in_array((int) $spec->id, $selectedSpecs, true))>
-              <span>{{ $spec->name }}</span>
-            @else
-              <input type="hidden" name="specialization_ids[]" value="{{ $spec->id }}">
-              <input type="checkbox" checked disabled>
-              <span>
-                {{ $spec->name }} —
-                @if ($spec->isArchived())
-                  {{ __('frontend.psych_profile.fields.specialization_archived') }}
-                @else
-                  {{ __('backend.inactive') }}
-                @endif
-              </span>
-            @endif
-          </label>
+      <p class="fe-muted" style="margin:.35rem 0 0;">{{ __('frontend.psych_profile.fields.specializations_admin') }}</p>
+      <div class="fe-checkbox-grid" style="margin-top:.5rem;">
+        @foreach ($professional->specializations as $spec)
+          <span class="fe-checkbox-row">{{ $spec->name }}</span>
         @endforeach
       </div>
     </div>

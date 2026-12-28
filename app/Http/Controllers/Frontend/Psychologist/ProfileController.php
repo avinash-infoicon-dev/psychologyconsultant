@@ -74,6 +74,10 @@ class ProfileController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $professional = $this->requireProfessional($request);
+        $licenseNumber = preg_replace('/\s+/', '', (string) $request->input('license_number'));
+        $request->merge([
+            'license_number' => $licenseNumber !== '' ? $licenseNumber : null,
+        ]);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
@@ -85,10 +89,22 @@ class ProfileController extends Controller
             'gender' => ['nullable', 'string', 'max:50'],
             'date_of_birth' => ['nullable', 'date'],
             'organization' => ['nullable', 'string', 'max:255'],
-            'license_number' => ['nullable', 'string', 'max:100'],
-            'specialization' => ['nullable', 'string', 'max:255'],
+            'license_number' => [
+                'nullable',
+                function (string $attribute, mixed $value, \Closure $fail) use ($professional) {
+                    if (! is_string($value) || $value === '') {
+                        return;
+                    }
+                    if ($value === (string) $professional->license_number) {
+                        return;
+                    }
+                    if (! preg_match('/^\d{13}$/', $value)) {
+                        $fail(__('auth_api.validation.messages')['license_number.digits']);
+                    }
+                },
+                \Illuminate\Validation\Rule::unique('professionals', 'license_number')->ignore($professional->id),
+            ],
             'experience_years' => ['nullable', 'integer', 'min:0', 'max:80'],
-            'consultation_fee' => ['nullable', 'numeric', 'min:0'],
             'bio' => ['nullable', 'string', 'max:5000'],
             'languages' => ['nullable', 'string', 'max:255'],
             'address' => ['nullable', 'string', 'max:255'],
@@ -103,8 +119,6 @@ class ProfileController extends Controller
             //'cover_image' => ['nullable', 'image', 'max:6144'],
             'cover_image' => ['nullable', 'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/svg+xml', 'max:6144',],
 
-            'specialization_ids' => ['nullable', 'array'],
-            'specialization_ids.*' => ['integer', 'exists:specializations,id'],
         ]);
 
         DB::transaction(function () use ($request, $professional, $data) {
@@ -130,9 +144,7 @@ class ProfileController extends Controller
                 'date_of_birth' => $data['date_of_birth'] ?? null,
                 'organization' => $data['organization'] ?? null,
                 'license_number' => $data['license_number'] ?? null,
-                'specialization' => $data['specialization'] ?? null,
                 'experience_years' => $data['experience_years'] ?? 0,
-                'consultation_fee' => $data['consultation_fee'] ?? null,
                 'bio' => $data['bio'] ?? null,
                 'languages' => $languages,
                 'address' => $data['address'] ?? null,
@@ -164,16 +176,6 @@ class ProfileController extends Controller
             }
 
             $professional->update($updates);
-            // Legacy: sync posted IDs only (would drop archived history).
-            // $professional->specializations()->sync($request->input('specialization_ids', []));
-            $submitted = collect($request->input('specialization_ids', []))->map(fn ($id) => (int) $id);
-            $keepHistorical = $professional->specializations
-                ->reject(fn ($spec) => $spec->isSelectable())
-                ->pluck('id');
-            $selectableIds = Specialization::query()->selectable()->pluck('id');
-            $professional->specializations()->sync(
-                $submitted->intersect($selectableIds)->merge($keepHistorical)->unique()->values()->all()
-            );
         });
 
         return redirect()

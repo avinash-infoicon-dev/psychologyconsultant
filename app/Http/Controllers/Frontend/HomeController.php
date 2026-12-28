@@ -49,6 +49,7 @@ class HomeController extends Controller
 
         $faqs = CmsFaq::query()
             ->active()
+            ->shownOnHome()
             ->with('translations')
             ->orderBy('sort_order')
             ->get();

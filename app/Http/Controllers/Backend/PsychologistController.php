@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Models\Professional;
 use App\Models\Psychologist;
+use App\Models\Specialization;
 use App\Services\PsychologistVerificationService;
+use App\Support\Locales;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class PsychologistController extends Controller
@@ -102,15 +105,96 @@ class PsychologistController extends Controller
     public function verification(Psychologist $psychologist): View
     {
         $professional = Professional::query()
-            ->with('user.roles')
+            ->with(['user.roles', 'specializations.translations'])
             ->whereKey($psychologist->getKey())
             ->firstOrFail();
 
         return view('backend.psychologists.verification', [
             'psychologist' => $psychologist,
             'professional' => $professional,
+            'specializations' => Specialization::query()
+                ->with('translations')
+                ->selectable()
+                ->orderBy('name')
+                ->get(),
             'verificationLogs' => $this->verification->paginatedVerificationHistory($professional),
         ]);
+    }
+
+    public function updateSpecializations(Request $request, Psychologist $psychologist): RedirectResponse
+    {
+        $professional = $this->verification->professionalFrom($psychologist);
+        $validated = $request->validate([
+            'specialization_ids' => ['required', 'array', 'min:1'],
+            'specialization_ids.*' => ['integer', 'exists:specializations,id'],
+        ]);
+
+        $this->syncSpecializations($professional, $validated['specialization_ids']);
+
+        return back()->with('success', __('backend.psychologists.specializations_saved'));
+    }
+
+    public function storeSpecialization(Request $request, Psychologist $psychologist): RedirectResponse
+    {
+        $professional = $this->verification->professionalFrom($psychologist);
+        $localeRules = [];
+        foreach (Locales::codes() as $locale) {
+            $localeRules["translations.{$locale}.name"] = ['required', 'string', 'max:255'];
+        }
+
+        $validated = $request->validate($localeRules);
+        $primaryLocale = Locales::codes()[0] ?? 'fr_CH';
+        $primaryName = $validated['translations'][$primaryLocale]['name'];
+        $slug = Str::slug($primaryName);
+        $baseSlug = $slug !== '' ? $slug : 'specialization';
+        $suffix = 1;
+        while (Specialization::query()->where('slug', $slug)->exists()) {
+            $slug = $baseSlug.'-'.$suffix;
+            $suffix++;
+        }
+
+        $translations = [];
+        foreach (Locales::codes() as $locale) {
+            $translations[$locale] = [
+                'name' => $validated['translations'][$locale]['name'],
+                'description' => null,
+            ];
+        }
+
+        $specialization = Specialization::query()->create([
+            'name' => $primaryName,
+            'slug' => $slug,
+            'status' => true,
+        ]);
+        $specialization->syncTranslations($translations);
+
+        $ids = $professional->specializations()->pluck('specializations.id')->push($specialization->id)->all();
+        $this->syncSpecializations($professional, $ids);
+
+        return back()->with('success', __('backend.psychologists.specialization_created'));
+    }
+
+    /**
+     * @param  list<int|string>  $ids
+     */
+    protected function syncSpecializations(Professional $professional, array $ids): void
+    {
+        $selectableIds = Specialization::query()
+            ->selectable()
+            ->whereIn('id', collect($ids)->map(fn ($id) => (int) $id)->filter()->unique())
+            ->pluck('id');
+
+        $professional->specializations()->sync($selectableIds->all());
+
+        $names = Specialization::query()
+            ->with('translations')
+            ->whereIn('id', $selectableIds)
+            ->get()
+            ->pluck('name')
+            ->filter()
+            ->implode(', ');
+
+        $professional->update(['specialization' => $names !== '' ? $names : null]);
     }
 
     public function startReview(Psychologist $psychologist): RedirectResponse

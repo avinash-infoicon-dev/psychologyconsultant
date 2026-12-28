@@ -4,6 +4,15 @@
 @section('page_title', __('profile_api.web.title'))
 
 @section('content')
+  @php
+    $genderValue = strtolower((string) old('gender', $patient->gender));
+    $genderValue = match ($genderValue) {
+        'male', 'homme', 'männlich', 'uomo' => 'male',
+        'female', 'femme', 'weiblich', 'donna' => 'female',
+        'other', 'autre', 'andere', 'altro' => 'other',
+        default => $genderValue,
+    };
+  @endphp
   <div class="fe-cms-card patient-surface">
     <form action="{{ route('frontend.patient.profile.update') }}" method="post" enctype="multipart/form-data">
       @csrf
@@ -47,30 +56,25 @@
         </div>
         <div class="fe-form-group">
           <label for="gender">{{ __('profile_api.validation.attributes.gender') }}</label>
-          <input type="text" name="gender" id="gender" class="fe-input" value="{{ old('gender', $patient->gender) }}">
+          <select name="gender" id="gender" class="fe-select">
+            <option value="">{{ __('frontend.auth.gender_placeholder') }}</option>
+            <option value="male" @selected($genderValue === 'male')>{{ __('frontend.auth.gender_male') }}</option>
+            <option value="female" @selected($genderValue === 'female')>{{ __('frontend.auth.gender_female') }}</option>
+            <option value="other" @selected($genderValue === 'other')>{{ __('frontend.auth.gender_other') }}</option>
+          </select>
         </div>
         <div class="fe-form-group">
           <label for="address">{{ __('profile_api.validation.attributes.address') }}</label>
           <input type="text" name="address" id="address" class="fe-input" value="{{ old('address', $patient->address) }}">
         </div>
         <div class="fe-form-group">
+          <label for="postal_code">{{ __('profile_api.validation.attributes.postal_code') }}</label>
+          <input type="text" name="postal_code" id="postal_code" class="fe-input" maxlength="20"
+            value="{{ old('postal_code', $patient->postal_code) }}">
+        </div>
+        <div class="fe-form-group">
           <label for="city">{{ __('profile_api.validation.attributes.city') }}</label>
           <input type="text" name="city" id="city" class="fe-input" value="{{ old('city', $patient->city) }}">
-        </div>
-        <div class="fe-form-group">
-          <label for="country">{{ __('profile_api.validation.attributes.country') }}</label>
-          <input type="text" name="country" id="country" class="fe-input" maxlength="2"
-            value="{{ old('country', $patient->country) }}" placeholder="CH">
-        </div>
-        <div class="fe-form-group">
-          <label for="emergency_contact_name">{{ __('profile_api.validation.attributes.emergency_contact_name') }}</label>
-          <input type="text" name="emergency_contact_name" id="emergency_contact_name" class="fe-input"
-            value="{{ old('emergency_contact_name', $patient->emergency_contact_name) }}">
-        </div>
-        <div class="fe-form-group">
-          <label for="emergency_contact_phone">{{ __('profile_api.validation.attributes.emergency_contact_phone') }}</label>
-          <input type="text" name="emergency_contact_phone" id="emergency_contact_phone" class="fe-input"
-            value="{{ old('emergency_contact_phone', $patient->emergency_contact_phone) }}">
         </div>
       </div>
 
@@ -79,7 +83,4 @@
       </div>
     </form>
   </div>
-  {{-- Preferences moved to admin Settings → Notifications. --}}
-  {{-- Restored: users can set types the admin has not applied globally. --}}
-  {{--@include('frontend.partials.notification-preferences', ['prefFormId' => 'fe-notif-pref-patient'])--}}
 @endsection

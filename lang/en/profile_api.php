@@ -20,6 +20,7 @@ return [
             'gender' => 'gender',
             'address' => 'address',
             'city' => 'city',
+            'postal_code' => 'postcode',
             'country' => 'country',
             'emergency_contact_name' => 'emergency contact name',
             'emergency_contact_phone' => 'emergency contact phone',

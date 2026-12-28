@@ -10,6 +10,12 @@
       <label class="form-check-label" for="is_active">{{ __('backend.active') }}</label>
     </div>
   </div>
+  <div class="col-md-6 mb-3 d-flex align-items-end">
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" name="show_on_home" value="1" id="show_on_home" @checked(old('show_on_home', $item?->show_on_home ?? false))>
+      <label class="form-check-label" for="show_on_home">{{ __('backend.cms.faqs.show_on_home') }}</label>
+    </div>
+  </div>
 </div>
 
 <ul class="nav nav-tabs" role="tablist">

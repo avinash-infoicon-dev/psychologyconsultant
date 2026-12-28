@@ -174,7 +174,7 @@
                         </span>
                         <h3>{{ $copy->line('platform_patients_title') }}</h3>
                         <p>{{ $copy->line('platform_patients_text') }}</p>
-                        <a class="oriel-btn oriel-btn--solid" href="{{ $joinAsPsychologistUrl }}">{{ $copy->line('platform_patients_button') }} <span aria-hidden="true">→</span></a>
+                        <a class="oriel-btn oriel-btn--solid" href="{{ $psychologistsUrl }}">{{ $copy->line('platform_patients_button') }} <span aria-hidden="true">→</span></a>
                     </div>
                 </article>
                 <article class="oriel-platform__card oriel-platform__card--mint">
