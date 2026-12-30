@@ -292,6 +292,13 @@ body.oriel-dash .navbar-header {
   background: rgba(246, 243, 235, 0.96);
   border-bottom: 1px solid rgba(22, 56, 47, 0.06);
   font-family: Manrope, "Segoe UI", sans-serif;
+  z-index: 40;
+}
+
+body.oriel-dash .navbar-header .fe-header-bell__menu,
+body.oriel-dash .navbar-header .fe-lang-dropdown__menu,
+body.oriel-dash .navbar-header .dropdown-menu {
+  z-index: 50;
 }
 
 body.oriel-dash .navbar-header .text-primary-light,
