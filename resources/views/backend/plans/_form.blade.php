@@ -39,17 +39,17 @@
       placeholder="{{ __('backend.plans.motto_placeholder') }}">
   </div>
   --}}
-  @if (! $planModel)
   <div class="col-md-4 mb-3">
     <label class="form-label" for="price_amount">{{ __('backend.plans.price') }}</label>
     <input type="number" step="0.01" min="0" name="price_amount" id="price_amount" class="form-control"
       value="{{ old('price_amount', $planModel ? $planModel->displayPrice() : '') }}" required>
-    <div class="form-text">{{ __('backend.plans.price_help') }}</div>
+    <div class="form-text">{{ $planModel ? __('backend.plans.price_edit_help') : __('backend.plans.price_help') }}</div>
   </div>
+  @if (! $planModel)
   <div class="col-md-4 mb-3">
     <label class="form-label" for="currency">{{ __('backend.plans.currency') }}</label>
     <input type="text" name="currency" id="currency" class="form-control" maxlength="3"
-      value="{{ old('currency', $planModel?->currency ?? 'CHF') }}" required>
+      value="{{ old('currency', 'CHF') }}" required>
   </div>
   <div class="col-md-4 mb-3">
     <label class="form-label" for="billing_interval">{{ __('backend.plans.billing_interval') }}</label>
@@ -70,7 +70,7 @@
         <option
           value="{{ $interval }}"
           data-interval-group="{{ $group }}"
-          @selected(old('billing_interval', $planModel?->billing_interval ?? 'monthly') === $interval)
+          @selected(old('billing_interval', 'monthly') === $interval)
         >
           {{ __('backend.plans.intervals.'.$interval) }}
         </option>
@@ -79,28 +79,16 @@
     <div class="form-text">{{ __('backend.plans.billing_interval_help') }}</div>
   </div>
   @else
-  {{-- Edit: price, currency and billing frequency are locked (Stripe prices cannot be changed).
-  <div class="col-md-4 mb-3">
-    <label class="form-label" for="price_amount">{{ __('backend.plans.price') }}</label>
-    <input type="number" step="0.01" min="0" name="price_amount" id="price_amount" class="form-control"
-      value="{{ old('price_amount', $planModel ? $planModel->displayPrice() : '') }}" required>
-    <div class="form-text">{{ __('backend.plans.price_help') }}</div>
-  </div>
   <div class="col-md-4 mb-3">
     <label class="form-label" for="currency">{{ __('backend.plans.currency') }}</label>
-    <input type="text" name="currency" id="currency" class="form-control" maxlength="3"
-      value="{{ old('currency', $planModel?->currency ?? 'CHF') }}" required>
+    <input type="text" id="currency" class="form-control" value="{{ $planModel->currency }}" readonly>
+    <input type="hidden" name="currency" value="{{ $planModel->currency }}">
   </div>
   <div class="col-md-4 mb-3">
     <label class="form-label" for="billing_interval">{{ __('backend.plans.billing_interval') }}</label>
-    <select name="billing_interval" id="billing_interval" class="form-select" required data-plan-billing-interval>
-      ...
-    </select>
+    <input type="text" id="billing_interval" class="form-control" value="{{ __('backend.plans.intervals.'.$planModel->billing_interval) }}" readonly>
+    <input type="hidden" name="billing_interval" value="{{ $planModel->billing_interval }}">
   </div>
-  --}}
-  <input type="hidden" name="price_amount" value="{{ old('price_amount', $planModel->displayPrice()) }}">
-  <input type="hidden" name="currency" value="{{ old('currency', $planModel->currency) }}">
-  <input type="hidden" name="billing_interval" value="{{ old('billing_interval', $planModel->billing_interval) }}">
   @endif
   <div class="col-md-4 mb-3">
     <label class="form-label" for="exchange_quota">{{ __('backend.plans.exchange_quota') }}</label>

@@ -506,6 +506,7 @@ return [
         'motto_placeholder' => 'Breve riga mostrata con il piano',
         'price' => 'Prezzo',
         'price_help' => 'Inserisci l\'importo nelle unità principali della valuta (es. 49.00 per CHF 49.00).',
+        'price_edit_help' => 'Mostrato in homepage, pagina tariffe, tabella di confronto e schermate paziente. Gli abbonati esistenti mantengono l\'importo già pagato.',
         'currency' => 'Valuta',
         'billing_interval' => 'Intervallo di fatturazione',
         'billing_interval_help' => 'Abbonamento: mensile / trimestrale / annuale. On-demand e scambio aggiuntivo: solo per scambio.',

@@ -530,6 +530,7 @@ return [
         'motto_placeholder' => 'Short line shown with the plan',
         'price' => 'Price',
         'price_help' => 'Enter the amount in major currency units (e.g. 49.00 for CHF 49.00).',
+        'price_edit_help' => 'Shown on the homepage, rates page, comparison table, and patient screens. Existing subscribers keep the amount they already pay.',
         'currency' => 'Currency',
         'billing_interval' => 'Billing frequency',
         'billing_interval_help' => 'Subscription plans: monthly / quarterly / yearly. On-demand and additional exchange: per exchange only.',

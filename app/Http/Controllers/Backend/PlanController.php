@@ -111,11 +111,37 @@ class PlanController extends Controller
     {
         //dd($request->all());
         [$planData, $translations] = $this->validated($request, $plan);
+        $priceChanged = (int) $planData['price'] !== (int) $plan->price;
 
-        DB::transaction(function () use ($plan, $planData, $translations) {
-            $plan->update($planData);
-            $plan->syncTranslations($translations);
-        });
+        try {
+            DB::transaction(function () use ($plan, $planData, $translations, $priceChanged) {
+                if ($priceChanged && $this->stripe->configured()) {
+                    $stripeIds = $this->stripe->replaceCatalogPrice(
+                        $plan->plan_id,
+                        $plan->stripe_price_id,
+                        (string) ($planData['name'] ?: $plan->name),
+                        (int) $planData['price'],
+                        (string) $plan->currency,
+                        (string) $plan->billing_interval,
+                        $planData['description'] ?? $plan->description,
+                        [
+                            'local_plan_id' => (string) $plan->id,
+                            'slug' => (string) ($planData['slug'] ?: $plan->slug),
+                        ],
+                    );
+
+                    $planData['plan_id'] = $stripeIds['plan_id'];
+                    $planData['stripe_price_id'] = $stripeIds['stripe_price_id'];
+                }
+
+                $plan->update($planData);
+                $plan->syncTranslations($translations);
+            });
+        } catch (RuntimeException $e) {
+            return back()
+                ->withInput()
+                ->withErrors(['plan' => $e->getMessage()]);
+        }
 
         return redirect()
             ->route('admin.plans.index')
@@ -255,9 +281,9 @@ class PlanController extends Controller
             'sort_order' => $data['sort_order'] ?? 0,
         ];
 
-        // Price, currency and billing stay locked after create (Stripe prices are immutable).
+        // Currency and billing stay locked after create. Price can change;
+        // a new Stripe price is created when the amount is saved.
         if ($plan) {
-            $planData['price'] = $plan->price;
             $planData['currency'] = $plan->currency;
             $planData['billing_interval'] = $plan->billing_interval;
             $planData['stripe_price_id'] = $plan->stripe_price_id;

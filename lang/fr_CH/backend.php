@@ -530,6 +530,7 @@ return [
         'motto_placeholder' => 'Courte phrase affichée avec le forfait',
         'price' => 'Prix',
         'price_help' => 'Saisissez le montant en unités majeures (ex. 49.00 pour CHF 49.00).',
+        'price_edit_help' => 'Affiché sur la page d\'accueil, la page tarifs, le tableau comparatif et les écrans patient. Les abonnés en cours conservent le montant déjà payé.',
         'currency' => 'Devise',
         'billing_interval' => 'Fréquence de facturation',
         'billing_interval_help' => 'Abonnement : mensuel / trimestriel / annuel. À la demande et échange supplémentaire : par échange uniquement.',

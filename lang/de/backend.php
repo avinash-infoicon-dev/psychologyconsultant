@@ -506,6 +506,7 @@ return [
         'motto_placeholder' => 'Kurze Zeile, die mit dem Abo angezeigt wird',
         'price' => 'Preis',
         'price_help' => 'Betrag in der Haupteinheit der Währung eingeben (z. B. 49.00 für CHF 49.00).',
+        'price_edit_help' => 'Wird auf der Startseite, der Preisseite, in der Vergleichstabelle und in den Patientenansichten angezeigt. Bestehende Abonnenten behalten den bereits gezahlten Betrag.',
         'currency' => 'Währung',
         'billing_interval' => 'Abrechnungsintervall',
         'billing_interval_help' => 'Abonnement: monatlich / vierteljährlich / jährlich. On-Demand und Zusatz-Austausch: nur pro Austausch.',

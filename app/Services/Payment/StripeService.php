@@ -29,6 +29,11 @@ class StripeService
             ->baseUrl($this->baseUrl);
     }
 
+    public function configured(): bool
+    {
+        return str_starts_with($this->secretKey(), 'sk_');
+    }
+
     /** Secret key is sk_… — accept it from either STRIPE_SECRET or STRIPE_KEY. */
     protected function secretKey(): string
     {
@@ -182,6 +187,76 @@ class StripeService
         return $this->handle($this->client()->post('/prices', $payload));
     }
 
+    public function retrievePrice(string $priceId): array
+    {
+        return $this->handle($this->client()->get("/prices/{$priceId}"));
+    }
+
+    public function deactivatePrice(string $priceId): array
+    {
+        return $this->handle($this->client()->post("/prices/{$priceId}", [
+            'active' => 'false',
+        ]));
+    }
+
+    /**
+     * @return array{0: string|null, 1: int}
+     */
+    public function billingIntervalParts(string $billingInterval): array
+    {
+        return match ($billingInterval) {
+            'yearly' => ['year', 1],
+            'quarterly' => ['month', 3],
+            'monthly' => ['month', 1],
+            default => [null, 1],
+        };
+    }
+
+    /**
+     * Stripe prices cannot change amount. Create a replacement price on the
+     * same product and retire the previous one for new checkouts.
+     *
+     * @return array{plan_id: string, stripe_price_id: string}
+     */
+    public function replaceCatalogPrice(?string $productId, ?string $currentPriceId, string $name, int $unitAmount, string $currency, string $billingInterval, ?string $description = null, array $metadata = []): array
+    {
+        if (! $productId) {
+            return $this->createCatalogPlan($name, $unitAmount, $currency, $billingInterval, $description, $metadata);
+        }
+
+        if ($currentPriceId) {
+            try {
+                $current = $this->retrievePrice($currentPriceId);
+                $sameAmount = (int) ($current['unit_amount'] ?? -1) === $unitAmount;
+                $sameCurrency = strtolower((string) ($current['currency'] ?? '')) === strtolower($currency);
+                if ($sameAmount && $sameCurrency && ($current['active'] ?? false)) {
+                    return [
+                        'plan_id' => $productId,
+                        'stripe_price_id' => $currentPriceId,
+                    ];
+                }
+            } catch (RuntimeException) {
+                // Fall through and create a replacement price.
+            }
+        }
+
+        [$interval, $intervalCount] = $this->billingIntervalParts($billingInterval);
+        $price = $this->createPrice($productId, $unitAmount, $currency, $interval, $intervalCount);
+
+        if ($currentPriceId && $currentPriceId !== ($price['id'] ?? null)) {
+            try {
+                $this->deactivatePrice($currentPriceId);
+            } catch (RuntimeException) {
+                // New checkouts already use the replacement price.
+            }
+        }
+
+        return [
+            'plan_id' => $productId,
+            'stripe_price_id' => $price['id'],
+        ];
+    }
+
     /**
      * @return array{plan_id: string, stripe_price_id: string}
      */
@@ -189,12 +264,7 @@ class StripeService
     {
         $product = $this->createProduct($name, $description, $metadata);
 
-        [$interval, $intervalCount] = match ($billingInterval) {
-            'yearly' => ['year', 1],
-            'quarterly' => ['month', 3],
-            'monthly' => ['month', 1],
-            default => [null, 1],
-        };
+        [$interval, $intervalCount] = $this->billingIntervalParts($billingInterval);
 
         $price = $this->createPrice(
             $product['id'],
